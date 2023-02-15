@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="extrato_cnis" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f36e6cf8-ce01-4481-b15a-132c2ac23f71">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<subDataset name="VinculoTO" uuid="c5730bbd-7fb4-4702-9774-ae17216f6dce">
+		<parameter name="REIMPRESSAO_AUTENTICIDADE" class="java.lang.Boolean"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="sequencia" class="java.lang.Integer"/>
+		<field name="nitFormatado" class="java.lang.String">
+			<fieldDescription><![CDATA[nitFormatado]]></fieldDescription>
+		</field>
+		<field name="codigoVinculo" class="java.lang.String">
+			<fieldDescription><![CDATA[codigoVinculo]]></fieldDescription>
+		</field>
+		<field name="nomeVinculo" class="java.lang.String">
+			<fieldDescription><![CDATA[nomeVinculo]]></fieldDescription>
+		</field>
+		<field name="tipoFiliado" class="java.lang.String">
+			<fieldDescription><![CDATA[tipoFiliado]]></fieldDescription>
+		</field>
+		<field name="dataInicio" class="java.util.Date">
+			<fieldDescription><![CDATA[dataInicio]]></fieldDescription>
+		</field>
+		<field name="dataFim" class="java.util.Date">
+			<fieldDescription><![CDATA[dataFim]]></fieldDescription>
+		</field>
+		<field name="ultimaRemuneracao" class="java.lang.String">
+			<fieldDescription><![CDATA[ultimaRemuneracao]]></fieldDescription>
+		</field>
+		<field name="indicadores" class="java.lang.String">
+			<fieldDescription><![CDATA[indicadores]]></fieldDescription>
+		</field>
+		<field name="listaIndicadoresTO" class="java.util.List">
+			<fieldDescription><![CDATA[listaIndicadoresTO]]></fieldDescription>
+		</field>
+		<field name="listaRemuneracoesTO" class="java.util.List">
+			<fieldDescription><![CDATA[listaRemuneracoesTO]]></fieldDescription>
+		</field>
+	</subDataset>
+	<subDataset name="IndicadorTO" uuid="f0200cea-0df5-4ae0-af5d-c30410db47a6">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="indicadorImpressaoTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.IndicadorImpressaoTO">
+			<fieldDescription><![CDATA[_THIS]]></fieldDescription>
+		</field>
+	</subDataset>
+	<parameter name="LOGO_INSS" class="java.io.InputStream"/>
+	<parameter name="TITULO" class="java.lang.String"/>
+	<parameter name="NIT" class="java.lang.String"/>
+	<parameter name="CPF" class="java.lang.String"/>
+	<parameter name="NOME" class="java.lang.String"/>
+	<parameter name="NOME_MAE" class="java.lang.String"/>
+	<parameter name="DATA_NASCIMENTO" class="java.util.Date"/>
+	<parameter name="DATE_TIME" class="java.lang.String"/>
+	<parameter name="exibir_remuneracoes" class="java.lang.Boolean"/>
+	<parameter name="sub_resumo_relacoes_v3" class="java.io.InputStream"/>
+	<parameter name="sub_resumo_contribuicoes_v3" class="java.io.InputStream"/>
+	<parameter name="sub_remuneracoes_cnis" class="java.io.InputStream"/>
+	<parameter name="sub_vinculos_cnis_v3" class="java.io.InputStream"/>
+	<parameter name="sub_contribuicoes_cnis" class="java.io.InputStream"/>
+	<parameter name="sub_remuneracoes_ocupacoes_cnis" class="java.io.InputStream"/>
+	<parameter name="sub_indicadores_cnis" class="java.io.InputStream"/>
+	<parameter name="CODIGO_AUTENTICIDADE" class="java.lang.String"/>
+	<parameter name="REIMPRESSAO_AUTENTICIDADE" class="java.lang.Boolean"/>
+	<parameter name="URI_QRCODE_AUTENTICIDADE" class="java.lang.String"/>
+	<field name="extratoPrevidenciarioTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.ExtratoPrevidenciarioTO">
+		<fieldDescription><![CDATA[_THIS]]></fieldDescription>
+	</field>
+	<group name="GroupSeguradoEspecial">
+		<groupExpression><![CDATA[$F{extratoPrevidenciarioTO}]]></groupExpression>
+		<groupHeader>
+			<band height="19">
+				<printWhenExpression><![CDATA[$F{extratoPrevidenciarioTO}.possuiPeriodoSeguradoEspecial()]]></printWhenExpression>
+				<staticText>
+					<reportElement x="0" y="0" width="802" height="19" uuid="74fd8f7a-ec2b-45b7-8cc6-5d5b4e76c2d2"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle"/>
+					<text><![CDATA[* Este extrato possui vínculo de segurado especial. Acesse o portal do CNIS para maiores informações.]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="footerComQRCode" footerPosition="StackAtBottom">
+		<groupFooter>
+			<band height="90">
+				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				<printWhenExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE} != null && !$P{REIMPRESSAO_AUTENTICIDADE}]]></printWhenExpression>
+				<frame>
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="5" width="802" height="80" uuid="c061df6f-007c-4c13-b6dc-1ef6d5fa3377">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textField textAdjust="StretchHeight">
+						<reportElement x="310" y="20" width="350" height="40" uuid="20b03c49-63a1-4d02-ae79-abb3e72cc13f">
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font fontName="Courier New" size="10" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA["Você pode conferir a autenticidade do documento em\n" + 
+$P{URI_QRCODE_AUTENTICIDADE} +
+"\ncom o código "+$P{CODIGO_AUTENTICIDADE}]]></textFieldExpression>
+					</textField>
+					<image>
+						<reportElement x="215" y="0" width="80" height="80" uuid="3774697f-850e-491b-8fae-6417c491eea7">
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						</reportElement>
+						<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(new com.google.zxing.qrcode.QRCodeWriter().encode($P{URI_QRCODE_AUTENTICIDADE} + "?cod=" + $P{CODIGO_AUTENTICIDADE}, com.google.zxing.BarcodeFormat.QR_CODE, 300, 300))]]></imageExpression>
+					</image>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="footerReimpressao" footerPosition="StackAtBottom">
+		<groupFooter>
+			<band height="45">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE}]]></printWhenExpression>
+				<frame>
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="25" width="802" height="15" uuid="d8463b8d-1719-49b9-9215-1f99ad6888b7">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement stretchType="RelativeToBandHeight" x="10" y="0" width="760" height="15" uuid="5397a351-5815-4d53-902a-d5d3124da8b0">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font size="8" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Esta é uma nova emissão deste documento a partir do código de autenticidade e pode conter dados atualizados.]]></text>
+					</staticText>
+				</frame>
+				<frame>
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="5" width="802" height="15" uuid="d5b6a4e5-a294-4fec-851b-32c346049079">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement stretchType="RelativeToBandHeight" x="10" y="0" width="760" height="15" uuid="27e29cea-8191-4b9b-a506-1dd300b9925d">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font size="8" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Informações parcialmente preenchidas com asteriscos para proteger o titular do documento original.]]></text>
+					</staticText>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="135" splitType="Stretch">
+			<frame>
+				<reportElement positionType="Float" x="0" y="0" width="802" height="130" uuid="1954b240-23c7-4582-801f-595532ec9e37">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textField>
+					<reportElement x="0" y="0" width="802" height="70" uuid="0038c9ef-a408-49d2-ad23-ab23a7576b07">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL\n" + 
+"CNIS - Cadastro Nacional de Informações Sociais\n" + 
+$P{TITULO}]]></textFieldExpression>
+				</textField>
+				<image isUsingCache="true">
+					<reportElement key="image-1" positionType="Float" x="0" y="0" width="129" height="65" uuid="b5bc3b94-803f-4501-803f-814e1b8ff8a6">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<imageExpression><![CDATA[$P{LOGO_INSS}]]></imageExpression>
+				</image>
+				<textField pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="false">
+					<reportElement key="textField-1" positionType="Float" x="643" y="47" width="159" height="14" uuid="75c60810-29ef-472d-9c68-320413d31192">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{DATE_TIME}]]></textFieldExpression>
+				</textField>
+				<frame>
+					<reportElement key="frame-1" positionType="Float" stretchType="RelativeToBandHeight" x="0" y="80" width="802" height="50" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="85b158da-9a95-43a3-bccb-52464718b040">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					</box>
+					<frame>
+						<reportElement positionType="Float" x="0" y="12" width="802" height="15" uuid="1464b65a-48f9-44bb-a12a-4928a0bb0c61"/>
+						<staticText>
+							<reportElement positionType="Float" x="5" y="0" width="25" height="15" uuid="0213e8f0-ea2d-4344-877b-34c30c07a835">
+								<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+								<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							</reportElement>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif" size="10" isBold="true"/>
+							</textElement>
+							<text><![CDATA[NIT:	]]></text>
+						</staticText>
+						<textField isBlankWhenNull="true">
+							<reportElement positionType="Float" x="30" y="0" width="95" height="15" uuid="081c81d5-350c-444a-8394-b82314ee9a3e">
+								<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							</reportElement>
+							<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} && $P{NIT} != null ? ($P{NIT}.length() == 14 ? $P{NIT}.replace($P{NIT}.subSequence(4, 12), "*****.**") : "") :
+$P{NIT})]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement positionType="Float" x="208" y="0" width="30" height="15" uuid="99041e83-98a1-4b3b-9ec2-1ab13b674d64">
+								<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							</reportElement>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif" size="10" isBold="true"/>
+							</textElement>
+							<text><![CDATA[CPF:]]></text>
+						</staticText>
+						<textField isBlankWhenNull="true">
+							<reportElement positionType="Float" x="238" y="0" width="92" height="15" uuid="ff7f9a5d-1d3c-45b5-8fed-acf9bc4de979"/>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} && $P{CPF} != null ?($P{CPF}.length() == 14 ? $P{CPF}.replace($P{CPF}.subSequence(4, 11), "***-***") : "") :
+$P{CPF})]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement positionType="Float" x="341" y="0" width="39" height="15" uuid="553db866-74f3-4ace-b7d9-a27e730a9a45"/>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif" size="10" isBold="true"/>
+							</textElement>
+							<text><![CDATA[Nome:]]></text>
+						</staticText>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement positionType="Float" x="380" y="0" width="412" height="15" uuid="fee4392d-721b-4f1d-9a17-c4c6ac8a611a"/>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{NOME}]]></textFieldExpression>
+						</textField>
+					</frame>
+					<frame>
+						<reportElement positionType="Float" x="0" y="27" width="802" height="15" uuid="78d8ad20-1730-4e22-be51-dee5d81e64f2">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+						</reportElement>
+						<staticText>
+							<reportElement positionType="Float" x="5" y="0" width="120" height="15" uuid="f56ce96b-4c11-4d3f-8b02-9f51801d60d5">
+								<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							</reportElement>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif" size="10" isBold="true"/>
+							</textElement>
+							<text><![CDATA[Data de nascimento:]]></text>
+						</staticText>
+						<textField isBlankWhenNull="true">
+							<reportElement positionType="Float" x="107" y="0" width="99" height="15" uuid="b19356ca-9608-4005-a060-d47534d3067b">
+								<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							</reportElement>
+							<textFieldExpression><![CDATA[$P{DATA_NASCIMENTO}]]></textFieldExpression>
+							<patternExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} ?
+"dd/MM/****" : "dd/MM/yyyy")]]></patternExpression>
+						</textField>
+						<staticText>
+							<reportElement positionType="Float" x="341" y="0" width="89" height="15" uuid="d3cf9a9c-1a1c-4a74-bad1-8560cdd8c6c1"/>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif" size="10" isBold="true"/>
+							</textElement>
+							<text><![CDATA[Nome da mãe:]]></text>
+						</staticText>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement positionType="Float" x="416" y="0" width="376" height="15" uuid="217502b3-e09c-4174-836f-49ccee5f81df"/>
+							<textElement textAlignment="Left">
+								<font fontName="SansSerif"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} ? ($P{NOME_MAE} != null && $P{NOME_MAE}.length() > 3 ? $P{NOME_MAE}.subSequence(0, 3) + "*****" : $P{NOME_MAE}) : $P{NOME_MAE})]]></textFieldExpression>
+						</textField>
+					</frame>
+				</frame>
+				<textField isBlankWhenNull="false">
+					<reportElement key="LbTxFieldNumPaginaP1" positionType="Float" x="605" y="0" width="164" height="18" uuid="23f173a4-0020-4e56-959f-c89c4ea4b193">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de "]]></textFieldExpression>
+				</textField>
+				<textField evaluationTime="Report" isBlankWhenNull="false">
+					<reportElement key="LbTxFieldNumPaginaP2" positionType="Float" x="772" y="0" width="30" height="18" uuid="6ad783ec-7e3a-4e94-8429-51b680141089"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="17" y="74" width="143" height="15" uuid="543ca094-f1c3-4551-ace4-55b1e5a35d00">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Identificação do Filiado]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{extratoPrevidenciarioTO} == null]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="802" height="30" uuid="3702e859-1f24-4048-b892-9f6ccbe61ade"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Não foram encontradas Relações Previdenciárias para este cidadão.]]></text>
+			</staticText>
+		</band>
+		<band height="51">
+			<rectangle>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="10" width="802" height="40" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="2105a9a2-f6ab-4f99-822e-4ab49ab1a71f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+			</rectangle>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="10" y="25" width="782" height="25" isRemoveLineWhenBlank="true" uuid="4ce69b43-9241-47b3-8283-f1b827a6ff9c">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<subreportParameter name="exibir_remuneracoes">
+					<subreportParameterExpression><![CDATA[$P{exibir_remuneracoes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_contribuicoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_contribuicoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_ocupacoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_ocupacoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REIMPRESSAO_AUTENTICIDADE">
+					<subreportParameterExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{extratoPrevidenciarioTO}.getListaVinculosTO())]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{sub_resumo_relacoes_v3}]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="17" y="5" width="198" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="2b9dff84-93e1-4fcf-9059-6a5adb56b681">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumo das Relações Previdenciárias]]></text>
+			</staticText>
+		</band>
+		<band height="50">
+			<rectangle>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="10" width="802" height="40" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="37bc9c9d-b393-4a9f-ada8-c1f509134663">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+			</rectangle>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="10" y="25" width="782" height="25" isRemoveLineWhenBlank="true" uuid="012af714-49cd-402e-9645-fc8990f5dd8b">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<subreportParameter name="exibir_remuneracoes">
+					<subreportParameterExpression><![CDATA[$P{exibir_remuneracoes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_contribuicoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_contribuicoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_ocupacoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_ocupacoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REIMPRESSAO_AUTENTICIDADE">
+					<subreportParameterExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{extratoPrevidenciarioTO}.getListaVinculosTO())]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{sub_resumo_contribuicoes_v3}]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="17" y="5" width="153" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c71ea8b2-1455-4f8b-9c20-f74e584286d3">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumo contribuições]]></text>
+			</staticText>
+		</band>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<printWhenExpression><![CDATA[Boolean.valueOf($P{exibir_remuneracoes}) && Boolean.valueOf($F{extratoPrevidenciarioTO}.getListaVinculosTO() != null && !$F{extratoPrevidenciarioTO}.getListaVinculosTO().isEmpty())]]></printWhenExpression>
+			<rectangle>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="10" width="802" height="40" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="221de420-f508-4d8b-844b-55845597f1a9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+			</rectangle>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="10" y="25" width="782" height="25" isRemoveLineWhenBlank="true" uuid="c02be106-54ae-49e1-a045-e5a37e50639d">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<subreportParameter name="exibir_remuneracoes">
+					<subreportParameterExpression><![CDATA[$P{exibir_remuneracoes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_contribuicoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_contribuicoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sub_remuneracoes_ocupacoes_cnis">
+					<subreportParameterExpression><![CDATA[$P{sub_remuneracoes_ocupacoes_cnis}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REIMPRESSAO_AUTENTICIDADE">
+					<subreportParameterExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{extratoPrevidenciarioTO}.getListaVinculosTO())]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{sub_vinculos_cnis_v3}]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="17" y="5" width="153" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="92fee6cf-9f05-48b9-81b9-69588e229dda">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Relações Previdenciárias]]></text>
+			</staticText>
+		</band>
+		<band height="55">
+			<printWhenExpression><![CDATA[!Boolean.valueOf($P{exibir_remuneracoes}) && Boolean.valueOf($F{extratoPrevidenciarioTO}.getListaVinculosTO() != null && !$F{extratoPrevidenciarioTO}.getListaVinculosTO().isEmpty())]]></printWhenExpression>
+			<rectangle>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="0" y="10" width="802" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d6d972e2-99d3-4850-bb12-83ef17f8e9b9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="17" y="5" width="153" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f6531a49-5439-42d9-83a2-59303c72f550">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Relações Previdenciárias]]></text>
+			</staticText>
+			<frame>
+				<reportElement positionType="Float" x="10" y="21" width="782" height="15" isPrintWhenDetailOverflows="true" uuid="2ca6276c-3f4e-4f2b-bbf7-d89b7fd675dc">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="100" y="0" width="96" height="15" uuid="e09ccabf-30ba-4f6b-81f2-7daf2c1aa567">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Código Emp./NB]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="196" y="0" width="200" height="15" uuid="85f9a2dc-8588-4424-b095-312476be4149">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Origem do Vínculo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="516" y="0" width="120" height="15" uuid="4bf6cb2a-00e5-4350-839d-574853a4565d">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo Filiado no Vínculo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="396" y="0" width="60" height="15" uuid="49ab67c2-fc7d-4195-99c7-8833876415a8">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Data Início]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="456" y="0" width="60" height="15" uuid="0e5a2611-08e3-4b47-91e6-34e21d2c7650">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Data Fim]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="636" y="0" width="60" height="15" uuid="01c407cd-cdd1-4f66-8bea-b269a1163b5b">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Últ. Remun.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="696" y="0" width="86" height="15" uuid="c652e2c1-6797-4ea0-b224-4e878a9bdf4e">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Indicadores]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="30" height="15" uuid="b6bada85-17b2-4575-8018-c2dd0097a6d3">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Seq.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="30" y="0" width="70" height="15" uuid="c6c9797d-1301-4403-8df9-ff4afaa18ed5">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[NIT]]></text>
+				</staticText>
+			</frame>
+			<componentElement>
+				<reportElement positionType="Float" x="10" y="37" width="782" height="15" uuid="4d84d111-ff77-4ba1-b1a0-97813e1e1220">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="VinculoTO" uuid="5598b2a0-4b32-418b-b399-a766cbb35e66">
+						<datasetParameter name="REIMPRESSAO_AUTENTICIDADE">
+							<datasetParameterExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{extratoPrevidenciarioTO}.getListaVinculosTO())]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="15" width="782">
+						<frame>
+							<reportElement positionType="Float" x="0" y="0" width="782" height="15" isPrintWhenDetailOverflows="true" uuid="a7f73276-73d6-4941-a1c5-6b9a45a8238f">
+								<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+								<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							</reportElement>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="0" y="0" width="30" height="15" uuid="4a05e7f4-e19f-4739-b02c-7fbc40e77969"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{sequencia}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="100" y="0" width="96" height="15" uuid="7b575b7a-0781-403c-8774-b0414459aae2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} && $F{codigoVinculo} != null ?
+($F{codigoVinculo}.length() == 18 ? $F{codigoVinculo} :		
+($F{codigoVinculo}.length() >= 4 ? ($F{codigoVinculo}.subSequence(0, 3) + "******" + $F{codigoVinculo}.subSequence(($F{codigoVinculo}.length()-1), $F{codigoVinculo}.length())) : "")) :(
+$F{codigoVinculo}))]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="196" y="0" width="200" height="15" uuid="66687232-3a82-4864-adcc-4a04aa28c8a2">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{nomeVinculo}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="516" y="0" width="120" height="15" uuid="98595d16-ae4b-4b08-8b2f-04b84ba11892"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{tipoFiliado}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="396" y="0" width="60" height="15" uuid="6df80bb7-0e6b-4f79-a1fd-c9fcdb255483"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dataInicio}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="456" y="0" width="60" height="15" uuid="4f1b8e47-09f2-4931-8929-7aa051ecc660">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dataFim}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="636" y="0" width="60" height="15" uuid="4ce9da44-2365-4d19-a08a-ff800a5c649d">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{ultimaRemuneracao}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="696" y="0" width="86" height="15" uuid="02dbf7dd-e775-4af9-9077-671bf242b5ad">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{indicadores}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement positionType="Float" x="30" y="0" width="70" height="15" uuid="7385d3e5-9baf-4058-887b-d182adee945f">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} && $F{nitFormatado} != null ? ($F{nitFormatado}.length() == 14 ? $F{nitFormatado}.replace($F{nitFormatado}.subSequence(4, 12), "*****.**") : "") :
+$F{nitFormatado})]]></textFieldExpression>
+							</textField>
+						</frame>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="60" splitType="Prevent">
+			<printWhenExpression><![CDATA[$F{extratoPrevidenciarioTO}.getListaIndicadorImpressaoTO() != null && !$F{extratoPrevidenciarioTO}.getListaIndicadorImpressaoTO().isEmpty()]]></printWhenExpression>
+			<frame>
+				<reportElement key="frame-1" positionType="Float" x="0" y="10" width="802" height="50" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c5c56b88-515b-4a25-8944-fceef098ace9">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+				</box>
+				<componentElement>
+					<reportElement x="10" y="30" width="782" height="15" uuid="2a600086-3067-4cf7-b374-c1ff7a4185a0">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+						<datasetRun subDataset="IndicadorTO" uuid="718ccc19-2157-452e-a85f-6f1cc1efc442">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{extratoPrevidenciarioTO}.getListaIndicadorImpressaoTO())]]></dataSourceExpression>
+						</datasetRun>
+						<jr:listContents height="15" width="782">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="120" height="15" uuid="7557aa5c-a34d-4c8a-a668-fcb7c101d54b"/>
+								<textElement textAlignment="Center" verticalAlignment="Top"/>
+								<textFieldExpression><![CDATA[$F{indicadorImpressaoTO}.getIndicadorTO1().getSigla()]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="120" y="0" width="270" height="15" uuid="9f49332d-6a80-48e1-8b6e-25f7dd37536b">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement verticalAlignment="Top"/>
+								<textFieldExpression><![CDATA[$F{indicadorImpressaoTO}.getIndicadorTO1().getDescricao()]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="390" y="0" width="120" height="15" uuid="d3e6c9e2-99aa-4d02-8d14-5ad16e95ee58"/>
+								<textElement textAlignment="Center" verticalAlignment="Top"/>
+								<textFieldExpression><![CDATA[$F{indicadorImpressaoTO}.getIndicadorTO2().getSigla()]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="520" y="0" width="260" height="15" uuid="f00cad40-73ca-4f6a-9adf-4c4b63204ebf">
+									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								</reportElement>
+								<textElement verticalAlignment="Top"/>
+								<textFieldExpression><![CDATA[$F{indicadorImpressaoTO}.getIndicadorTO2().getDescricao()]]></textFieldExpression>
+							</textField>
+						</jr:listContents>
+					</jr:list>
+				</componentElement>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="10" y="14" width="120" height="15" uuid="119d84d2-4783-43a5-801c-8fa059346865">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Indicador]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="130" y="14" width="270" height="15" uuid="68adf95f-a10b-49ef-b489-a34c6e2868ff">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Descrição]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="400" y="14" width="120" height="15" uuid="dbeb98ac-f031-4319-8896-c430a85c286f">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Indicador]]></text>
+				</staticText>
+				<staticText>
+					<reportElement positionType="Float" mode="Transparent" x="520" y="14" width="271" height="15" uuid="69ba835c-3b8f-4c9b-9239-85d05b448613">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Descrição]]></text>
+				</staticText>
+			</frame>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="18" y="5" width="142" height="15" uuid="42ed1ca0-5878-4c06-a632-7825c59b9709">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Legenda de Indicadores]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<frame>
+				<reportElement key="frame-3" stretchType="RelativeToTallestObject" x="0" y="5" width="802" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a22fb38e-72b1-4f4c-9318-6bd33c96877d"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#010101"/>
+				</box>
+				<staticText>
+					<reportElement key="textoRodape" x="0" y="0" width="802" height="15" uuid="4d7314a3-45a7-4f29-9189-e37e1d10862e"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[     O INSS poderá rever a qualquer tempo as informações constantes deste extrato, conforme art. 19, § 3° do Decreto 3.048/99.]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</pageFooter>
+</jasperReport>

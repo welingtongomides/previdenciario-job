@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sub_quadro_previdenciario_beneficios" pageWidth="555" pageHeight="802" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="b148bd88-b9f3-4479-b07e-8574cddddd1f">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter "/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="numero" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="numero"/>
+		<fieldDescription><![CDATA[numero]]></fieldDescription>
+	</field>
+	<field name="especie" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="especie"/>
+		<fieldDescription><![CDATA[especie]]></fieldDescription>
+	</field>
+	<field name="situacao" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="situacao"/>
+		<fieldDescription><![CDATA[situacao]]></fieldDescription>
+	</field>
+	<field name="dataInicio" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataInicio"/>
+		<fieldDescription><![CDATA[dataInicio]]></fieldDescription>
+	</field>
+	<field name="dataCessacao" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataCessacao"/>
+		<fieldDescription><![CDATA[dataCessacao]]></fieldDescription>
+	</field>
+	<field name="valorRendaReajustadaMesAtual" class="java.lang.Double">
+		<property name="net.sf.jasperreports.json.field.expression" value="valorRendaReajustadaMesAtual"/>
+		<fieldDescription><![CDATA[valorRendaReajustadaMesAtual]]></fieldDescription>
+	</field>
+	<field name="indicaDCA" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="indicaDCA"/>
+		<fieldDescription><![CDATA[indicaDCA]]></fieldDescription>
+	</field>
+	<field name="valorSalarioBeneficio" class="java.lang.Double">
+		<property name="net.sf.jasperreports.json.field.expression" value="valorSalarioBeneficio"/>
+		<fieldDescription><![CDATA[valorSalarioBeneficio]]></fieldDescription>
+	</field>
+	<field name="descricaoDoDiagnostico" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descricaoDoDiagnostico"/>
+		<fieldDescription><![CDATA[descricaoDoDiagnostico]]></fieldDescription>
+	</field>
+	<field name="dataInicioPagamento" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataInicioPagamento"/>
+		<fieldDescription><![CDATA[dataInicioPagamento]]></fieldDescription>
+	</field>
+	<field name="dataInicioIncapacidade" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataInicioIncapacidade"/>
+		<fieldDescription><![CDATA[dataInicioIncapacidade]]></fieldDescription>
+	</field>
+	<field name="dataInicioDoenca" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataInicioDoenca"/>
+		<fieldDescription><![CDATA[dataInicioDoenca]]></fieldDescription>
+	</field>
+	<field name="codigoMotivoCessacao" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="codigoMotivoCessacao"/>
+		<fieldDescription><![CDATA[codigoMotivoCessacao]]></fieldDescription>
+	</field>
+	<field name="codigoMotivoSuspensao" class="java.lang.Integer">
+		<property name="net.sf.jasperreports.json.field.expression" value="codigoMotivoSuspensao"/>
+		<fieldDescription><![CDATA[codigoMotivoSuspensao]]></fieldDescription>
+	</field>
+	<field name="descricaoTipoDespacho" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descricaoTipoDespacho"/>
+		<fieldDescription><![CDATA[descricaoTipoDespacho]]></fieldDescription>
+	</field>
+	<field name="descricaoFormaFiliacao" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descricaoFormaFiliacao"/>
+		<fieldDescription><![CDATA[descricaoFormaFiliacao]]></fieldDescription>
+	</field>
+	<field name="descricaoRamoAtividade" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descricaoRamoAtividade"/>
+		<fieldDescription><![CDATA[descricaoRamoAtividade]]></fieldDescription>
+	</field>
+	<field name="descricaoTipoSegurado" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descricaoTipoSegurado"/>
+		<fieldDescription><![CDATA[descricaoTipoSegurado]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<rectangle>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="23" width="533" height="22" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#E6E7E8" uuid="5988c7d7-3394-4f68-8f32-0c93f2093fd9">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[(($V{PAGE_NUMBER} == 1) ? Boolean.TRUE : Boolean.FALSE)]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="23" width="200" height="22" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="b4cc6e63-1134-456a-9086-d89205cca690">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<printWhenExpression><![CDATA[(($V{PAGE_NUMBER} == 1) ? Boolean.TRUE : Boolean.FALSE)]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[BENEFÍCIOS PREVIDENCIÀRIOS]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="295" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="163" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="6cf7286e-0822-458f-8a40-476fe5b353d7"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="163" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="0edf379a-a719-4d80-ba17-f2047343ea17"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="19" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="9a6d6e7f-8afa-4578-9c5e-41577b4d7244">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="3" width="533" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="4882898a-7dc1-439b-89f5-0f471c08774c"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="3" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="c5465fa8-b68f-4997-9f12-774515a6c29f">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Número:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="19" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="83a62321-e899-4b7e-9ffa-c5530de73497">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Espécie]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="19" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="6849dc47-84f8-4324-859e-39b4493b01bf"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="51" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="bc3c3396-0087-4f0c-9719-430dd3f4cf29"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="35" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="2c699800-fe59-4526-8ff2-458aaf705625">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="35" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="7034acd5-b568-48a5-9cc2-e9f5cf53d560"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="35" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="b666ab33-83ca-4581-bfc3-9292b53c902f">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Situação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="51" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="59ebd0eb-be8b-4142-b7ef-e82f6b3f6392">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Data de início]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="51" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="e42c1e91-825e-40f9-a5e6-5267df214e50"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="83" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="6d464118-9646-4584-80cf-1c2118247096"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="67" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="d524cda6-2705-4fcd-9237-af5735a23a8c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="67" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="079e111d-2877-4156-9319-e73f9ed859a1"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="67" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="94f2a2fd-8d87-4276-96a1-ae3a49848c82">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Data de cessação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="83" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="8c3ec981-aab1-4337-9372-ac8e4b8c20df">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Valor da renda reajustada mês atual]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="83" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="33b2b350-50ba-4978-a09b-c9951398a414"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="115" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="70ff247b-1e34-40d4-a7c6-614645eba092"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="99" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="f9048bc2-1aaf-435a-af65-21fcc2dcaa26">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="99" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="ac7db1ad-d0ee-4d09-a66a-424504383bd9"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="99" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="9e552b3c-39ef-4aa6-b749-67a98bf26ea9">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Indica DCA (?)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="115" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="80a92eeb-6084-4ba5-92fb-13892899267a">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Valor do salário de benefício]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="115" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="e64a2357-c5d0-4b4e-bc35-8c2f8b80d7c1"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="147" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="56a801dd-8f7e-42b2-a3ea-e1991a312501"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="131" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="3ce25afc-2686-4fbc-b708-5bbbd79b39eb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="131" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="2aba8ad1-d10a-493e-8ee5-c6cd57e1a8e3"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="131" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="9dac52ea-4e80-4a4c-b3d5-6a574cdf2f3d">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Descrição do diagnóstico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="147" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="2b190477-affb-4bd5-8d3a-90ee1e9c2e36">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Data de início do pagamento]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="147" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="36bcf416-5e3a-4a30-9a60-f172380a806b"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="60" y="3" width="440" height="16" uuid="e80034a8-cba8-41e9-9ad4-02cbb0fdedbe">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="19" width="363" height="16" uuid="40bb751c-67d0-407c-8024-3ffbcc2f4249">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{especie}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="35" width="363" height="16" uuid="5534dfa9-739e-473b-a7cd-2229db684751">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacao}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="51" width="363" height="16" uuid="603e8b00-89a8-45e7-bd43-223d26076e1f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00;¤ -#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="115" width="363" height="16" uuid="7d44dc43-afcc-4f2b-8ab1-38daacf13fb7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorSalarioBeneficio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="67" width="363" height="16" uuid="834c6ad5-f50c-4ddc-bbee-a0fcc8279ebe">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataCessacao}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00;¤ -#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="83" width="363" height="16" uuid="fb5f62c4-4705-42d3-98d0-cafcb79f219f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valorRendaReajustadaMesAtual}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="99" width="363" height="16" uuid="efa110ea-7629-4af1-b10e-360095e534b6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{indicaDCA}.booleanValue()?"SIM":"NÃO")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="131" width="363" height="16" uuid="d10be8e0-4888-4af1-88e5-396b001bd11f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricaoDoDiagnostico}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="147" width="363" height="16" uuid="60f8f96e-7b31-4b31-9a83-f52b386edf53">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicioPagamento}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="179" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="c0476a98-3b01-4ac3-bb8c-d183629bd4dd"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="163" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="269b43fa-4b21-41d0-8038-027aa94ecacd">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Data de início da incapacidade]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="179" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="9019abb9-c72a-40af-bc39-5313122b9ba4">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Data de início da doença]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="179" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="0111dee2-409e-4fa1-ad5a-9660fb4cef90"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="211" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="03706b41-982b-4759-b186-0b1614f207eb"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="195" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="c8b9feda-3d6b-442b-b0c5-7326c8c205a6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="195" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="10d247e3-d4f0-486b-ac7c-47e738d9f728"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="195" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="47f089b2-b49b-4e83-9a00-6b9f95116e47">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Código do motivo da cessação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="211" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="18fc0903-fae4-42fa-a0ab-b85557178021">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Código do motivo da suspensão]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="211" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="69a77efc-1a38-45b2-8793-2d9dd3ae48db"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="243" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="784e741f-5659-4915-8a3c-48d69ceec962"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="227" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="438e5c0c-26b4-4987-84e6-21d3193f069e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="227" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="3d71fbf8-93c3-45da-81ca-41ac78aee77f"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="227" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="c478a282-835b-4db0-b169-d38f36871da8">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Tipo de despacho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="243" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="dbcb0a5e-1b18-4d21-b4ef-fb78abdc703f">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Forma de filiação]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="243" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="16489dcf-4072-4627-bba7-ae462ef3c530"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="275" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="64b75f5e-ac5f-46c9-8607-354ca7f8caba"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="259" width="170" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="994f3abd-bec2-423c-aee0-3481ef06bcca">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="259" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="cfbf339d-d285-4dae-96ea-a9b38e0a94da"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="259" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="3f6b96fe-21be-4e8b-ba67-1f73aec3414a">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Ramo de atividade]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="275" width="160" height="16" forecolor="#4D4D4D" backcolor="rgba(255, 255, 255, 0.0)" uuid="2b55872d-2a09-45eb-92c3-43406571db54">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9" isBold="false"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[Tipo do segurado]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="170" y="275" width="363" height="16" forecolor="#E6E7E8" backcolor="#FFFFFF" uuid="955d2c9c-52b2-4c80-8b56-5605054534b5"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#B3B3B3"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="163" width="363" height="16" uuid="abd28843-3c45-4cb7-ac66-29ca3f4f75d9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicioIncapacidade}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="179" width="363" height="16" uuid="e4c17313-b845-4daf-98ab-1040ef3a31e5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicioDoenca}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="243" width="363" height="16" uuid="30bc7d10-5c5a-4b20-a5b5-79db88b13637">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricaoFormaFiliacao}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="195" width="363" height="16" uuid="298152ff-950e-4f69-b3c8-e298733621a4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoMotivoCessacao}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="211" width="363" height="16" uuid="d4532e89-0874-4849-9c50-909d0ad1454b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoMotivoSuspensao}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="227" width="363" height="16" uuid="223aba37-8be0-42b9-9751-4c53318fbd48">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricaoTipoDespacho}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="259" width="363" height="16" uuid="42d7ec2b-9401-42d4-ba56-22cb9fe1a618">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricaoRamoAtividade}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="170" y="275" width="363" height="16" uuid="14889b15-2b60-48e4-ba6d-d7e400ae78df">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="302b481f-f18a-440e-a516-87f75c002962"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Roboto" size="9"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descricaoTipoSegurado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

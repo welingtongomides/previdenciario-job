@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="carta_concessao_v2_sub_pos_reforma_pagina_inicial" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ce0a7775-5897-47a9-96a9-35df8c219e7c">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<import value="org.apache.commons.codec.binary.Base64"/>
+	<parameter name="cabecalhoConcalTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.CabecalhoConcalTO"/>
+	<parameter name="detalheConcalTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.DetalheConcalTO"/>
+	<parameter name="REIMPRESSAO_AUTENTICIDADE" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<variable name="TITULO" class="java.lang.String">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("21") ? "PENSÃO POR MORTE PREVIDENCIÁRIA" : $P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("25") ? "AUXÍLIO RECLUSÃO" : $P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("93") ? "PENSÃO POR MORTE ACIDENTÁRIA" :  $P{cabecalhoConcalTO}.getInfoBeneficioTO().getTipoBeneficioSemCodigo()]]></variableExpression>
+	</variable>
+	<variable name="CALENDARIO_BASE64" class="java.lang.String">
+		<variableExpression><![CDATA["iVBORw0KGgoAAAANSUhEUgAAACgAAAAmCAYAAAC29NkdAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAbJJREFUWIXtmL1OwlAYhl/AWhY7AAkGGGCQC5AIOqibyDX4h96Axs3opuhqFHEl6A0Al8AgExhhEhMwlYiBSGTrAHVreiw/rScBhvNMfb+87XnSkzZpTbIsy5hizHqLhUIRd4l76gXTmSzSmazu/oze4ne7jUrl7V9Saur1uqG+IijLMgbtttlM3uhh3WH8vU6v1xvZVQSTyRSe8vm+5bPTEyLH4wmUymVDcjzP4/bmmpgdHh1DkiRN12634eoyRgoCgNvlQiSyqTnB4XDgVbW94fAGQqGgIUGLxaKZRfd20e12iVmx+Izae03JhOCcICAYXBq5mN+/YEhuEIHAombWbDYJQd1P8aTQ/RSvr61iZTlEveDBftRQX7cgx3HgOM6ojwar1WqoTwhKkgRR/KCWoOGn0yEyIVitVnF+ERurUD/sdptyTAj6fD7sbG+NXUhNLpfDS6mkZEKQ53l4PO6xS6kRBIHIU/+aYYK0MEFamCAtTJAWJkgLE6SFCdLCBGlhgrQwQVqIr7pG4xOph8dJuQAARFEksiLonHei2Wqh0fgau5QajpuF1+tVsmnaf6L/AqKGcw950lQ9AAAAAElFTkSuQmCC"]]></variableExpression>
+	</variable>
+	<variable name="EXCLAMACAO_BASE64" class="java.lang.String">
+		<variableExpression><![CDATA["iVBORw0KGgoAAAANSUhEUgAAAA8AAAA3CAYAAADT/xCKAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAfJJREFUSIntlk1PE0EYx3+7O53ZthJ6KYm8WYMHgQuhEEOIhm+gCSRq4gc00a9gOGrRXlHaBkjgykupCcK2qYeV3dkt0Bm3Bw8+p53N85v//5l5ZjJOv9/v85chAPYaDdoXHWOo8miWiXI5hHe+1dlrNI3hzVcvmSiXcQGUlFZ2lQrzQ1gpS1hlgKUGS0vbUrftWyr7um1pCUuZpebEalvULGUOx3F0ZRs4dmltW1/cP7bNYam5HIFylpo9z8PzPCNYpW2HP82sq7Tt9Iz3wnLkyobb9c/ZNlS+batMz/RAk4D5bTLQnuGMZrYHDkZ25Sw1m6x2LidwXecW2EA5nWPVYekWHpGywcFIu7OyLVMCIvoQgnzep9fr3QkXi4XE2MnyJnGHp/yH9RD64Lzd5ktth9b+Pmdn53S7Afl8ganJhywvLbG4MJ+Ao61qtlq8//CRq6vrO5UW5p/yemsLz3Nj251OZygIsPv9B5+2t6OxC+HzcRh4E59rtSjXBTg4PDQCAYKgy9HxkW77pzEMRC/ksHLnvtTBuEl3AUrj41ZwqVSK4Sdzc8ag7/vMzkzH8Gq1ytjYAyN448VzhBAx7PuKd2/fDJ3g2eoK62tr0ThxGVxe/uJrvU6j2eTk9JQg6FIsFJiemmSluszjSiUxWaab5Dc+lXokxh1nwQAAAABJRU5ErkJggg=="]]></variableExpression>
+	</variable>
+	<variable name="TITULO_APOSENTADORIA" class="java.lang.String">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("41") ? "APOSENTADORIA POR IDADE" : $P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("42") ? "APOSENTADORIA POR TEMPO DE CONTRIBUIÇÃO" : ""]]></variableExpression>
+	</variable>
+	<variable name="TEM_SUBTITULO" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("41") || $P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("42")]]></variableExpression>
+	</variable>
+	<variable name="EH_APOSENTADORIA" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("41") || $P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("42")]]></variableExpression>
+	</variable>
+	<variable name="CPF" class="java.lang.String">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCpfFormatado()]]></variableExpression>
+		<initialValueExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCpfFormatado()]]></initialValueExpression>
+	</variable>
+	<variable name="CPF_OFUSCADO" class="java.lang.String">
+		<variableExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE}) ?
+($V{CPF} != null && $V{CPF}.length() == 14 ? $V{CPF}.replace($V{CPF}.subSequence(4, 11), "***-***") : "") :
+$V{CPF}]]></variableExpression>
+	</variable>
+	<variable name="NB" class="java.lang.String">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getNumeroBeneficioFormatado()]]></variableExpression>
+		<initialValueExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getNumeroBeneficioFormatado()]]></initialValueExpression>
+	</variable>
+	<variable name="NB_OFUSCADO" class="java.lang.String">
+		<variableExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE}) ?
+($V{NB} != null && $V{NB}.length() == 13 ? $V{NB}.replace($V{NB}.subSequence(4, 11), "***.***") : "") :
+$V{NB}]]></variableExpression>
+	</variable>
+	<group name="GroupRodape" footerPosition="StackAtBottom"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="87" splitType="Stretch">
+			<staticText>
+				<reportElement x="180" y="10" width="200" height="20" uuid="280a5b89-d880-4c38-b1ab-4d5e7aeb9d85"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[CARTA DE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="30" width="200" height="30" uuid="47bb77f4-1602-4eb2-b9fd-4bb0e2c2ad49"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="24"/>
+				</textElement>
+				<text><![CDATA[CONCESSÃO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="40" y="70" width="480" height="1" uuid="beb84804-4b5f-4173-a82a-a8e81e525db2"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineColor="#BDBFC1"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="250" y="70" width="60" height="1" uuid="d7395c40-d787-43dc-b87d-7ebb59bb27df"/>
+				<graphicElement>
+					<pen lineWidth="4.0" lineColor="#0054B2"/>
+				</graphicElement>
+			</line>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="40" y="0" width="480" height="20" uuid="73b98696-7890-4469-a3d6-b6cb051bfd4b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getNome()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="40" y="20" width="480" height="15" uuid="580c682e-b36c-4f14-aecd-bed323ac8607"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CPF " + $V{CPF_OFUSCADO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="40" y="50" width="480" height="20" uuid="2d1a180a-afd3-4307-87e8-6b03109c24fb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Comunicamos que foi <b>concedido</b> seu benefício: "]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[!$V{TEM_SUBTITULO}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="40" y="5" width="480" height="40" uuid="fdfb5f4c-92d7-4450-b3d2-fd4e7fc83cc2"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="17" isBold="true"/>
+					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TITULO}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="60">
+			<printWhenExpression><![CDATA[$V{TEM_SUBTITULO}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="40" y="35" width="480" height="20" uuid="5985210b-ca1b-4cae-b69e-292ed08fad25">
+					<printWhenExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getTpCalculoDescricao() != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="none">
+					<font size="10" isBold="false"/>
+					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getTpCalculoDescricao()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="40" y="5" width="480" height="30" uuid="8c025c8c-67f0-4b25-841f-a031f1a55c3e"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="17" isBold="true"/>
+					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TITULO_APOSENTADORIA}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="150">
+			<staticText>
+				<reportElement positionType="Float" x="40" y="0" width="229" height="20" uuid="0fe6a5f6-a4e3-448a-8f98-bf6056bf6291"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[NÚMERO DO BENEFÍCIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="0" width="130" height="20" uuid="9acdfe03-9480-4143-a860-6ea081833adf"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[VALOR DO BENEFÍCIO
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="420" y="0" width="99" height="20" uuid="967a4d39-118a-444b-9667-3100302336ef"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[(Renda Mensal Inicial)]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="40" y="20" width="229" height="40" uuid="83cdb769-2a34-4f2a-871e-39ae0fddd2ea"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{NB_OFUSCADO}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="330" y="20" width="189" height="40" uuid="55af0b5b-085c-4b63-8fae-e8f1ff0241fa"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getValorRendaMensalSemMoeda()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="20" width="40" height="40" uuid="7da797b1-561a-4cef-ad19-67b8088f33c3"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[R$]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="50" y="70" width="100" height="20" uuid="69e5b09f-acf0-4dc0-b0d1-0f3efad0ca41"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Solicitado em]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="160" y="70" width="100" height="20" uuid="0cbf4c08-7853-4a80-9763-6976462198ef"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Concedido em]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="50" y="90" width="100" height="20" uuid="33c9bda6-527c-4966-9ca1-2292d69c5eaf"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getDataRequerimento()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="160" y="90" width="100" height="20" uuid="9e3f538d-228e-4c5e-af6f-40637ff463d4"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getDataConcessaoBeneficio()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="50" y="110" width="110" height="20" uuid="6d976632-75f0-4147-adc9-29085fc48c51"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Início do benefício]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="50" y="130" width="100" height="20" uuid="6898225e-9a53-446d-82d4-b264b33fc4fd"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getInicioVigencia()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="160" y="110" width="119" height="20" uuid="0914b2a7-99eb-4ed1-8b61-172d5d8d3405"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Início do pagamento]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="160" y="130" width="100" height="20" uuid="6f029055-5420-4866-9159-7ee385ccc630"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getDataInicioPagamento()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="70" width="130" height="20" uuid="9794e069-c3a7-4780-a82d-cde86d091ce6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[DATA DE PAGAMENTO
+]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="330" y="90" width="189" height="40" uuid="79c19cde-2bcb-4c12-9a8c-395b9cf421df"/>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getDiaUtilPagamento() + "° dia útil do mês*"]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement positionType="Float" x="290" y="90" width="40" height="40" uuid="6d8fb560-b0f8-4cc3-905c-836b429436c2"/>
+				<box>
+					<pen lineColor="#DADADA"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<image hAlign="Center" vAlign="Middle" isUsingCache="true">
+					<reportElement positionType="Float" x="0" y="0" width="40" height="40" uuid="1b81817d-43f4-4f23-8109-6315e935c6a4"/>
+					<box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+						<pen lineColor="#DADADA"/>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[new ByteArrayInputStream(Base64.decodeBase64($V{CALENDARIO_BASE64}.getBytes()))]]></imageExpression>
+				</image>
+			</frame>
+		</band>
+		<band height="175">
+			<printWhenExpression><![CDATA[!$V{EH_APOSENTADORIA}]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" x="50" y="30" width="200" height="40" uuid="4298ad02-dc17-463b-871e-9f5de196cffe"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[* Se você tiver dúvidas sobre a data de pagamento, acesse a opção "Extrato de Pagamento do Benefício" no Meu INSS.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="0" width="130" height="20" uuid="f2fc57c8-e9d4-4b32-a060-a7ad1fa61b63"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Local de Pagamento]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="20" width="230" height="20" uuid="4bde5f0b-c7de-4c25-b2c2-537450314bd1"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Banco: " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getBanco()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="40" width="230" height="20" uuid="4706fce7-6e38-44dc-b5e9-ce404017a01a"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Agência: " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getAgenciaNumero() + " - " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getAgencia()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="60" width="59" height="20" uuid="c5f24e73-9f2b-4cad-b335-28a65b3864d4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Endereço]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="80" width="230" height="20" uuid="01b4e6c3-d7d5-4b05-ad6d-31ba49804856"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getOrgaoPagadorTO().getEndereco() + " - " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getBairro()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="40" y="100" width="485" height="75" uuid="39e1d5b4-374a-4520-a3b5-05585dd4add3"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph lineSpacing="Double"/>
+				</textElement>
+				<text><![CDATA[Após receber o primeiro pagamento: Se você quiser receber os próximos pagamentos em conta corrente ou poupança, basta ir ao banco escolhido. Leve seu documento de identificação e esta carta de concessão.]]></text>
+			</staticText>
+		</band>
+		<band height="200">
+			<printWhenExpression><![CDATA[$V{EH_APOSENTADORIA}]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="0" width="130" height="20" uuid="6e546882-c457-431d-94d4-831415b0924b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Local de Pagamento]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="20" width="230" height="20" uuid="d7af08b6-ffc3-466e-9ca5-9fe4b4afa141"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Banco: " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getBanco()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="40" width="230" height="20" uuid="7ec4197c-5191-4444-9702-d80147057a51"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Agência: " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getAgenciaNumero() + " - " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getAgencia()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="60" width="59" height="20" uuid="37726437-c1ca-45a0-ae26-b18529f1b6cf"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Endereço]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="80" width="230" height="20" uuid="5b2fe5b9-50ec-4d24-a18b-19e88fc862e4"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecalhoConcalTO}.getOrgaoPagadorTO().getEndereco() + " - " + $P{cabecalhoConcalTO}.getOrgaoPagadorTO().getBairro()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="40" y="154" width="480" height="20" uuid="c0613103-fb78-45fa-8a9a-50774571a966"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[COMBINAÇÃO DE BENEFÍCIOS (ACUMULAÇÃO)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="40" y="174" width="480" height="26" uuid="45922dbd-8f41-4181-a988-b1ae4e02d456">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[O cálculo do valor do benefício leva em consideração outros benefícios que você esteja recebendo.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="290" y="100" width="185" height="40" uuid="a54c7bcf-5f41-4ba9-abd8-4c976c743a24"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[* Se você tiver dúvidas sobre a data de pagamento, acesse a opção "Extrato de Pagamento do Benefício" no Meu INSS.]]></text>
+			</staticText>
+			<frame>
+				<reportElement positionType="Float" x="40" y="40" width="25" height="60" uuid="a5be5d51-c3b3-4b42-b7bf-75c93f468a76"/>
+				<box>
+					<pen lineColor="#DADADA"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#DADADA"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#DADADA"/>
+				</box>
+				<image hAlign="Center" vAlign="Middle" isUsingCache="true">
+					<reportElement positionType="Float" x="0" y="0" width="25" height="60" uuid="b12bac00-d8f5-4da3-875d-26ea73e77c68"/>
+					<box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+						<pen lineColor="#DADADA"/>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[new ByteArrayInputStream(Base64.decodeBase64($V{EXCLAMACAO_BASE64}.getBytes()))]]></imageExpression>
+				</image>
+			</frame>
+			<staticText>
+				<reportElement positionType="Float" x="70" y="30" width="160" height="20" uuid="3ccfbee2-c206-43e9-8e7a-52e6b92305e5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[DESISTÊNCIA DO BENEFÍCIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="70" y="50" width="209" height="60" uuid="6ca1df9c-0150-4002-9696-c4c2bd489b41"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Lembramos que se quiser desistir de sua aposentadoria, você não deve sacar o primeiro pagamento, nem o PIS, PASEP ou FGTS.]]></text>
+			</staticText>
+		</band>
+		<band height="52">
+			<staticText>
+				<reportElement positionType="Float" x="40" y="6" width="480" height="16" uuid="c164ec85-db1c-467b-a8b8-2a09a28f9bfc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[SEU CADASTRO NA PREVIDÊNCIA SOCIAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="40" y="22" width="480" height="30" uuid="265ebb12-3239-43ad-a175-d59a7d6704b5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Mantenha seus dados atualizados. Se precisar alterar nome, telefone, e-mail ou endereço, acesse o Meu INSS ou entre em contato pelo telefone 135.]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

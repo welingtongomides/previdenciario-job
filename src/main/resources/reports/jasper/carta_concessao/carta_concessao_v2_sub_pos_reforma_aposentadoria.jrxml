@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="carta_concessao_v2_sub_pos_reforma_aposentadoria" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="62920609-a057-4961-b500-217c481655bf">
+	<parameter name="cabecalhoConcalTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.CabecalhoConcalTO"/>
+	<parameter name="detalheConcalTO" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.DetalheConcalTO"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_aposentadoria_regras_transicao" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_1" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_direito_adquirido_pagina_1" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_direito_adquirido_pagina_2" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_descartes" class="java.lang.String"/>
+	<parameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_contribuicoes" class="java.lang.String"/>
+	<parameter name="NB_OFUSCADO" class="java.lang.String"/>
+	<parameter name="CPF_OFUSCADO" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<variable name="atividadeEC103" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.AtividadeConcalTO">
+		<variableExpression><![CDATA[$P{detalheConcalTO}.getAtividadesTO().get($P{detalheConcalTO}.getIndiceAtividadeEC103())]]></variableExpression>
+	</variable>
+	<variable name="atividadeDireitoAdquirido" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.AtividadeConcalTO">
+		<variableExpression><![CDATA[$P{detalheConcalTO}.getAtividadesTO().get($P{detalheConcalTO}.getIndiceAtividadeDireitoAdquirido())]]></variableExpression>
+	</variable>
+	<variable name="EH_APOSENTADORIA_41" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("41")]]></variableExpression>
+	</variable>
+	<variable name="EH_APOSENTADORIA_42" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{cabecalhoConcalTO}.getInfoBeneficioTO().getCodigoBeneficio().equals("42")]]></variableExpression>
+	</variable>
+	<variable name="POSSUI_EC103" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{detalheConcalTO}.getPossuiEC103() != null && $P{detalheConcalTO}.getPossuiEC103()]]></variableExpression>
+	</variable>
+	<variable name="POSSUI_DIR_ADQ" class="java.lang.Boolean">
+		<variableExpression><![CDATA[$P{detalheConcalTO}.getPossuiADQ() != null && $P{detalheConcalTO}.getPossuiADQ()]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="20" uuid="843d8a2b-2938-4bb9-b1c9-ec9e4e8b8cde"/>
+				<subreportParameter name="cabecalhoConcalTO">
+					<subreportParameterExpression><![CDATA[$P{cabecalhoConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="detalheConcalTO">
+					<subreportParameterExpression><![CDATA[$P{detalheConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NB_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{NB_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="CPF_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{CPF_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_41">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_41}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_42">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_42}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_aposentadoria_regras_transicao}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$V{POSSUI_EC103}]]></printWhenExpression>
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="20" uuid="a34d424d-60c9-456f-9e77-fa1edf6238dc"/>
+				<subreportParameter name="cabecalhoConcalTO">
+					<subreportParameterExpression><![CDATA[$P{cabecalhoConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="atividadeEC103">
+					<subreportParameterExpression><![CDATA[$V{atividadeEC103}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="detalheConcalTO">
+					<subreportParameterExpression><![CDATA[$P{detalheConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NB_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{NB_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="CPF_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{CPF_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_42">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_42}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_1}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$V{POSSUI_EC103}]]></printWhenExpression>
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="20" uuid="58bbe232-f208-45c2-8164-1caba87dd4be"/>
+				<subreportParameter name="cabecalhoConcalTO">
+					<subreportParameterExpression><![CDATA[$P{cabecalhoConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="detalheConcalTO">
+					<subreportParameterExpression><![CDATA[$P{detalheConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="atividadeEC103">
+					<subreportParameterExpression><![CDATA[$V{atividadeEC103}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NB_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{NB_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="CPF_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{CPF_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_descartes">
+					<subreportParameterExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_descartes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_contribuicoes">
+					<subreportParameterExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2_contribuicoes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_41">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_41}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_42">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_42}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="POSSUI_DIR_ADQ">
+					<subreportParameterExpression><![CDATA[$V{POSSUI_DIR_ADQ}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_EC103_pagina_2}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$V{POSSUI_DIR_ADQ}]]></printWhenExpression>
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="20" uuid="593dc056-d92f-4ee2-9597-fcd31af6a99b"/>
+				<subreportParameter name="cabecalhoConcalTO">
+					<subreportParameterExpression><![CDATA[$P{cabecalhoConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="detalheConcalTO">
+					<subreportParameterExpression><![CDATA[$P{detalheConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="atividadeDireitoAdquirido">
+					<subreportParameterExpression><![CDATA[$V{atividadeDireitoAdquirido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NB_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{NB_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="CPF_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{CPF_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_41">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_41}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="EH_APOSENTADORIA_42">
+					<subreportParameterExpression><![CDATA[$V{EH_APOSENTADORIA_42}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_direito_adquirido_pagina_1}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$V{POSSUI_DIR_ADQ}]]></printWhenExpression>
+			<subreport isUsingCache="true" runToBottom="true">
+				<reportElement positionType="Float" x="0" y="0" width="595" height="20" uuid="e3f2e6be-2b40-439b-b169-95bae7aa1b3c"/>
+				<subreportParameter name="cabecalhoConcalTO">
+					<subreportParameterExpression><![CDATA[$P{cabecalhoConcalTO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="atividadeDireitoAdquirido">
+					<subreportParameterExpression><![CDATA[$V{atividadeDireitoAdquirido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="NB_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{NB_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="CPF_OFUSCADO">
+					<subreportParameterExpression><![CDATA[$P{CPF_OFUSCADO}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{carta_concessao_v2_sub_pos_reforma_memoria_calculo_direito_adquirido_pagina_2}]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

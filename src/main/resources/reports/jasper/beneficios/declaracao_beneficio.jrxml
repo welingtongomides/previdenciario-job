@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="INSS - Portrait" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="f36e6cf8-ce01-4481-b15a-132c2ac23f71">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="175"/>
+	<import value="org.apache.commons.codec.binary.Base64"/>
+	<style name="Style1"/>
+	<subDataset name="DatasetDetalheBeneficio" uuid="2d0bacf8-e3a8-4e05-b262-9c7a9d3057e9">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="REIMPRESSAO_AUTENTICIDADE" class="java.lang.Boolean"/>
+		<queryString language="SQL">
+			<![CDATA[]]>
+		</queryString>
+		<field name="numero" class="java.lang.String">
+			<fieldDescription><![CDATA[numero]]></fieldDescription>
+		</field>
+		<field name="situacao" class="java.lang.String">
+			<fieldDescription><![CDATA[situacao]]></fieldDescription>
+		</field>
+		<field name="especie" class="java.lang.String">
+			<fieldDescription><![CDATA[especie]]></fieldDescription>
+		</field>
+		<field name="dataInicio" class="java.util.Date">
+			<fieldDescription><![CDATA[dataInicio]]></fieldDescription>
+		</field>
+		<field name="dataCessacao" class="java.util.Date">
+			<fieldDescription><![CDATA[dataCessacao]]></fieldDescription>
+		</field>
+		<field name="valorMensalidadeReajustadaPaga" class="java.lang.Double">
+			<fieldDescription><![CDATA[valorMensalidadeReajustadaPaga]]></fieldDescription>
+		</field>
+	</subDataset>
+	<parameter name="LOGO_INSS" class="java.io.InputStream"/>
+	<parameter name="LOCAL_DATA" class="java.lang.String"/>
+	<parameter name="hash" class="java.lang.String"/>
+	<parameter name="ASSINATURA_PRESIDENTE" class="java.io.InputStream"/>
+	<parameter name="CODIGO_AUTENTICIDADE" class="java.lang.String"/>
+	<parameter name="REIMPRESSAO_AUTENTICIDADE" class="java.lang.Boolean"/>
+	<parameter name="URI_QRCODE_AUTENTICIDADE" class="java.lang.String"/>
+	<parameter name="DATE_TIME" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<field name="nomeCompleto" class="java.lang.String">
+		<fieldDescription><![CDATA[nomeCompleto]]></fieldDescription>
+	</field>
+	<field name="listaBeneficios" class="java.util.List">
+		<fieldDescription><![CDATA[listaBeneficios]]></fieldDescription>
+	</field>
+	<field name="cpfFormatado" class="java.lang.String">
+		<fieldDescription><![CDATA[cpfFormatado]]></fieldDescription>
+	</field>
+	<field name="rg" class="java.lang.String">
+		<fieldDescription><![CDATA[rg]]></fieldDescription>
+	</field>
+	<field name="dataNascimento" class="java.lang.String">
+		<fieldDescription><![CDATA[dataNascimento]]></fieldDescription>
+	</field>
+	<variable name="ASSINATURA_PRESIDENTE_BASE64" class="java.lang.String">
+		<variableExpression><![CDATA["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"]]></variableExpression>
+	</variable>
+	<group name="footerReimpressao" footerPosition="StackAtBottom">
+		<groupExpression><![CDATA[$F{nomeCompleto}]]></groupExpression>
+		<groupFooter>
+			<band height="45">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE}]]></printWhenExpression>
+				<frame>
+					<reportElement x="0" y="22" width="555" height="15" uuid="88f98da3-068b-4fc7-b27f-c90012a39213">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="555" height="15" uuid="29ef7150-7665-4a05-a98d-a394b465c561">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<textElement verticalAlignment="Middle">
+							<font size="7"/>
+						</textElement>
+						<text><![CDATA[     Esta é uma nova emissão deste documento a partir do código de autenticidade e pode conter dados atualizados.]]></text>
+					</staticText>
+				</frame>
+				<staticText>
+					<reportElement x="0" y="0" width="555" height="15" uuid="83fccd6a-3b32-4e0f-af35-f7bc24f79df4">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="11">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="7" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Informações parcialmente preenchidas com asteriscos para proteger o titular do documento original.]]></text>
+				</staticText>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="footerComQRCode" footerPosition="StackAtBottom">
+		<groupFooter>
+			<band height="90">
+				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				<printWhenExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE} != null && !$P{REIMPRESSAO_AUTENTICIDADE}]]></printWhenExpression>
+				<frame>
+					<reportElement x="0" y="5" width="555" height="80" uuid="0e1560aa-e80e-4978-a495-a17c3b5e8fd9">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<image>
+						<reportElement x="100" y="0" width="80" height="80" uuid="42f1bf6d-0efa-4f79-a5be-a1000b0c8da7">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(new com.google.zxing.qrcode.QRCodeWriter().encode($P{URI_QRCODE_AUTENTICIDADE} + "?cod=" + $P{CODIGO_AUTENTICIDADE}, com.google.zxing.BarcodeFormat.QR_CODE, 300, 300))]]></imageExpression>
+					</image>
+					<textField textAdjust="StretchHeight">
+						<reportElement x="195" y="20" width="350" height="40" uuid="5a2cf5e8-e8bc-46b8-b0aa-5a75c2e0cf12">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<textFieldExpression><![CDATA["Você pode conferir a autenticidade do documento em\n" + 
+$P{URI_QRCODE_AUTENTICIDADE} +
+"\ncom o código "+$P{CODIGO_AUTENTICIDADE}]]></textFieldExpression>
+					</textField>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="70">
+			<frame>
+				<reportElement x="0" y="0" width="555" height="70" uuid="ebd5e2f6-ae14-4c15-80f0-2c7980a5e971">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<image isUsingCache="true">
+					<reportElement x="0" y="0" width="140" height="70" uuid="119ebf47-8c50-458f-80f0-aec8453f0581">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<imageExpression><![CDATA[$P{LOGO_INSS}]]></imageExpression>
+				</image>
+				<textField>
+					<reportElement x="0" y="0" width="555" height="70" uuid="5da0e835-6b3f-440a-90ac-c678895e05cb">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["INSS - INSTITUTO NACIONAL DO SEGURO SOCIAL"]]></textFieldExpression>
+				</textField>
+				<textField pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
+					<reportElement key="textField-1" x="360" y="50" width="195" height="14" uuid="66c2dfe0-f8f0-4875-89ed-20cfacb559af"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{DATE_TIME}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="52">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="52" uuid="73a4c267-6b86-4848-a24b-db0e26537df9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DECLARAÇÃO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="90">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<printWhenExpression><![CDATA[$F{listaBeneficios}==null || $F{listaBeneficios}.isEmpty()]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="555" height="90" uuid="ef758b4e-65d2-472c-b558-328c42855738">
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box padding="15" topPadding="15" leftPadding="15" bottomPadding="15" rightPadding="15"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<paragraph lineSpacing="Double" lineSpacingSize="1.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Declaramos que NÃO CONSTA no Sistema Único de Benefícios, nesta data, benefícios ativos que possuam como titular o CPF nº <u><b><i> " + 
+($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} ?($F{cpfFormatado} != null && $F{cpfFormatado}.length() == 14 ? $F{cpfFormatado}.replace($F{cpfFormatado}.subSequence(4, 11), "***-***") : "") :
+$F{cpfFormatado} )
++ "</i></b></u> pertencente a <u><b><i> " + $F{nomeCompleto} + "</i></b></u>."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="90">
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{listaBeneficios}!=null && !$F{listaBeneficios}.isEmpty()]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="555" height="90" uuid="caf8b9f0-2c64-4add-a14d-d3707269a964">
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box padding="15" topPadding="15" leftPadding="15" bottomPadding="15" rightPadding="15"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<paragraph lineSpacing="Double" lineSpacingSize="1.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Declaramos que CONSTA no Sistema Único de Benefícios, nesta data, a concessão do(s) seguinte(s) benefício(s) que possuam como titular o CPF nº <u><b><i>" + 
+($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} ?($F{cpfFormatado} != null && $F{cpfFormatado}.length() == 14 ? $F{cpfFormatado}.replace($F{cpfFormatado}.subSequence(4, 11), "***-***") : "") :
+$F{cpfFormatado} )
++ "</i></b></u> pertencente a <u><b><i> " + $F{nomeCompleto} + "</i></b></u>:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="60">
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{listaBeneficios}!=null && !$F{listaBeneficios}.isEmpty()]]></printWhenExpression>
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="60" isRemoveLineWhenBlank="true" uuid="55a44415-98da-4d3c-aa91-3022e5608eea">
+					<property name="local_mesure_unitx" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="DatasetDetalheBeneficio" uuid="ca2dcec2-e3a1-4887-a32d-0ef5af6c7308">
+						<datasetParameter name="REIMPRESSAO_AUTENTICIDADE">
+							<datasetParameterExpression><![CDATA[$P{REIMPRESSAO_AUTENTICIDADE}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaBeneficios})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="70" uuid="a68e5f9a-6d77-48ef-b62e-4a5d87365516">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="70" height="30" uuid="b19d69a9-0d8b-4dd6-935c-179b0e85db22">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Número do Benefício]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="70" height="30" uuid="894e1a25-eee6-4193-a78b-fbed457bfe40">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[($P{REIMPRESSAO_AUTENTICIDADE} != null && $P{REIMPRESSAO_AUTENTICIDADE} ?
+($F{numero} != null && $F{numero}.length() == 13 ? $F{numero}.replace($F{numero}.subSequence(4, 11), "***.***") : "") :
+$F{numero})]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100" uuid="44457bdc-e2a1-4a01-a9c8-eebf5577ce4c">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="100" height="30" uuid="914cd56e-dad0-4f62-a739-eb4775dd19d0">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Situação]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="100" height="30" uuid="1445b521-33b6-4e89-b15e-d66a5e489362">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{situacao}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="210" uuid="05009c18-cf7d-4814-adf1-bbdbb0d91768">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="210" height="30" uuid="8bce1f69-7164-49c3-89d5-08b3cd7daaaf">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Espécie]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="210" height="30" uuid="aa8dc277-fb80-4f92-838a-ffee266c40e8">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{especie}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="65" uuid="bda1c1a2-9592-47d5-955c-dfd8ce454929">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="65" height="30" uuid="b6ce2382-392e-48fe-a5f0-5270a9fa19a8">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Último Pgto.]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField pattern="¤ #,##0.00##;¤ -#,##0.00##" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="65" height="30" uuid="ba2324b8-e9cf-41d4-b677-1defa5b7a891">
+									<property name="local_mesure_unitx" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.x" value="px"/>
+									<property name="local_mesure_unity" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.y" value="px"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<box rightPadding="2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+									<font size="9"/>
+									<paragraph lineSpacing="Single"/>
+								</textElement>
+								<textFieldExpression><![CDATA["PENSÃO ALIMENTÍCIA".equals($F{especie}) ? "<font size=1>Consultar Histórico de Créditos</font>" : $F{valorMensalidadeReajustadaPaga}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="55" uuid="c8e26e2d-a68b-458a-a555-b19bac37be3c">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="55" height="30" uuid="3bcdd289-bbd0-4906-a85f-761df5b45724">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Início]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="55" height="30" uuid="e8797d03-399c-45e6-bca7-e61942874c5f">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dataInicio}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="55" uuid="535cf7eb-4baa-4c73-866d-219e08101c56">
+						<property name="local_mesure_unitwidth" value="pixel"/>
+						<jr:columnHeader height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<staticText>
+								<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="55" height="30" uuid="01c212d2-dad0-4a6d-9e6f-2fc4134809ba">
+									<property name="local_mesure_unitwidth" value="pixel"/>
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Cessação]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<box>
+								<topPen lineWidth="1.0"/>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="55" height="30" uuid="aa4441d1-6adc-4e7f-b293-54943182f4b6">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dataCessacao}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+		<band height="50">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<printWhenExpression><![CDATA[$F{listaBeneficios}!=null && !$F{listaBeneficios}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="30" uuid="ed192201-9572-4e60-aed8-1cf6e9b552f3">
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font isItalic="true"/>
+				</textElement>
+				<text><![CDATA[*Último Pgto: Refere-se ao valor atualizado da renda mensal inicial, reajustado pelos índices de correção monetária. Se a espécie for Pensão Alimentícia, o valor deverá ser consultado no histórico de créditos.]]></text>
+			</staticText>
+		</band>
+		<band height="100" splitType="Prevent">
+			<textField>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="49" width="240" height="29" uuid="6038cf26-1196-4204-98b3-455ec7b1e66c">
+					<property name="local_mesure_unitx" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{LOCAL_DATA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="240" y="70" width="315" height="13" uuid="c3d632a9-073d-4f74-9691-bc92a6520117"/>
+				<textElement textAlignment="Center">
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[José Carlos Oliveira]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="240" y="79" width="315" height="12" uuid="4ca5db5c-59c4-4e44-84cb-94aa16de654d"/>
+				<textElement textAlignment="Center">
+					<font size="9" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Presidente do INSS]]></text>
+			</staticText>
+			<image hAlign="Center">
+				<reportElement x="310" y="5" width="170" height="66" uuid="6df9b089-2a86-44eb-a8a7-8b037fd1a774"/>
+				<imageExpression><![CDATA[new ByteArrayInputStream(Base64.decodeBase64($V{ASSINATURA_PRESIDENTE_BASE64}.getBytes()))]]></imageExpression>
+			</image>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="16">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<staticText>
+				<reportElement key="textoRodape" x="0" y="0" width="555" height="16" uuid="8b2f185d-ba91-4460-8de6-4204c9741dc9">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[     O INSS poderá rever a qualquer tempo as informações constantes desta declaração, conforme art. 19, § 3° do Decreto 3.048/99.]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

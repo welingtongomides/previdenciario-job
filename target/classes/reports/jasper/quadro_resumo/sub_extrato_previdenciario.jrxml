@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sub_extrato_previdenciario" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="016cd12a-4cec-419e-983e-891ab0233e69">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="JSON_PREV"/>
+	<subDataset name="dsVinculos" whenResourceMissingType="Empty" uuid="c790d82f-474c-4fae-96bc-c2510c28995f">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="numeroDocumento" class="java.lang.Long">
+			<property name="net.sf.jasperreports.json.field.expression" value="numeroDocumento"/>
+			<fieldDescription><![CDATA[numeroDocumento]]></fieldDescription>
+		</field>
+		<field name="tipoFiliado" class="java.lang.String">
+			<property name="net.sf.jasperreports.json.field.expression" value="tipoFiliado"/>
+			<fieldDescription><![CDATA[tipoFiliado]]></fieldDescription>
+		</field>
+		<field name="fonteInformacao" class="java.lang.String">
+			<property name="net.sf.jasperreports.json.field.expression" value="fonteInformacao"/>
+			<fieldDescription><![CDATA[fonteInformacao]]></fieldDescription>
+		</field>
+		<field name="csTipoFonteInformacao" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.CsTipoFonteInformacao">
+			<property name="net.sf.jasperreports.json.field.expression" value="csTipoFonteInformacao"/>
+			<fieldDescription><![CDATA[csTipoFonteInformacao]]></fieldDescription>
+		</field>
+		<field name="dataInicio" class="java.util.Date">
+			<property name="net.sf.jasperreports.json.field.expression" value="dataInicio"/>
+			<fieldDescription><![CDATA[dataInicio]]></fieldDescription>
+		</field>
+		<field name="dataFim" class="java.util.Date">
+			<property name="net.sf.jasperreports.json.field.expression" value="dataFim"/>
+			<fieldDescription><![CDATA[dataFim]]></fieldDescription>
+		</field>
+		<field name="vinculoTrabalhista" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+			<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+		</field>
+		<field name="vinculoContribuicao" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoContribuicao"/>
+			<fieldDescription><![CDATA[vinculoContribuicao]]></fieldDescription>
+		</field>
+		<field name="vinculoTrabalhadorAvulso" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhadorAvulso"/>
+			<fieldDescription><![CDATA[vinculoTrabalhadorAvulso]]></fieldDescription>
+		</field>
+		<field name="vinculoPrestadorServico" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoPrestadorServico"/>
+			<fieldDescription><![CDATA[vinculoPrestadorServico]]></fieldDescription>
+		</field>
+		<field name="vinculoBeneficioExterior" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoBeneficioExterior"/>
+			<fieldDescription><![CDATA[vinculoBeneficioExterior]]></fieldDescription>
+		</field>
+		<field name="vinculoServicoExterior" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoServicoExterior"/>
+			<fieldDescription><![CDATA[vinculoServicoExterior]]></fieldDescription>
+		</field>
+		<field name="vinculoReclusao" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoReclusao"/>
+			<fieldDescription><![CDATA[vinculoReclusao]]></fieldDescription>
+		</field>
+		<field name="vinculoSeguroDesemprego" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoSeguroDesemprego"/>
+			<fieldDescription><![CDATA[vinculoSeguroDesemprego]]></fieldDescription>
+		</field>
+		<field name="vinculoPeriodoHomologado" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoPeriodoHomologado"/>
+			<fieldDescription><![CDATA[vinculoPeriodoHomologado]]></fieldDescription>
+		</field>
+		<field name="vinculoSeguradoEspecial" class="java.lang.Boolean">
+			<property name="net.sf.jasperreports.json.field.expression" value="vinculoSeguradoEspecial"/>
+			<fieldDescription><![CDATA[vinculoSeguradoEspecial]]></fieldDescription>
+		</field>
+	</subDataset>
+	<queryString language="json">
+		<![CDATA[dossiePrevidenciario.extratoPrevidenciario.listaVinculosTO]]>
+	</queryString>
+	<field name="tipoFiliado" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="tipoFiliado"/>
+		<fieldDescription><![CDATA[tipoFiliado]]></fieldDescription>
+	</field>
+	<field name="fonteInformacao" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="fonteInformacao"/>
+		<fieldDescription><![CDATA[fonteInformacao]]></fieldDescription>
+	</field>
+	<field name="numeroDocumento" class="java.lang.Long">
+		<property name="net.sf.jasperreports.json.field.expression" value="numeroDocumento"/>
+		<fieldDescription><![CDATA[numeroDocumento]]></fieldDescription>
+	</field>
+	<field name="dataInicio" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataInicio"/>
+		<fieldDescription><![CDATA[dataInicio]]></fieldDescription>
+	</field>
+	<field name="dataFim" class="java.util.Date">
+		<property name="net.sf.jasperreports.json.field.expression" value="dataFim"/>
+		<fieldDescription><![CDATA[dataFim]]></fieldDescription>
+	</field>
+	<field name="vinculoTrabalhista" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="csTipoFonteInformacao" class="br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.CsTipoFonteInformacao"/>
+	<field name="vinculoBeneficio" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoContribuicao" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoTrabalhadorAvulso" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoPrestadorServico" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoSeguradoEspecial" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoBeneficioExterior" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoServicoExterior" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoReclusao" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoSeguroDesemprego" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<field name="vinculoPeriodoHomologado" class="java.lang.Boolean">
+		<property name="net.sf.jasperreports.json.field.expression" value="vinculoTrabalhista"/>
+		<fieldDescription><![CDATA[vinculoTrabalhista]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="24">
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="20" backcolor="#009EDD" uuid="77e0fa9b-d852-48b6-ac4a-9635f5cd4925">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineColor="#80CFEE"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="20" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="7fa215b4-8f10-4515-8abc-537a773baac0">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="11" isBold="true"/>
+					<paragraph leftIndent="8" rightIndent="8"/>
+				</textElement>
+				<text><![CDATA[EXTRATO PREVIDENCIÁRIO]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="80" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="43f37510-16c0-4390-a01c-8e2b1c99ea7f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="80" y="0" width="80" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="4b83668d-c8b0-4366-b703-9020220470d4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="160" y="0" width="79" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="e2560358-e5d9-4a7f-b388-d3f2e818877e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="239" y="0" width="79" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="60cc1d9e-f868-433a-90be-5814a215fdd1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="318" y="0" width="79" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="5c0212bc-f16a-4122-92e5-ab770a88cdc5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="397" y="0" width="79" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="e397da82-0eca-4499-a65d-fbefb227a7e0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="476" y="0" width="79" height="30" forecolor="#ABBBC6" backcolor="#9ECFEF" uuid="31b63a30-7142-462e-9202-a42ffa1d1a01">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="0" width="80" height="30" uuid="4008bee9-4ab3-4e2c-8e92-e0ac37481c19"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Número do
+documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="0" width="80" height="30" uuid="5b11fc83-e8d0-4a81-bffe-03e646f061bd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Tipo do filiado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="0" width="79" height="30" uuid="21edce2a-675d-4caf-b8a2-0d81d5480ca1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Fonte de
+Informação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="239" y="0" width="79" height="30" uuid="3f8cfb85-5e3e-4735-9c51-b9238692bb25"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Tipo da fonte de
+Informação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="318" y="0" width="79" height="30" uuid="f698b74e-4584-452f-adf6-38a2848528b0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Data de início]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="397" y="0" width="79" height="30" uuid="c1b4e336-7713-4dd2-87eb-8978cd2fd89e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Data fim]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="476" y="0" width="79" height="30" uuid="f4329e47-60dd-4496-b3fd-69a8ee3680c4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto Medium" size="9"/>
+				</textElement>
+				<text><![CDATA[Vínculo
+trabalhista]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="80" height="16" uuid="9362aff8-4ae2-44c5-a4a6-970281797a46">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="80" height="16" uuid="7e620dd1-8060-4241-ba75-03a3894f8998">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numeroDocumento}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="80" y="0" width="80" height="16" uuid="7d1ec539-8752-4e62-9ee3-2287031f2cdf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="80" y="0" width="80" height="16" uuid="2dbbf212-c0c7-4094-89ca-647f65487fec">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vinculoTrabalhista}?"Empregado":$F{vinculoBeneficio}?"Benefício":$F{vinculoContribuicao}?"Contribuição":$F{vinculoTrabalhadorAvulso}?"Trabalhador Avulso":$F{vinculoPrestadorServico}?"Prestador Serviço":$F{vinculoSeguradoEspecial}?"Segurado Especial":$F{vinculoBeneficioExterior}?"Beneficio Exterior":$F{vinculoServicoExterior}?"Serviço Exterior":$F{vinculoReclusao}?"Reclusão":$F{vinculoSeguroDesemprego}?"Seguro Desemprego":$F{vinculoPeriodoHomologado}?"Período Homologado":"Não Informado"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="160" y="0" width="79" height="16" uuid="00ecb57d-b949-4452-8ca9-8c12c6c4068c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="160" y="0" width="79" height="16" uuid="de156ab5-ece2-416a-aa8b-04c6036bc955">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fonteInformacao}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="239" y="0" width="79" height="16" uuid="f87a8f28-4800-465f-9776-d4170e583a8a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="239" y="0" width="79" height="16" uuid="fde31fdd-0875-4d89-880a-ba50a10e4c09">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{csTipoFonteInformacao}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="318" y="0" width="79" height="16" uuid="42634c86-c1c6-4cfa-852f-e5968bac18d8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="318" y="0" width="79" height="16" uuid="b267d4cd-1723-4259-88b6-4cfae0878269">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataInicio}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="397" y="0" width="79" height="16" uuid="89694b52-ea2e-4872-851a-4e2a60eed7e1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="397" y="0" width="79" height="16" uuid="e0e94b49-6dd5-42db-88c6-83f19c675d72">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataFim}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="476" y="0" width="79" height="16" uuid="2d7d6945-2b01-40c7-8cd8-5382bbf82ba3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineColor="#ABBBC6"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="476" y="0" width="79" height="16" uuid="ac95cc28-8d92-433e-8cdf-c97de1db1875">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="da6f19d3-2abb-4170-8602-1b6b4263bd6b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Roboto" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vinculoTrabalhista}?"SIM":"NÃO"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
