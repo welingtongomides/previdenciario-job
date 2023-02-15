@@ -17,10 +17,6 @@ import org.springframework.stereotype.Service;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.repositories.IntimacaoJudicialRepository;
-import br.jus.pdpj.previdenciario.services.DossieMedicoService;
-import br.jus.pdpj.previdenciario.services.DossiePrevidenciarioService;
-import br.jus.pdpj.previdenciario.services.IntimacaoJudicialService;
-import br.jus.pdpj.previdenciario.services.PedidoDossieService;
 
 @Service
 @Configuration

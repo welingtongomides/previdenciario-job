@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PrevidenciarioApplication {
+public class PrevidenciarioBatchApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(PrevidenciarioApplication.class, args);
+		SpringApplication.run(PrevidenciarioBatchApplication.class, args);
 	}
 
 //	@Bean
