@@ -1,11 +1,6 @@
 package br.jus.pdpj.previdenciario.services;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 import javax.validation.constraints.NotNull;
 
@@ -17,7 +12,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -26,14 +20,11 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import br.jus.pdpj.previdenciario.client.IDossiePrevidenciarioApi;
-import br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.InputDossiePrevidenciarioDataPrev;
 import br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.RetornoDossiePrevidenciarioTO;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
-import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.ProtocoloTO;
-import br.jus.pdpj.previdenciario.models.dtos.input.dossieprevidenciario.InputDossiePrevidenciario;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.previdenciario.models.mappers.DossiePrevidenciarioMapper;
@@ -53,12 +44,12 @@ import feign.FeignException.FeignServerException;
 @Service
 public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 
-	private DossiePrevidenciarioMapper dossiePrevidenciarioMapper = MapperFactory
-			.build(DossiePrevidenciarioMapper.class);
+//	private DossiePrevidenciarioMapper dossiePrevidenciarioMapper = MapperFactory
+//			.build(DossiePrevidenciarioMapper.class);
 
 	private static final Logger logger = LoggerFactory.getLogger(DossiePrevidenciarioService.class); 
 
-	private ProtocoloInssMapper protocoloInssMapper = MapperFactory.build(ProtocoloInssMapper.class);
+	// private ProtocoloInssMapper protocoloInssMapper = MapperFactory.build(ProtocoloInssMapper.class);
 	
 	@Value("${dataprev-config.dossieprevidenciario.producao}")
 	private boolean ambienteProducao;
@@ -439,11 +430,7 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 
 				}
 
-
-
 			}
-
-
 
 			String json = createJsonMessage(HttpStatus.BAD_REQUEST.value(), "O Dossiê encontra-se com status: "
 					+ pedidoDossie.getProtocoloDossieAtivo().getStatusDossie().name());				
@@ -528,11 +515,8 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 							"RealizouEntregaDossiePrevidenciario");
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
-
 					adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
-
 				}
-
 			}
 
 		} catch (FeignServerException e) {

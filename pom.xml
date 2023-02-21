@@ -27,6 +27,14 @@
 		<jasperreports.version>6.17.0</jasperreports.version>
 	</properties>
 	<dependencies>
+		<dependency>
+			<groupId>org.springframework.batch</groupId>
+			<artifactId>spring-batch-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-batch</artifactId>
+		</dependency>
 		<!-- https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-ui -->
 		<!-- <dependency> <groupId>org.springdoc</groupId> <artifactId>springdoc-openapi-ui</artifactId> 
 			<version>${springdoc.version}</version> </dependency> -->
@@ -217,7 +225,7 @@
 		</dependencies>
 	</dependencyManagement>
 	<build>
-		<finalName>previdenciario</finalName>
+		<finalName>previdenciario-batch</finalName>
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
@@ -244,9 +252,16 @@
 				<plugin>
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
-					<!-- configuration>
-						<addResources>true</addResources>
-					</configuration -->
+					<configuration>
+						<mainClass>br.jus.pdpj.previdenciario.PrevidenciarioBatchApplication</mainClass>
+					</configuration>
+					<executions>
+						<execution>
+							<goals>
+								<goal>repackage</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
@@ -282,6 +297,7 @@
 							<goals>
 								<goal>compile</goal>
 								<goal>test-compile</goal>
+								<goal>repackage</goal>
 							</goals>
 						</execution>
 					</executions>

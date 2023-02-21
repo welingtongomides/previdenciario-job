@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2023-02-15T15:28:07-0300",
-    comments = "version: 1.3.1.Final, compiler: Eclipse JDT (IDE) 1.4.100.v20220318-0906, environment: Java 17.0.3 (Eclipse Adoptium)"
+    date = "2023-02-21T16:02:58-0300",
+    comments = "version: 1.3.1.Final, compiler: javac, environment: Java 18.0.1.1 (Oracle Corporation)"
 )
 @Component
 public class ProtocoloInssMapperImpl extends ProtocoloInssMapper {
@@ -37,22 +37,22 @@ public class ProtocoloInssMapperImpl extends ProtocoloInssMapper {
     }
 
     @Override
-    public ProtocoloDossie toModel(ProtocoloTO arg0) {
-        if ( arg0 == null ) {
+    public ProtocoloDossie toModel(ProtocoloTO entity) {
+        if ( entity == null ) {
             return null;
         }
 
         ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 
-        protocoloDossie.setProtocolo( arg0.getProtocolo() );
-        if ( arg0.getStatusDossie() != null ) {
-            protocoloDossie.setStatusDossie( Enum.valueOf( StatusDossieEnum.class, arg0.getStatusDossie() ) );
+        protocoloDossie.setProtocolo( entity.getProtocolo() );
+        if ( entity.getStatusDossie() != null ) {
+            protocoloDossie.setStatusDossie( Enum.valueOf( StatusDossieEnum.class, entity.getStatusDossie() ) );
         }
-        if ( arg0.getTipoDossie() != null ) {
-            protocoloDossie.setTipoDossie( Enum.valueOf( TipoDossieEnum.class, arg0.getTipoDossie() ) );
+        if ( entity.getTipoDossie() != null ) {
+            protocoloDossie.setTipoDossie( Enum.valueOf( TipoDossieEnum.class, entity.getTipoDossie() ) );
         }
-        protocoloDossie.setParametro( arg0.getParametro() );
-        protocoloDossie.setTipoParametro( arg0.getTipoParametro() );
+        protocoloDossie.setParametro( entity.getParametro() );
+        protocoloDossie.setTipoParametro( entity.getTipoParametro() );
 
         return protocoloDossie;
     }

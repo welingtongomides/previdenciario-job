@@ -47,19 +47,17 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\entities\intimacaojudicial\ProcessoJudicial.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\services\PrevidenciarioBaseService.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\InstituicaoBancariaTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\bensibe\enums\EnumTipoPesquisaBensibe.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CtpsTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\extratocnis\to\PeriodoServicoExteriorTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\annotations\ConditionalRequired.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RegimeJuridicoTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\IEnderecosApi.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\entities\intimacaojudicial\Sentenca.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\IPapApi.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\annotations\ConditionalsRepresentanteLegal.java
+C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\PrevidenciarioBatchApplication.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\amqp\DomainEventMessageService.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\IndicadorTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\ResponsePessoaFisicaDTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\bensibe\enums\EnumTipoRetornoBensibe.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossiemedico\MedicoSabiTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\annotations\validators\ConditionalValidator.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\ProtocoloRecebimentoIntimacaoPDPJ.java
@@ -108,7 +106,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\AAPTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\OrientacaoSexualDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\cnis\pf\to\DocumentoEstrangeiroTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\bensibe\enums\EnumTipoSeguradoBensibe.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\annotations\EnumPattern.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cabecalhoprocessual\ResponsePageProcessoDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RemuneracaoImpressaoTO.java
@@ -158,7 +155,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\prev
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\cnis\pf\to\CtpsTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\DocumentoEstrangeiroTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\ProcessoJudicial.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\utils\CentralServiceUtil.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PendenciaTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\PaisDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\ExtratoPrevidenciarioTO.java
@@ -265,7 +261,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\concal\to\IndiceTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossiemedico\RequerenteSABITO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\OcorrenciaTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\bensibe\enums\SituacaoBeneficioSibe.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\repositories\ProtocoloIntimacaoRepository.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\utils\HashUtils.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionintPessoaFisicaDTO.java
@@ -303,7 +298,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\prev
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\TipoStatusCredito.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CsNaturezaOcupacao.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\listeners\EnversListener.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\PrevidenciarioApplication.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\utils\ClientUtil.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\exceptions\DataprevClientErrorDecoder.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CabecalhoTO.java
@@ -323,7 +317,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\prev
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cabecalhoprocessual\ParteDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\EnderecoDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\cnis\pf\to\EnderecoTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\concal\enums\TipoResumoConcalEnum.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionDTOintEnderecoDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\VinculoTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\sub\to\DetalheBeneficio.java
@@ -364,7 +357,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\entities\intimacaojudicial\Beneficio.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\MensagemTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\clients\inss\model\ProtocoloDemanda.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\concal\enums\TipoAtividadeConcalEnum.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\extratocnis\to\RemuneracaoParcelaTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\DeclaracaoBeneficio.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossiemedico\LaudoSabiTO.java
@@ -403,7 +395,6 @@ C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\prev
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\extratocnis\enums\CsRegimePrevidenciario.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CertidaoCivilTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\ProcuradoriaTO.java
-C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\configurations\SwaggerConfig.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\gov\dataprev\centralservice\extratocnis\to\PeriodoHomologadoTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\dtos\input\enderecos\EnderecoDTO.java
 C:\Desenvolvimento\workspace\previdenciario-batch\src\main\java\br\jus\pdpj\previdenciario\models\mappers\DadosIntimacaoOutputMapper.java

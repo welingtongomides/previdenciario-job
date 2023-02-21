@@ -89,7 +89,6 @@ br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\AAPTO.class
 br\jus\pdpj\previdenciario\models\entities\intimacaojudicial\BeneficioIntimacao.class
 br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\TipoStatusCredito.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RemuneracaoOcupacaoTO.class
-br\gov\dataprev\centralservice\concal\enums\TipoAtividadeConcalEnum.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\TipoRedeSocialDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\enderecos\Response.class
 br\jus\pdpj\previdenciario\annotations\validators\ConditionalRepresentanteLegalValidator.class
@@ -138,7 +137,6 @@ br\gov\dataprev\centralservice\extratocnis\to\VinculoTO.class
 br\jus\pdpj\previdenciario\enums\MsgNotificacaoDossieMedicoEnum.class
 br\gov\dataprev\centralservice\concal\to\DetalheConcalTO.class
 br\jus\pdpj\previdenciario\models\mappers\DossiePrevidenciarioMapper$1.class
-br\gov\dataprev\centralservice\concal\enums\TipoResumoConcalEnum.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\EloTO.class
 br\gov\dataprev\centralservice\extratocnis\to\PeriodoHomologadoTO.class
 br\jus\pdpj\previdenciario\annotations\validators\ConditionalRequiredValidator.class
@@ -201,7 +199,6 @@ br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\MunicipioTO.class
 br\jus\pdpj\previdenciario\models\entities\PedidoDossie.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PeriodoBeneficioExteriorTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cabecalhoprocessual\AssuntoDTO.class
-br\jus\pdpj\previdenciario\PrevidenciarioApplication.class
 br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\InvalidacaoTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionintTelefoneDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\Tarefa.class
@@ -293,7 +290,6 @@ br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\DetalheConcalTO.cla
 br\jus\pdpj\previdenciario\models\Erro.class
 br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\EspecieBeneficioTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PeriodoEstabelecimentoTO.class
-br\jus\pdpj\previdenciario\client\IPapApi.class
 br\gov\dataprev\centralservice\concal\to\SemDescarteTO.class
 br\jus\pdpj\previdenciario\controllers\PdpjRestController.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\InputDossiePrevidenciarioDataPrev.class
@@ -321,7 +317,6 @@ br\jus\pdpj\previdenciario\models\dtos\output\DownloadSentencaJudicial.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\IndiceTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\EnderecoDiligenciaDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\Servico.class
-br\gov\dataprev\centralservice\bensibe\enums\SituacaoBeneficioSibe.class
 br\jus\pdpj\previdenciario\services\PrevidenciarioBaseService$1.class
 br\gov\dataprev\centralservice\extratocnis\to\RemuneracaoParcelaTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cabecalhoprocessual\ResponsePageProcessoDTO.class
@@ -344,7 +339,6 @@ br\jus\pdpj\previdenciario\models\mappers\DadosIntimacaoOutputMapper$1.class
 br\jus\pdpj\previdenciario\clients\inss\model\Erro$CodigoEnum.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\DocumentoDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\EstadoCivilDTO.class
-br\gov\dataprev\centralservice\bensibe\enums\EnumTipoSeguradoBensibe.class
 br\jus\pdpj\previdenciario\models\EnvelopeResponse.class
 br\jus\pdpj\previdenciario\models\dtos\input\cabecalhoprocessual\Page.class
 br\gov\dataprev\centralservice\extratocnis\to\RemuneracaoImpressaoTO.class
@@ -354,7 +348,6 @@ br\jus\pdpj\previdenciario\enums\StatusProtocoloIntimacao.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PeriodoServicoExteriorTO.class
 br\gov\dataprev\centralservice\concal\to\RespostaConcalTO.class
 br\gov\dataprev\centralservice\cnis\pf\to\PassaporteTO.class
-br\jus\pdpj\previdenciario\configurations\SwaggerConfig.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\PaisDTO.class
 br\gov\dataprev\centralservice\extratocnis\to\IndicadorTO.class
 br\jus\pdpj\previdenciario\enums\StatusDemandaEnum.class
@@ -394,6 +387,7 @@ br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PeriodoSeguroDesemp
 br\jus\pdpj\previdenciario\models\dtos\input\enderecos\MunicipioDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\Erro.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionMetadataint.class
+br\jus\pdpj\previdenciario\PrevidenciarioBatchApplication$2.class
 br\gov\dataprev\centralservice\extratocnis\enums\CsTipoFonteInformacao.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\DossiePrevidenciarioTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CartorioTO.class
@@ -446,6 +440,7 @@ br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\InclusaoAlteracaoPe
 br\jus\pdpj\previdenciario\client\IDossieMedicoApi.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\ComDescarteTO.class
 br\jus\pdpj\previdenciario\services\IntimacaoJudicialService.class
+br\jus\pdpj\previdenciario\PrevidenciarioBatchApplication$1.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionintPessoaJuridicaLightDTO.class
 br\jus\pdpj\previdenciario\client\IIntimacaoJudicialApi.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\ContribuicaoConsolidadaTO.class
@@ -457,7 +452,6 @@ br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\APSTO.class
 br\jus\pdpj\previdenciario\annotations\ConditionalsRepresentanteLegal.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RespostaConcalTO.class
 br\jus\pdpj\previdenciario\models\laudomedico\DossieMedicoTO.class
-br\gov\dataprev\centralservice\bensibe\enums\EnumTipoRetornoBensibe.class
 br\jus\pdpj\previdenciario\models\dtos\input\intimacaojudicial\InformacoesIntimacao.class
 br\gov\dataprev\centralservice\to\ws\DadosConsultaTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\AcertoTO.class
@@ -465,7 +459,6 @@ br\jus\pdpj\previdenciario\configurations\JacksonConfigurations$IgnoreHibernateP
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RemuneracaoTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\PassaporteTO.class
 br\jus\pdpj\previdenciario\models\laudomedico\BeneficioSABITO.class
-br\gov\dataprev\centralservice\bensibe\enums\EnumTipoPesquisaBensibe.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\AgenciaBancariaTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\OcorrenciaTO.class
 br\jus\pdpj\previdenciario\models\mappers\ProtocoloInssMapper.class
@@ -473,6 +466,7 @@ br\jus\pdpj\previdenciario\repositories\ServicoIntimacaoRepository.class
 br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\MunicipioTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\HistoricoCreditoCidadaoTO.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\CreditoTO.class
+br\jus\pdpj\previdenciario\PrevidenciarioBatchApplication$3.class
 br\jus\pdpj\previdenciario\client\input\dossieprevidenciario\RemuneracaoImpressaoTO.class
 br\jus\pdpj\previdenciario\clients\inss\model\OutputDataPrevToken.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\RevisionintEnteDespersonalizadoDTO.class
@@ -486,6 +480,7 @@ br\gov\dataprev\centralservice\extratocnis\to\PeriodoServicoExteriorTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\PessoaConsultaDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\cadastropessoas\PessoaJuridicaLightDTO$PorteEnum.class
 br\jus\pdpj\previdenciario\models\mappers\DadosIntimacaoOutputMapperImpl.class
+br\jus\pdpj\previdenciario\PrevidenciarioBatchApplication.class
 br\gov\dataprev\centralservice\to\ws\v1\sibe\hiscre\HistoricoCreditoCidadaoTO.class
 br\jus\pdpj\previdenciario\enums\DominioPadraoSimNaoEnum.class
 br\jus\pdpj\previdenciario\annotations\Conditional.class
@@ -502,4 +497,3 @@ br\jus\pdpj\previdenciario\client\input\dossiemedico\RequerimentoSABITO.class
 br\jus\pdpj\previdenciario\models\repositorio\DownloadDTO.class
 br\jus\pdpj\previdenciario\models\dtos\input\enderecos\InclusaoAlteracaoEnderecoDTO.class
 br\jus\pdpj\previdenciario\client\input\dossiemedico\BeneficioSABITO.class
-br\jus\pdpj\previdenciario\utils\CentralServiceUtil.class

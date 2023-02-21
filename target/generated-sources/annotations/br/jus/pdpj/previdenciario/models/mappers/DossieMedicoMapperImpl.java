@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2023-02-15T15:28:07-0300",
-    comments = "version: 1.3.1.Final, compiler: Eclipse JDT (IDE) 1.4.100.v20220318-0906, environment: Java 17.0.3 (Eclipse Adoptium)"
+    date = "2023-02-21T16:02:58-0300",
+    comments = "version: 1.3.1.Final, compiler: javac, environment: Java 18.0.1.1 (Oracle Corporation)"
 )
 @Component
 public class DossieMedicoMapperImpl extends DossieMedicoMapper {
@@ -28,15 +28,15 @@ public class DossieMedicoMapperImpl extends DossieMedicoMapper {
     }
 
     @Override
-    public InputDossieMedico toModel(PedidoDossie arg0) {
-        if ( arg0 == null ) {
+    public InputDossieMedico toModel(PedidoDossie entity) {
+        if ( entity == null ) {
             return null;
         }
 
         InputDossieMedico inputDossieMedico = new InputDossieMedico();
 
-        inputDossieMedico.setCpf( arg0.getCpf() );
-        inputDossieMedico.setNumeroProcesso( arg0.getNumeroProcesso() );
+        inputDossieMedico.setCpf( entity.getCpf() );
+        inputDossieMedico.setNumeroProcesso( entity.getNumeroProcesso() );
 
         return inputDossieMedico;
     }

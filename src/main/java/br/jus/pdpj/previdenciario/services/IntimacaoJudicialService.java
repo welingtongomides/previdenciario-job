@@ -229,85 +229,85 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 		}
 	}
 
-	public EnvelopeResponse<ProtocoloRecebimentoIntimacaoPDPJ> realizaNotificacaoCumprimentoIntimacao(
-			InputCumprimentoIntimacaoJudicial protocoloRecebimentoIntimacao) throws BusinessException {
-
-		IntimacaoJudicial intimacaoJudicial = this.buscarPor(protocoloRecebimentoIntimacao);
-
-		if (intimacaoJudicial == null) {
-
-			HashMap<String, String> mensagem = new HashMap<String, String>();
-			mensagem.put("Intimação", HttpStatus.NOT_FOUND.getReasonPhrase());
-
-			MensagemTO message = new MensagemTO(HttpStatus.NOT_FOUND.value(), mensagem);
-
-			return new EnvelopeResponse<>(HttpStatus.NOT_FOUND.value(), message.toMessagem());
-		}
-
-		try {
-
-			ProtocoloIntimacao protocoloIntimacao = new ProtocoloIntimacao();
-
-			// IMPLEMENTAR UM MAPPER O QNT ANTES
-			// BeanUtils.copyProperties(protocoloIntimacao, protocoloRecebimentoIntimacao);
-			// protocoloIntimacao.setErro(protocoloRecebimentoIntimacao.getErro());
-			protocoloIntimacao.setNumeroProtocoloDataPrev(protocoloRecebimentoIntimacao.getNumero());
-			protocoloIntimacao.setNumeroProcesso(protocoloRecebimentoIntimacao.getNumeroProcesso());
-			protocoloIntimacao.setOrdem(protocoloRecebimentoIntimacao.getOrdem());
-			protocoloIntimacao.setStatus(
-					StatusProtocoloIntimacao.fromValue(protocoloRecebimentoIntimacao.getStatus().toString()));
-
-			protocoloIntimacao.setCreation(new Date());
-			protocoloIntimacao.setActive(true);
-			protocoloIntimacao.setTipo(TipoProtocoloIntimacaoEnum.PDPJ);
-			// FIXME murillo.marinho
-			// protocoloIntimacao.setIntimacaoJudicial(intimacaoJudicial);
-			protocoloIntimacao.setNumeroProtocoloPdpj(HashUtils.gerarProtocoloPDPJ());
-			protocoloIntimacao.setXpdpjcpfusuariooperador(getCpfUsuarioOperador());
-			protocoloIntimacao.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
-
-			intimacaoJudicial.addProtocoloIntimacao(protocoloIntimacao);
-
-			Tarefa tarefa = new Tarefa();
-
-			tarefa.setDataCessacao(protocoloRecebimentoIntimacao.getTarefa().getDataCessacao());
-			tarefa.setDataConclusao(protocoloRecebimentoIntimacao.getTarefa().getDataConclusao());
-			tarefa.setDataInicio(protocoloRecebimentoIntimacao.getTarefa().getDataInicio());
-			tarefa.setDataInicioPagamento(protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamento());
-			tarefa.setDataInicioPagamentoReativacao(
-					protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamentoReativacao());
-			tarefa.setDataInicioPagamentoRevisao(
-					protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamentoRevisao());
-			tarefa.setEspecie(protocoloRecebimentoIntimacao.getTarefa().getEspecie());
-			tarefa.setNb(protocoloRecebimentoIntimacao.getTarefa().getNb());
-			tarefa.setObservacao(protocoloRecebimentoIntimacao.getTarefa().getObservacao());
-			tarefa.setProtocolo(protocoloRecebimentoIntimacao.getTarefa().getProtocolo());
-			tarefa.setProtocoloAtc(protocoloRecebimentoIntimacao.getTarefa().getProtocoloAtc());
-			tarefa.setProtocoloCtc(protocoloRecebimentoIntimacao.getTarefa().getProtocoloCtc());
-			tarefa.setRendaMensalInicial(protocoloRecebimentoIntimacao.getTarefa().getRendaMensalInicial());
-			tarefa.setValorAtualBeneficio(protocoloRecebimentoIntimacao.getTarefa().getValorAtualBeneficio());
-			tarefa.setProtocoloIntimacao(protocoloIntimacao);
-
-			protocoloIntimacao.setTarefa(tarefa);
-
-			repository.save(intimacaoJudicial);
-
-			ProtocoloRecebimentoIntimacaoPDPJ protocoloRecebimentoIntimacaoPDPJ = new ProtocoloRecebimentoIntimacaoPDPJ();
-
-			protocoloRecebimentoIntimacaoPDPJ.setDataRecebimento(protocoloIntimacao.getCreation());
-			protocoloRecebimentoIntimacaoPDPJ
-					.setNumeroProtocoloRecebimento(protocoloIntimacao.getNumeroProtocoloPdpj());
-			protocoloRecebimentoIntimacaoPDPJ.setStatus(ProtocoloRecebimentoIntimacaoPDPJ.StatusEnum.RECEBIDA);
-
-			return new EnvelopeResponse<ProtocoloRecebimentoIntimacaoPDPJ>(protocoloRecebimentoIntimacaoPDPJ,
-					HttpStatus.CREATED.value());
-
-		} catch (Exception e) {
-			e.printStackTrace();
-			throw new BusinessException(" Detail MSG [ " + e.getMessage() + " ]", HttpStatus.BAD_REQUEST.value());
-		}
-
-	}
+//	public EnvelopeResponse<ProtocoloRecebimentoIntimacaoPDPJ> realizaNotificacaoCumprimentoIntimacao(
+//			InputCumprimentoIntimacaoJudicial protocoloRecebimentoIntimacao) throws BusinessException {
+//
+//		IntimacaoJudicial intimacaoJudicial = this.buscarPor(protocoloRecebimentoIntimacao);
+//
+//		if (intimacaoJudicial == null) {
+//
+//			HashMap<String, String> mensagem = new HashMap<String, String>();
+//			mensagem.put("Intimação", HttpStatus.NOT_FOUND.getReasonPhrase());
+//
+//			MensagemTO message = new MensagemTO(HttpStatus.NOT_FOUND.value(), mensagem);
+//
+//			return new EnvelopeResponse<>(HttpStatus.NOT_FOUND.value(), message.toMessagem());
+//		}
+//
+//		try {
+//
+//			ProtocoloIntimacao protocoloIntimacao = new ProtocoloIntimacao();
+//
+//			// IMPLEMENTAR UM MAPPER O QNT ANTES
+//			// BeanUtils.copyProperties(protocoloIntimacao, protocoloRecebimentoIntimacao);
+//			// protocoloIntimacao.setErro(protocoloRecebimentoIntimacao.getErro());
+//			protocoloIntimacao.setNumeroProtocoloDataPrev(protocoloRecebimentoIntimacao.getNumero());
+//			protocoloIntimacao.setNumeroProcesso(protocoloRecebimentoIntimacao.getNumeroProcesso());
+//			protocoloIntimacao.setOrdem(protocoloRecebimentoIntimacao.getOrdem());
+//			protocoloIntimacao.setStatus(
+//					StatusProtocoloIntimacao.fromValue(protocoloRecebimentoIntimacao.getStatus().toString()));
+//
+//			protocoloIntimacao.setCreation(new Date());
+//			protocoloIntimacao.setActive(true);
+//			protocoloIntimacao.setTipo(TipoProtocoloIntimacaoEnum.PDPJ);
+//			// FIXME murillo.marinho
+//			// protocoloIntimacao.setIntimacaoJudicial(intimacaoJudicial);
+//			protocoloIntimacao.setNumeroProtocoloPdpj(HashUtils.gerarProtocoloPDPJ());
+//			protocoloIntimacao.setXpdpjcpfusuariooperador(getCpfUsuarioOperador());
+//			protocoloIntimacao.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
+//
+//			intimacaoJudicial.addProtocoloIntimacao(protocoloIntimacao);
+//
+//			Tarefa tarefa = new Tarefa();
+//
+//			tarefa.setDataCessacao(protocoloRecebimentoIntimacao.getTarefa().getDataCessacao());
+//			tarefa.setDataConclusao(protocoloRecebimentoIntimacao.getTarefa().getDataConclusao());
+//			tarefa.setDataInicio(protocoloRecebimentoIntimacao.getTarefa().getDataInicio());
+//			tarefa.setDataInicioPagamento(protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamento());
+//			tarefa.setDataInicioPagamentoReativacao(
+//					protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamentoReativacao());
+//			tarefa.setDataInicioPagamentoRevisao(
+//					protocoloRecebimentoIntimacao.getTarefa().getDataInicioPagamentoRevisao());
+//			tarefa.setEspecie(protocoloRecebimentoIntimacao.getTarefa().getEspecie());
+//			tarefa.setNb(protocoloRecebimentoIntimacao.getTarefa().getNb());
+//			tarefa.setObservacao(protocoloRecebimentoIntimacao.getTarefa().getObservacao());
+//			tarefa.setProtocolo(protocoloRecebimentoIntimacao.getTarefa().getProtocolo());
+//			tarefa.setProtocoloAtc(protocoloRecebimentoIntimacao.getTarefa().getProtocoloAtc());
+//			tarefa.setProtocoloCtc(protocoloRecebimentoIntimacao.getTarefa().getProtocoloCtc());
+//			tarefa.setRendaMensalInicial(protocoloRecebimentoIntimacao.getTarefa().getRendaMensalInicial());
+//			tarefa.setValorAtualBeneficio(protocoloRecebimentoIntimacao.getTarefa().getValorAtualBeneficio());
+//			tarefa.setProtocoloIntimacao(protocoloIntimacao);
+//
+//			protocoloIntimacao.setTarefa(tarefa);
+//
+//			repository.save(intimacaoJudicial);
+//
+//			ProtocoloRecebimentoIntimacaoPDPJ protocoloRecebimentoIntimacaoPDPJ = new ProtocoloRecebimentoIntimacaoPDPJ();
+//
+//			protocoloRecebimentoIntimacaoPDPJ.setDataRecebimento(protocoloIntimacao.getCreation());
+//			protocoloRecebimentoIntimacaoPDPJ
+//					.setNumeroProtocoloRecebimento(protocoloIntimacao.getNumeroProtocoloPdpj());
+//			protocoloRecebimentoIntimacaoPDPJ.setStatus(ProtocoloRecebimentoIntimacaoPDPJ.StatusEnum.RECEBIDA);
+//
+//			return new EnvelopeResponse<ProtocoloRecebimentoIntimacaoPDPJ>(protocoloRecebimentoIntimacaoPDPJ,
+//					HttpStatus.CREATED.value());
+//
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//			throw new BusinessException(" Detail MSG [ " + e.getMessage() + " ]", HttpStatus.BAD_REQUEST.value());
+//		}
+//
+//	}
 
 	/**
 	 * 
@@ -376,13 +376,13 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 		return repository.saveAndFlush(intimacaoJudicial);
 	}
 
-	@Transactional
-	public void salvarErrorAoRealizarInclusaoIntimacao(InputIntimacaoJudicial intimacaoInclusao, Exception e) {
-		// intimacaoInclusao.getProtocoloDossieAtivo().setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR);
-		// intimacaoInclusao.setJsonResponse(e.getMessage());
-		// intimacaoInclusao.setErrorChamada(true);
-		// repository.save(pedidoDossie);
-	}
+//	@Transactional
+//	public void salvarErrorAoRealizarInclusaoIntimacao(InputIntimacaoJudicial intimacaoInclusao, Exception e) {
+//		// intimacaoInclusao.getProtocoloDossieAtivo().setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR);
+//		// intimacaoInclusao.setJsonResponse(e.getMessage());
+//		// intimacaoInclusao.setErrorChamada(true);
+//		// repository.save(pedidoDossie);
+//	}
 
 	public EnvelopeResponse<DownloadSentencaJudicial> obterSentencaJudicial(String numeroProcolo,
 			TipoProtocoloIntimacaoEnum tipo) throws BusinessException, JsonMappingException, JsonProcessingException {
@@ -1029,7 +1029,7 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 
 			predicates.add(builder.equal(root.get("active"), true));
 
-			predicates.add(builder.isNotNull(root.get("urlDownloadSentenca")));
+			// predicates.add(builder.isNotNull(root.get("urlDownloadSentenca")));
 
 			predicates.add(builder.isNull(root.get("urlDownloadSentencaS3Aws")));
 

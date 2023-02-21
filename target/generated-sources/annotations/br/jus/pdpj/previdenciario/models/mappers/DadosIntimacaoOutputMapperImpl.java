@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2023-02-15T15:28:07-0300",
-    comments = "version: 1.3.1.Final, compiler: Eclipse JDT (IDE) 1.4.100.v20220318-0906, environment: Java 17.0.3 (Eclipse Adoptium)"
+    date = "2023-02-21T16:02:58-0300",
+    comments = "version: 1.3.1.Final, compiler: javac, environment: Java 18.0.1.1 (Oracle Corporation)"
 )
 @Component
 public class DadosIntimacaoOutputMapperImpl extends DadosIntimacaoOutputMapper {
@@ -38,22 +38,22 @@ public class DadosIntimacaoOutputMapperImpl extends DadosIntimacaoOutputMapper {
     }
 
     @Override
-    public IntimacaoJudicial toModel(OutputIntimacaoJudicial arg0) {
-        if ( arg0 == null ) {
+    public IntimacaoJudicial toModel(OutputIntimacaoJudicial entity) {
+        if ( entity == null ) {
             return null;
         }
 
         IntimacaoJudicial intimacaoJudicial = new IntimacaoJudicial();
 
-        intimacaoJudicial.setId( arg0.getId() );
-        intimacaoJudicial.setCreation( arg0.getCreation() );
-        List<ProtocoloIntimacao> list = arg0.getProtocolos();
+        intimacaoJudicial.setId( entity.getId() );
+        intimacaoJudicial.setCreation( entity.getCreation() );
+        List<ProtocoloIntimacao> list = entity.getProtocolos();
         if ( list != null ) {
             intimacaoJudicial.setProtocolos( new ArrayList<ProtocoloIntimacao>( list ) );
         }
-        intimacaoJudicial.setDataTransitadoJulgado( arg0.getDataTransitadoJulgado() );
-        intimacaoJudicial.setOrigem( arg0.getOrigem() );
-        intimacaoJudicial.setServico( arg0.getServico() );
+        intimacaoJudicial.setDataTransitadoJulgado( entity.getDataTransitadoJulgado() );
+        intimacaoJudicial.setOrigem( entity.getOrigem() );
+        intimacaoJudicial.setServico( entity.getServico() );
 
         return intimacaoJudicial;
     }

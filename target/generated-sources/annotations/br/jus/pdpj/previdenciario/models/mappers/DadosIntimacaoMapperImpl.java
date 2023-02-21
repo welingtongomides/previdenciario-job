@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2023-02-15T15:28:07-0300",
-    comments = "version: 1.3.1.Final, compiler: Eclipse JDT (IDE) 1.4.100.v20220318-0906, environment: Java 17.0.3 (Eclipse Adoptium)"
+    date = "2023-02-21T16:02:58-0300",
+    comments = "version: 1.3.1.Final, compiler: javac, environment: Java 18.0.1.1 (Oracle Corporation)"
 )
 @Component
 public class DadosIntimacaoMapperImpl extends DadosIntimacaoMapper {
@@ -36,17 +36,17 @@ public class DadosIntimacaoMapperImpl extends DadosIntimacaoMapper {
     }
 
     @Override
-    public InputIntimacaoJudicial toModel(DadosIntimacao arg0) {
-        if ( arg0 == null ) {
+    public InputIntimacaoJudicial toModel(DadosIntimacao entity) {
+        if ( entity == null ) {
             return null;
         }
 
         InputIntimacaoJudicial inputIntimacaoJudicial = new InputIntimacaoJudicial();
 
-        inputIntimacaoJudicial.setOrigem( arg0.getOrigem() );
-        inputIntimacaoJudicial.setServico( arg0.getServico() );
-        inputIntimacaoJudicial.setProcesso( processoJudicialToProcessoJudicial1( arg0.getProcesso() ) );
-        inputIntimacaoJudicial.setBeneficio( beneficioToBeneficio1( arg0.getBeneficio() ) );
+        inputIntimacaoJudicial.setOrigem( entity.getOrigem() );
+        inputIntimacaoJudicial.setServico( entity.getServico() );
+        inputIntimacaoJudicial.setProcesso( processoJudicialToProcessoJudicial1( entity.getProcesso() ) );
+        inputIntimacaoJudicial.setBeneficio( beneficioToBeneficio1( entity.getBeneficio() ) );
 
         return inputIntimacaoJudicial;
     }

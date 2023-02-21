@@ -62,7 +62,10 @@ pdpj:
         
 #
 ## Spring
-spring:
+spring:  
+  batch:
+    job:
+      enabled: false   
   application:
     name: previdenciario-api-dev
   servlet:
@@ -129,6 +132,7 @@ spring:
     port: 6379
   zipkin:
     enabled: false
+ 
 
 #
 ## DATAPREV Config

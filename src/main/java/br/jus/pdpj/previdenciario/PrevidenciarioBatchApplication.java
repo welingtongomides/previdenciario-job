@@ -1,62 +1,108 @@
 package br.jus.pdpj.previdenciario;
 
+import javax.sql.DataSource;
+
+import org.springframework.batch.core.BatchStatus;
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecution;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.JobParametersInvalidException;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.StepContribution;
+import org.springframework.batch.core.configuration.annotation.DefaultBatchConfigurer;
+import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
+import org.springframework.batch.core.configuration.annotation.JobBuilderFactory;
+import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.repository.JobExecutionAlreadyRunningException;
+import org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException;
+import org.springframework.batch.core.repository.JobRestartException;
+import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.tasklet.Tasklet;
+import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.Bean;
 
+import br.jus.pdpj.previdenciario.services.TarefasAgendadas;
+
+@EnableBatchProcessing
 @SpringBootApplication
-public class PrevidenciarioBatchApplication {
+public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 
-	public static void main(String[] args) {
-		SpringApplication.run(PrevidenciarioBatchApplication.class, args);
+	@Autowired
+	private JobBuilderFactory jobBuilderFactory;
+
+	@Autowired
+	private StepBuilderFactory stepBuilderFactory;
+
+	@Autowired
+	private TarefasAgendadas tarefasAgendadas;
+
+	public static void main(String[] args) throws JobExecutionAlreadyRunningException, JobRestartException,
+			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
+
+		ConfigurableApplicationContext ctx = SpringApplication.run(PrevidenciarioBatchApplication.class, args);
+		
+		JobLauncher jobLauncher = ctx.getBean(JobLauncher.class);
+		Job job = ctx.getBean("tarefas", Job.class);
+		JobParameters jobParameters = new JobParametersBuilder().toJobParameters();
+
+		JobExecution jobExecution = jobLauncher.run(job, jobParameters);
+		BatchStatus batchStatus = jobExecution.getStatus();
+		System.out.println("Batch Status -> " + batchStatus.getBatchStatus());
+		System.exit(SpringApplication.exit(ctx));
 	}
 
-//	@Bean
-//	public OpenAPI CustomOpenAPI(@Value("${info.app.name}") String appDescription,
-//			@Value("${info.app.version}") String appVersion) {
-//		return new OpenAPI().info(new Info().title(appDescription).version(appVersion)
-//				.description("Documentação " + appDescription)
-//				.contact(new io.swagger.v3.oas.models.info.Contact().url(
-//						"https://docs.pje.jus.br/manuais/manual-referencia-desenvolvedor/manual_ref_desenvolvedor.html#_processo_judicial_eletr%C3%B4nico_pje"))
-//				.termsOfService("http://swagger.io/terms/")
-//				.license(new License().name("Apache 2.0").url("http://springdoc.org")));
-//	}
-//
-//		
-//	@Bean
-//	public GroupedOpenApi PrevidenciarioGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers" };
-//		return GroupedOpenApi.builder().group("PDPJ-API-Previdenciário").packagesToScan(packagesToscan).build();
-//	}
-//
-//	@Bean
-//	public GroupedOpenApi DossieMedicoGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers.dossiemedico" };
-//		return GroupedOpenApi.builder().group("Previdenciário-DossiêMedico").packagesToScan(packagesToscan).build();
-//	}
-//
-//	@Bean
-//	public GroupedOpenApi DossiePrevidenciarioGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers.dossieprevidenciario" + "" };
-//		return GroupedOpenApi.builder().group("Previdenciário-DossiêPrevidenciário").packagesToScan(packagesToscan)
-//				.build();
-//	}
-//
-//	@Bean
-//	public GroupedOpenApi LaudoMedicoGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers.laudomedico" + "" };
-//		return GroupedOpenApi.builder().group("Previdenciário-LaudoMédico(Sincrono)").packagesToScan(packagesToscan)
-//				.build();
-//	}
-//
-//	@Bean
-//	public GroupedOpenApi OrdemJudicialGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers.ordemjudicial" + "" };
-//		return GroupedOpenApi.builder().group("Previdenciário-OrdemJudicial").packagesToScan(packagesToscan).build();
-//	}
-//
-//	@Bean
-//	public GroupedOpenApi RelatorioGroup() {
-//		String packagesToscan[] = { "br.jus.pdpj.previdenciario.controllers.relatorios" };
-//		return GroupedOpenApi.builder().group("Previdenciário-Relatórios").packagesToScan(packagesToscan).build();
-//	}
+	@Bean("tarefas")
+	public Job job() {
+		return this.jobBuilderFactory.get("tarefas")
+				.start(stepIniciarProcessoDeRegistro())
+				.next(stepIniciarProcessoDownloadSentencas())
+				.next(stepIniciarProcessoAtualizacaoServicosAtivos())
+				.build();
+	}
+
+	@Bean
+	public Step stepIniciarProcessoDeRegistro() {
+		return stepBuilderFactory.get("stepIniciarProcessoDeRegistro").tasklet(new Tasklet() {
+			@Override
+			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
+				tarefasAgendadas.iniciarProcessoDeRegistro();
+				return RepeatStatus.FINISHED;
+			}
+		}).build();
+	}
+
+	@Bean
+	public Step stepIniciarProcessoDownloadSentencas() {
+		return stepBuilderFactory.get("stepIniciarProcessoDownloadSentencas").tasklet(new Tasklet() {
+			@Override
+			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
+				tarefasAgendadas.iniciarProcessoDownloadSentencas();
+				return RepeatStatus.FINISHED;
+			}
+		}).build();
+	}
+
+	@Bean
+	public Step stepIniciarProcessoAtualizacaoServicosAtivos() {
+		return stepBuilderFactory.get("stepIniciarProcessoAtualizacaoServicosAtivos").tasklet(new Tasklet() {
+			@Override
+			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
+				tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
+				return RepeatStatus.FINISHED;
+			}
+		}).build();
+	}
+	
+
+	@Override
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(null);
+	}
+
 }
