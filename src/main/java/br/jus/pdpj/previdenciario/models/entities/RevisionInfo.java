@@ -8,6 +8,11 @@ import org.hibernate.envers.RevisionEntity;
 
 import br.jus.pdpj.previdenciario.listeners.EnversListener;
 
+/**
+ * @deprecated
+ * @author murillo.marinho
+ *
+ */
 @Entity
 @RevisionEntity(EnversListener.class)
 @Table(name = "revinfo", schema = "previdenciario")

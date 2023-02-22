@@ -27,9 +27,6 @@ import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.ProtocoloTO;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
-import br.jus.pdpj.previdenciario.models.mappers.DossiePrevidenciarioMapper;
-import br.jus.pdpj.previdenciario.models.mappers.ProtocoloInssMapper;
-import br.jus.pdpj.starter.base.MapperFactory;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 import feign.FeignException.FeignServerException;
@@ -44,12 +41,7 @@ import feign.FeignException.FeignServerException;
 @Service
 public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 
-//	private DossiePrevidenciarioMapper dossiePrevidenciarioMapper = MapperFactory
-//			.build(DossiePrevidenciarioMapper.class);
-
 	private static final Logger logger = LoggerFactory.getLogger(DossiePrevidenciarioService.class); 
-
-	// private ProtocoloInssMapper protocoloInssMapper = MapperFactory.build(ProtocoloInssMapper.class);
 	
 	@Value("${dataprev-config.dossieprevidenciario.producao}")
 	private boolean ambienteProducao;

@@ -11,8 +11,13 @@ import br.jus.pdpj.previdenciario.configurations.FeignClientConfiguration;
 import br.jus.pdpj.previdenciario.models.dtos.input.enderecos.EnderecoDTO;
 import io.swagger.annotations.ApiParam;
 
-
-@FeignClient(name = "endereco-config", url = "${cnj-config.endereco.url}", configuration = FeignClientConfiguration.class)
+/**
+ * @deprecated
+ * 
+ * @author murillo.marinho
+ *
+ */
+//@FeignClient(name = "endereco-config", url = "${cnj-config.endereco.url}", configuration = FeignClientConfiguration.class)
 public interface IEnderecosApi {
 
 	@RequestMapping(value = "/api/v1/enderecos/{id}", produces = { "*/*" }, method = RequestMethod.GET)

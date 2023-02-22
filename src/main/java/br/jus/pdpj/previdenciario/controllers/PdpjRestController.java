@@ -16,50 +16,55 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
 
-@RestController
-@RequestMapping("/pdpj")
+/**
+ * @deprecated
+ * @author murillo.marinho
+ *
+ */
+//@RestController
+//@RequestMapping("/pdpj")
 public class PdpjRestController {
 
-	@Value("${pdpj.nomeServico}")
+//	@Value("${pdpj.nomeServico}")
 	private String nomeServico;
 
-	@Value("${pdpj.descricao}")
+//	@Value("${pdpj.descricao}")
 	private String descricao;
 
-	@Value("${pdpj.iconePequenoUrl}")
+//	@Value("${pdpj.iconePequenoUrl}")
 	private String iconePequenoUrl;
 
-	@Value("${pdpj.iconeGrandeUrl}")
+//	@Value("${pdpj.iconeGrandeUrl}")
 	private String iconeGrandeUrl;
 	
-	@Value("${pdpj.frontendUrl}")
+//	@Value("${pdpj.frontendUrl}")
 	private String frontendUrl;
 
-	@Value("${pdpj.swaggerUrl}")
+//	@Value("${pdpj.swaggerUrl}")
 	private String swaggerUrl;
 
-	@Value("${pdpj.documentacaoUsuarioUrl}")
+//	@Value("${pdpj.documentacaoUsuarioUrl}")
 	private String documentacaoUsuarioUrl;
 
-	@Value("${pdpj.documentacaoTecnicaUrl}")
+//	@Value("${pdpj.documentacaoTecnicaUrl}")
 	private String documentacaoTecnicaUrl;
 
-	@Value("${eureka.instance.homePageUrl}")
+//	@Value("${eureka.instance.homePageUrl}")
 	private String homePageUrl;
 
-	@Autowired
+//	@Autowired
 	private DossiePrevidenciarioService dossiePrevidenciarioService;
 
-	@Autowired
+//	@Autowired
 	private DossieMedicoService dossieMedicoService;
 
-	@Autowired
+//	@Autowired
 	private PedidoDossieRepository pedidoDossieRepository;
 
-	@ApiOperation(value = "Retorna as informações da aplicacação necessárias à integração com a Plataforma Digital do Poder Judiciário - PDPJ")
-	@ApiResponses({
-			@ApiResponse(code = 403, message = "Usuário não tem permissão para obter as informações do sistema.") })
-	@GetMapping(path = "/info")
+//	@ApiOperation(value = "Retorna as informações da aplicacação necessárias à integração com a Plataforma Digital do Poder Judiciário - PDPJ")
+//	@ApiResponses({
+//			@ApiResponse(code = 403, message = "Usuário não tem permissão para obter as informações do sistema.") })
+//	@GetMapping(path = "/info")
 	public PdpjInfoDTO obterInfo() {
 		PdpjInfoDTO info = new PdpjInfoDTO();
 		info.setNomeServico(nomeServico);

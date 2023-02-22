@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -19,19 +18,13 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 import br.jus.pdpj.previdenciario.client.IDossieMedicoApi;
-import br.jus.pdpj.previdenciario.client.input.dossiemedico.InputDossieMedicoDataPrev;
 import br.jus.pdpj.previdenciario.client.input.dossiemedico.RetornoDossieMedicoTO;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
-import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.ProtocoloTO;
-import br.jus.pdpj.previdenciario.models.dtos.input.dossiemedico.InputDossieMedico;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
-import br.jus.pdpj.previdenciario.models.mappers.DossieMedicoMapper;
-import br.jus.pdpj.previdenciario.models.mappers.ProtocoloInssMapper;
-import br.jus.pdpj.starter.base.MapperFactory;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 import feign.FeignException.FeignServerException;
@@ -46,7 +39,7 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 
 	private static final Logger logger = LoggerFactory.getLogger(DossieMedicoService.class);
 
-	private DossieMedicoMapper dossieMedicoMapper = MapperFactory.build(DossieMedicoMapper.class);
+//	private DossieMedicoMapper dossieMedicoMapper = MapperFactory.build(DossieMedicoMapper.class);
 
 //	private ProtocoloInssMapper protocoloInssMapper = MapperFactory.build(ProtocoloInssMapper.class);
 	

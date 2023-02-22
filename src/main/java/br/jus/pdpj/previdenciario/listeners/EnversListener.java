@@ -10,6 +10,11 @@ import br.jus.pdpj.previdenciario.models.entities.RevisionInfo;
 import br.jus.pdpj.previdenciario.services.PrevidenciarioBaseService;
 import br.jus.pdpj.previdenciario.utils.Util;
 
+/**
+ * @deprecated
+ * @author murillo.marinho
+ *
+ */
 public class EnversListener implements RevisionListener {
 
 	@Autowired

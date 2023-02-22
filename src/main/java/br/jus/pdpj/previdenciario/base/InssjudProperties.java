@@ -1,10 +1,10 @@
 package br.jus.pdpj.previdenciario.base;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
-
-@Configuration
-@ConfigurationProperties(prefix = "inssjud")
+/**
+ * @deprecated 
+ */
+//@Configuration
+//@ConfigurationProperties(prefix = "inssjud")
 public class InssjudProperties {
 
 	private String version;

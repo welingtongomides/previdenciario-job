@@ -98,11 +98,10 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 			}
 		}).build();
 	}
-	
 
 	@Override
 	public void setDataSource(DataSource dataSource) {
 		super.setDataSource(null);
 	}
-
+	
 }

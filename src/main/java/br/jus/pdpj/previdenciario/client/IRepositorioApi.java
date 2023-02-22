@@ -14,21 +14,12 @@ import br.jus.pdpj.previdenciario.models.repositorio.DownloadDTO;
 public interface IRepositorioApi {
 
 	@RequestMapping(value = "/api/v1/arquivos/uploads/url", produces = { "*/*" }, method = RequestMethod.GET)
-	//@GetMapping(value = "/api/v1/arquivo/uploads/url", produces = "text/plain")
 	public ResponseEntity<String> getUrlParaUpload(@RequestHeader("Authorization") String basicAuth,
 			@RequestParam(value = "hash") String hash, @RequestParam(value = "contentType") String contentType,
 			@RequestParam(value = "jtr") String jtr);
 
 	@RequestMapping(value = "/api/v1/arquivos/downloads/url", produces = { "*/*" }, method = RequestMethod.GET)
-	//@GetMapping(value = "/api/v1/arquivo/downloads/url")
-	public ResponseEntity<DownloadDTO> getUrlParaDownload(
-			@RequestHeader("Authorization") String basicAuth,
+	public ResponseEntity<DownloadDTO> getUrlParaDownload(@RequestHeader("Authorization") String basicAuth,
 			@RequestParam(value = "hash") String hash);
-//
-//	@GetMapping(value = "/{hash}/existe")
-//	public ResponseEntity<Boolean> existe(@RequestHeader("Authorization") String basicAuth, String hash);
-//
-//	@GetMapping(value = "/{hash}/metadados")
-//	public ResponseEntity<MetadadosDTO> getMetadados(@RequestHeader("Authorization") String basicAuth, String hash);
 
 }

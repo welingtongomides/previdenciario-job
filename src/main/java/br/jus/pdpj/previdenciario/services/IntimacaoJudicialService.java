@@ -2,7 +2,6 @@ package br.jus.pdpj.previdenciario.services;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -18,16 +17,11 @@ import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import javax.persistence.criteria.Subquery;
-import javax.validation.Valid;
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.tika.exception.TikaException;
-import org.apache.tika.metadata.Metadata;
-import org.apache.tika.parser.AutoDetectParser;
-import org.apache.tika.sax.BodyContentHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +44,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -60,15 +53,11 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 import br.jus.pdpj.commons.utils.NumeroProcessoUtil;
-import br.jus.pdpj.previdenciario.client.IAccessTokenApi;
 import br.jus.pdpj.previdenciario.client.ICabecalhoProcessualApi;
 import br.jus.pdpj.previdenciario.client.ICadastroPessoasApi;
 import br.jus.pdpj.previdenciario.client.IEnderecosApi;
-import br.jus.pdpj.previdenciario.client.IIntegracaoDataPrevApi;
-import br.jus.pdpj.previdenciario.client.IIntegracaoDataPrevApiHML;
 import br.jus.pdpj.previdenciario.client.IIntimacaoJudicialApi;
 import br.jus.pdpj.previdenciario.clients.inss.model.OutputDataPrevToken;
-import br.jus.pdpj.previdenciario.enums.StatusProtocoloIntimacao;
 import br.jus.pdpj.previdenciario.enums.TipoProtocoloIntimacaoEnum;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.IntimacaoFiltro;
@@ -81,10 +70,7 @@ import br.jus.pdpj.previdenciario.models.dtos.input.enderecos.MunicipioDTO;
 import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.InformacoesIntimacao;
 import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.InputCumprimentoIntimacaoJudicial;
 import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.InputIntimacaoJudicial;
-import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.InputIntimacaoJudicialDataPrev;
 import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.MensagemTO;
-import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.ProtocoloRecebimentoIntimacao;
-import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.ProtocoloRecebimentoIntimacaoPDPJ;
 import br.jus.pdpj.previdenciario.models.dtos.input.intimacaojudicial.Servico;
 import br.jus.pdpj.previdenciario.models.dtos.output.DadosIntimacaoJudicial;
 import br.jus.pdpj.previdenciario.models.dtos.output.DownloadSentencaJudicial;
@@ -102,13 +88,10 @@ import br.jus.pdpj.previdenciario.models.mappers.DadosIntimacaoMapper;
 import br.jus.pdpj.previdenciario.repositories.IntimacaoJudicialRepository;
 import br.jus.pdpj.previdenciario.repositories.ProtocoloIntimacaoRepository;
 import br.jus.pdpj.previdenciario.repositories.ServicoDataprevRepository;
-import br.jus.pdpj.previdenciario.utils.HashUtils;
 import br.jus.pdpj.starter.base.MapperFactory;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 import feign.FeignException.FeignServerException;
-import io.swagger.annotations.ApiParam;
-import springfox.documentation.swagger2.mappers.ModelMapper;
 import technology.tabula.ObjectExtractor;
 import technology.tabula.RectangularTextContainer;
 import technology.tabula.Table;
@@ -145,13 +128,13 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 	@Autowired
 	private ProtocoloIntimacaoRepository repositoryProtocolo;
 
-	@Autowired
+	//@Autowired
 	private ICabecalhoProcessualApi apiCabecalhoProcessual;
 
-	@Autowired
+	//@Autowired
 	private ICadastroPessoasApi apiCadastroPessoas;
 
-	@Autowired
+	//@Autowired
 	private IEnderecosApi apiEnderecos;
 	
 	@Autowired

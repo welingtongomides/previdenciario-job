@@ -10,7 +10,7 @@ import br.jus.pdpj.previdenciario.clients.inss.model.OutputDataPrevToken;
 import br.jus.pdpj.previdenciario.configurations.FeignClientConfiguration;
 
 /**
- * 
+ * @deprecated
  * @author Murillo Pontes
  *
  */

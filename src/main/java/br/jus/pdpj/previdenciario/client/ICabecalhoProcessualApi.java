@@ -14,7 +14,12 @@ import br.jus.pdpj.previdenciario.configurations.FeignClientConfiguration;
 import br.jus.pdpj.previdenciario.models.dtos.input.cabecalhoprocessual.ProcessoDTO;
 import io.swagger.annotations.ApiParam;
 
-@FeignClient(name = "cabecalhoprocessual-config", url = "${cnj-config.cabecalhoprocessual.url}", configuration = FeignClientConfiguration.class)
+/**
+ * @deprecated
+ * @author murillo.marinho
+ *
+ */
+//@FeignClient(name = "cabecalhoprocessual-config", url = "${cnj-config.cabecalhoprocessual.url}", configuration = FeignClientConfiguration.class)
 public interface ICabecalhoProcessualApi {
 
 	@RequestMapping(value = "/api/v1/processos/{numeroProcesso}", produces = { "*/*" }, method = RequestMethod.GET)
