@@ -10,7 +10,7 @@ feign:
 
 #
 ## Server
-server: 
+server:
   servlet:
     context-path: /
   port: 8880
@@ -19,31 +19,7 @@ server:
 
 #
 ## PDPJ
-pdpj:
-  appName: ${APP_NAME:previdenciario-api-dev}
-  swagger:
-    profile: 
-      cabecalhoProcessual: 
-        enabled: true
-      dossieMedico: 
-        enabled: true      
-      dossiePrevidenciario: 
-        enabled: true
-      previdenciario:
-        enabled: true
-      intimacaoJudicial:
-        enabled: true      
-      pap:
-        enabled: true      
-    security: false
-  nomeServico: Prevjud-LOCAL
-  descricao: Serviço de Informação e Automação Previdenciária
-  iconePequenoUrl: https://www.gov.br/inss/pt-br/acesso-a-informacao/institucional/@@images/image
-  iconeGrandeUrl: https://www.gov.br/inss/pt-br/acesso-a-informacao/institucional/@@images/image
-  frontendUrl: https://previdenciario.stg.pdpj.jus.br
-  swaggerUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev/swagger-ui.html
-  documentacaoUsuarioUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev/swagger-ui.html
-  documentacaoTecnicaUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev/swagger-ui.html
+pdpj:    
   tarefasAgendadas:
     scheduling:
       enabled: true  ## Habilita/desabilita Tarefas Agendadas
@@ -62,12 +38,12 @@ pdpj:
         
 #
 ## Spring
-spring:  
+spring:
   batch:
     job:
-      enabled: false   
+      enabled: false
   application:
-    name: previdenciario-api-dev
+    name: previdenciario-batch
   servlet:
     multipart:
       max-file-size: 10MB
@@ -104,7 +80,7 @@ spring:
      #username: ${SPRING_DATASOURCE_USERNAME:postgres}
      #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
      hikari:       
-       pool-name: previdenciarioHCP_LOCAL
+       pool-name: previdenciario_batch_HCP_LOCAL
        #connection-test-query: SELECT 1
        #connection-timeout: 300000
        #maximum-pool-size: 100
@@ -114,25 +90,15 @@ spring:
        #idle-timeout: 60000
   jpa:
     generate-ddl: false
-    show-sql: false    
+    show-sql: true    
     hibernate:
       #default_schema: previdenciario #TODO verificar se default_schema realmente existe
       ddl-auto: none ### update, create, create-drop
     properties:
       hibernate:
-        format_sql: true
-    org:
-      hibernate:
-        envers:
-          default_schema: audit
-  cache:
-    type: redis
-  redis:
-    host: redis.comum-homologacao
-    port: 6379
+        format_sql: true   
   zipkin:
     enabled: false
- 
 
 #
 ## DATAPREV Config
@@ -147,13 +113,6 @@ dataprev-config:
     hml:
       url: https://hapi.dataprev.gov.br    
       token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-  laudomedico:
-    producao: true
-    # HML
-    #url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-    # PROD
-    url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-    tamanhoMaximoElementos: 5
   dossiemedico:
     producao: true  
     # HML
@@ -178,29 +137,7 @@ dataprev-config:
     #PROD
     url: https://hapi.dataprev.gov.br/doc-previdenciario-degustacao/v1.0.0
 
-#
-## CNJ Config
 cnj-config:
-  cabecalhoprocessual:
-    producao: true 
-   #STG
-    url: https://gateway.stg.cloud.pje.jus.br/cabecalho-processual
-    #authorization:
-    # HML
-    #url: https://api.dataprev.gov.br    
-    #token: czdpYXpwZVhSR3gxSGRNaXlEalNxZlkzMjRvYTowV1pmbEN3MEFpc0NVMnJENk9kOGE3STZONlFh
-      #url: https://sso.stg.cloud.pje.jus.br/auth/realms/pje/protocol/openid-connect/token    
-      #client_secret: b48aa6cc-fc5e-4742-882b-2468ba323dba
-      #client_id: previdenciario
-      #grant_type: client_credentials
-  cadastropessoas:
-    producao: false  
-    #STG
-    url: https://gateway.stg.cloud.pje.jus.br/pessoas-api
-  endereco:
-    producao: false  
-    #STG
-    url: https://gateway.stg.cloud.pje.jus.br/enderecos
   repositorio:
     producao: false
     client-id: repositorio
@@ -209,7 +146,7 @@ cnj-config:
     url: https://gateway.stg.cloud.pje.jus.br/repositorio
     #PRD    
     #url: https://gateway.cloud.pje.jus.br/repositorio    
-  
+
 #
 ## Keycloak
 keycloak:
@@ -227,24 +164,25 @@ keycloak:
 ## Discovery/Eureka
 eureka:
   client:
-    serviceUrl:
-      defaultZone: https://discovery.stg.cloud.pje.jus.br/eureka
     enabled: false
-  instance:
-    healthCheckUrlPath: /actuator/health
-    statusPageUrlPath: /actuator/info
-    homePageUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev
-    metadataMap:
-      pdpj: false ## true, habilita no marketplace
+#    serviceUrl:
+#      defaultZone: https://discovery.stg.cloud.pje.jus.br/eureka
+#    enabled: false
+#  instance:
+#    healthCheckUrlPath: /actuator/health
+#    statusPageUrlPath: /actuator/info
+#    homePageUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev
+#    metadataMap:
+#      pdpj: false ## true, habilita no marketplace
 
 #
 ## Actuator
-management:
-  endpoints:
-    web.exposure.include: "*"
-  endpoint:
-    health:
-      show-details: ALWAYS 
+#management:
+#  endpoints:
+#    web.exposure.include: "*"
+#  endpoint:
+#    health:
+#      show-details: ALWAYS 
 
 #
 ## Log
