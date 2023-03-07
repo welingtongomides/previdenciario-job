@@ -22,18 +22,18 @@ server:
 pdpj:
   tarefasAgendadas:
     scheduling:
-      enabled: true  ## Habilita/desabilita Tarefas Agendadas
+      enabled: false  ## Habilita/desabilita Tarefas Agendadas
       dossies:
-        enabled: true
+        enabled: false
         fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
         publishRabbitMQ:
-          enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
+          enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
           messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
       downloadSentenca:
-        enabled: true  ## Habilita/Desabilita download de sentença da intimação
+        enabled: false  ## Habilita/Desabilita download de sentença da intimação
         fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
       servicosativos:
-        enabled: true  ## Habilita/Desabilita atualização dos serviços ativos
+        enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
         fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos
 
 #
