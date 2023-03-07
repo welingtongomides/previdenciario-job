@@ -4,6 +4,8 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+.m2/repository
+
 ### STS ###
 .apt_generated
 .classpath
@@ -42,3 +44,4 @@ build/
 
 ### .temp ###
 .temp-**
+
