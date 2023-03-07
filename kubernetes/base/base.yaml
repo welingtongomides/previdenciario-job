@@ -6,8 +6,10 @@ metadata:
   labels:
     app: pdpj-previdenciario-batch
 spec:
+  schedule: "*/10 * * * 1-5"
+  suspend: false
+  concurrencyPolicy: Replace
   jobTemplate:
-    schedule: */10 * * * 1-5
     metadata:
       labels:
         app: pdpj-previdenciario-batch
