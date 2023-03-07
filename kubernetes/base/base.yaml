@@ -19,6 +19,7 @@ spec:
           labels:
             app: pdpj-previdenciario-batch
         spec:
+          restartPolicy: Never
           containers:
           - name: previdenciario-batch
             image: registry.cnj.jus.br/pdpj/previdenciario-batch:latest
