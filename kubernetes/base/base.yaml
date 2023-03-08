@@ -5,11 +5,9 @@ metadata:
   name: previdenciario-batch
 spec:
   schedule: "*/10 * * * 1-5"
+  timeZone: "America/Sao_Paulo"
   suspend: false
   concurrencyPolicy: Forbid
-  successfulJobsHistoryLimit: 3
-  failedJobsHistoryLimit: 3
-  startingDeadlineSeconds: 60
   jobTemplate:
     metadata:
       labels:
@@ -24,10 +22,9 @@ spec:
           containers:
           - name: previdenciario-batch
             image: registry.cnj.jus.br/pdpj/previdenciario-batch:latest
+            command: "java -Duser.timezone=America/Sao_Paulo -jar previdenciario-batch.jar"
             imagePullPolicy: Always
             env:
-            - name: TZ
-              value: America/Sao_Paulo
             - name: JAVA_OPTS
               value: '-server -Xms128M -Xmx256M'
             - name: JOBS

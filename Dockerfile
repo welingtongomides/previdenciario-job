@@ -14,4 +14,4 @@ RUN apt-get update \
 WORKDIR /opt/previdenciario-batch
 
 ###ENTRYPOINT [ "java", "-Djava.security.egd=file:/dev/./urandom", "-Duser.timezone=America/Sao_Paulo", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar" ]
-CMD [ "sh", "-c", "java -Djava.security.egd=file:/dev/./urandom -Duser.timezone=America/Sao_Paulo -jar /opt/previdenciario-batch/previdenciario-batch.jar" ]
+### CMD [ "sh", "-c", "java -Djava.security.egd=file:/dev/./urandom -Duser.timezone=America/Sao_Paulo -jar /opt/previdenciario-batch/previdenciario-batch.jar" ]
