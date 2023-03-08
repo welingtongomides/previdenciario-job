@@ -6,7 +6,7 @@ metadata:
 spec:
   schedule: "*/10 * * * 1-5"
   suspend: false
-  concurrencyPolicy: Allow
+  concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
   startingDeadlineSeconds: 60
