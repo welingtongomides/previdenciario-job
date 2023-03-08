@@ -1,4 +1,4 @@
-FROM adoptopenjdk:11-jre-hotspot
+FROM eclipse-temurin:11-jre-alpine
 
 #
 ## Copy aplicacao
@@ -6,8 +6,7 @@ COPY target/previdenciario-batch.jar /opt/previdenciario-batch/previdenciario-ba
 
 #
 ## Update repo
-RUN apt-get update \
- && apt-get install -y tzdata \
+RUN apk --update add tzdata \
  && rm -f /etc/localtime \
  && ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
 
