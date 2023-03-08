@@ -13,6 +13,4 @@ RUN apt-get update \
 
 WORKDIR /opt/previdenciario-batch
 
-EXPOSE 8080
-
 ENTRYPOINT [ "java", "-Djava.security.egd=file:/dev/./urandom", "-Duser.timezone=America/Sao_Paulo", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar" ]

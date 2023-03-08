@@ -99,6 +99,8 @@ spring:
         format_sql: true   
   zipkin:
     enabled: false
+  flyway:
+    enabled: false
 
 #
 ## DATAPREV Config

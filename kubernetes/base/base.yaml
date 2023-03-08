@@ -3,12 +3,13 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: previdenciario-batch
-  labels:
-    app: pdpj-previdenciario-batch
 spec:
   schedule: "*/10 * * * 1-5"
   suspend: false
-  concurrencyPolicy: Replace
+  concurrencyPolicy: Allow
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  startingDeadlineSeconds: 60
   jobTemplate:
     metadata:
       labels:
@@ -27,8 +28,8 @@ spec:
             env:
             - name: TZ
               value: America/Sao_Paulo
-            - name: EUREKA_INSTANCE_PREFERIPADDRESS
-              value: "true"
+            - name: JAVA_OPTS
+              value: '-server -Xms128M -Xmx256M'
             - name: JOBS
               value: previdenciario-batch
             envFrom:
@@ -38,10 +39,6 @@ spec:
                 name: previdenciario-rabbitmq-secret
             - secretRef:
                 name: previdenciario-dataprev-secret
-            ports:
-            - containerPort: 8080
-              name: http
-              protocol: TCP
             resources:
               requests:
                 memory: "128Mi"

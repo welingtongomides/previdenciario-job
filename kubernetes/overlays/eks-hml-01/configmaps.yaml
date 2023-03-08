@@ -61,6 +61,9 @@ data:
           max-request-size: 20MB
       aop:
         auto: false
+      config:
+        name: application.yaml
+        location: file:./config/
       profiles:
         active: sso-security
       config:
