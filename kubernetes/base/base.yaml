@@ -5,7 +5,6 @@ metadata:
   name: previdenciario-batch
 spec:
   schedule: "*/10 * * * 1-5"
-  timeZone: "America/Sao_Paulo"
   suspend: false
   concurrencyPolicy: Forbid
   jobTemplate:
@@ -29,8 +28,10 @@ spec:
             - previdenciario-batch.jar
             imagePullPolicy: Always
             env:
+            - name: TZ
+              value: "America/Sao_Paulo"
             - name: JAVA_OPTS
-              value: '-server -Xms128M -Xmx256M'
+              value: "-server -Xms128M -Xmx256M"
             - name: JOBS
               value: previdenciario-batch
             envFrom:
