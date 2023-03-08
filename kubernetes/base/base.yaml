@@ -22,7 +22,11 @@ spec:
           containers:
           - name: previdenciario-batch
             image: registry.cnj.jus.br/pdpj/previdenciario-batch:latest
-            command: "java -Duser.timezone=America/Sao_Paulo -jar previdenciario-batch.jar"
+            command:
+            - java
+            - -Duser.timezone=America/Sao_Paulo
+            - -jar 
+            - previdenciario-batch.jar
             imagePullPolicy: Always
             env:
             - name: JAVA_OPTS
