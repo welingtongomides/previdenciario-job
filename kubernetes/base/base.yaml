@@ -24,7 +24,7 @@ spec:
             command:
             - /bin/sh
             - -c
-            - "java -Djava.security.egd=file:/dev/./urandom -Duser.timezone=America/Sao_Paulo -jar /opt/previdenciario-batch/previdenciario-batch.jar"
+            - "java -Duser.timezone=America/Sao_Paulo -jar previdenciario-batch.jar"
             imagePullPolicy: Always
             env:
             - name: TZ
