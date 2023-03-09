@@ -22,7 +22,7 @@ data:
     ## Server
     server:
       servlet:
-        context-path: /
+        context-path: "/"
       port: 8080
       tomcat:
         connection-timeout: 10000

@@ -22,7 +22,7 @@ data:
     ## Server
     server:
       servlet:
-        context-path: /
+        context-path: "/"
       port: 8080
       tomcat:
         connection-timeout: 10000
@@ -66,8 +66,6 @@ data:
         location: file:./config/
       profiles:
         active: sso-security
-      config:
-        location: file:/opt/previdenciario-batch/config/
       rabbitmq:
         host: mq.stg.pdpj.jus.br
         port: 5672

@@ -1,26 +1,22 @@
----
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: previdenciario-batch
 spec:
   schedule: "*/10 * * * 1-5"
-  suspend: false
   concurrencyPolicy: Forbid
+  suspend: false
+  successfulJobsHistoryLimit: 6
+  # failedJobsHistoryLimit: 1
   jobTemplate:
-    metadata:
-      labels:
-        app: pdpj-previdenciario-batch
     spec:
       template:
-        metadata:
-          labels:
-            app: pdpj-previdenciario-batch
         spec:
+          affinity: {}
           restartPolicy: Never
           containers:
           - name: previdenciario-batch
-            image: registry.cnj.jus.br/pdpj/previdenciario-batch:latest
+            image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
             command:
             - /bin/sh
             - -c
@@ -57,4 +53,4 @@ spec:
           - name: previdenciario-batch-config
             configMap:
               name: previdenciario-batch-config
-...
+
