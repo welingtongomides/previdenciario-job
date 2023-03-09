@@ -1,56 +1,52 @@
-apiVersion: batch/v1
+apiVersion: batch/v1beta1
 kind: CronJob
 metadata:
   name: previdenciario-batch
 spec:
-  schedule: "*/10 * * * 1-5"
-  concurrencyPolicy: Forbid
-  suspend: false
-  successfulJobsHistoryLimit: 6
-  # failedJobsHistoryLimit: 1
   jobTemplate:
+    metadata:
+      name: previdenciario-batch
     spec:
+      activeDeadlineSeconds: 600
       template:
+        metadata:
+          labels:
+            app: previdenciario-batch
         spec:
-          affinity: {}
-          restartPolicy: Never
-          containers:
-          - name: previdenciario-batch
-            image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
-            command:
-            - /bin/sh
-            - -c
-            - "java -Duser.timezone=America/Sao_Paulo -jar previdenciario-batch.jar"
-            imagePullPolicy: Always
-            env:
-            - name: TZ
-              value: "America/Sao_Paulo"
-            - name: JAVA_OPTS
-              value: "-server -Xms128M -Xmx256M"
-            - name: JOBS
-              value: previdenciario-batch
-            envFrom:
-            - secretRef:
-                name: previdenciario-db-secret
-            - secretRef:
-                name: previdenciario-rabbitmq-secret
-            - secretRef:
-                name: previdenciario-dataprev-secret
-            resources:
-              requests:
-                memory: "128Mi"
-                cpu: "100m"
-              limits:
-                memory: "256Mi"
-                cpu: "1000m"
-            volumeMounts:
-            - name: previdenciario-batch-config
-              mountPath: /opt/previdenciario-batch/config/
-              readOnly: true
-          imagePullSecrets:
-          - name: registry-cnj
           volumes:
-          - name: previdenciario-batch-config
-            configMap:
-              name: previdenciario-batch-config
+            - name: previdenciario-batch-config
+              configMap:
+                name: previdenciario-batch-config
+          imagePullSecrets:
+            - name: registry-cnj
+          containers:
+            - name: previdenciario-batch
+              image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
+              command: ["java", "-jar", "previdenciario-batch.jar"]
+              env:
+                - name: TZ
+                  value: "America/Sao_Paulo"
+                - name: JAVA_OPTS
+                  value: "-Xms128M -Xmx256M"
+              envFrom:
+                - secretRef:
+                    name: previdenciario-db-secret
+                - secretRef:
+                    name: previdenciario-rabbitmq-secret
+                - secretRef:
+                    name: previdenciario-dataprev-secret
+              volumeMounts:
+                - name: previdenciario-batch-config
+                  mountPath: /opt/previdenciario-batch/config/
+                  readOnly: true
+              resources:
+                limits:
+                  cpu: "1000m"
+                  memory: "256Mi"
+                requests:
+                  cpu: "100m"
+                  memory: "128Mi"
+              imagePullPolicy: Always
+          restartPolicy: Never
+  schedule: "*/10 * * * *"
 
