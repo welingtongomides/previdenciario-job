@@ -1,31 +1,33 @@
-apiVersion: batch/v1beta1
+---
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: previdenciario-batch
 spec:
+  schedule: "*/10 * * * *"
+  suspend: false
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
   jobTemplate:
     metadata:
       name: previdenciario-batch
     spec:
       activeDeadlineSeconds: 600
+      backoffLimit: 1
+      completions: 1
       template:
         metadata:
           labels:
             app: previdenciario-batch
         spec:
-          volumes:
-            - name: previdenciario-batch-config
-              configMap:
-                name: previdenciario-batch-config
-          imagePullSecrets:
-            - name: registry-cnj
+          restartPolicy: Never
           containers:
             - name: previdenciario-batch
               image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
-              command: ["java", "-jar", "previdenciario-batch.jar"]
+              command: ["java", "-Duser.timezone=America/Sao_Paulo", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar"]
               env:
                 - name: TZ
-                  value: "America/Sao_Paulo"
+                  value: America/Sao_Paulo
                 - name: JAVA_OPTS
                   value: "-Xms128M -Xmx256M"
               envFrom:
@@ -40,13 +42,16 @@ spec:
                   mountPath: /opt/previdenciario-batch/config/
                   readOnly: true
               resources:
-                limits:
-                  cpu: "1000m"
-                  memory: "256Mi"
                 requests:
-                  cpu: "100m"
                   memory: "128Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "256Mi"
+                  cpu: "1000m"
               imagePullPolicy: Always
-          restartPolicy: Never
-  schedule: "*/10 * * * *"
-
+          volumes:
+            - name: previdenciario-batch-config
+              configMap:
+                name: previdenciario-batch-config
+          imagePullSecrets:
+            - name: registry-cnj
