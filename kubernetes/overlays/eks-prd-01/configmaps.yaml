@@ -119,26 +119,26 @@ data:
       laudomedico:
         producao: true
         #HML
-        #url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+        # url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         #PROD
         url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         tamanhoMaximoElementos: 5
       dossiemedico:
         producao: true
         #HML
-        #url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+        # url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
         #PROD
         url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         producao: true
         #HML
-        #url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        # url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
         #PROD
         url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
         producao: true
         #HML
-        #url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
+        # url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
         #PROD
         url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
       pap:
@@ -156,7 +156,7 @@ data:
       endereco:
         url: https://gateway.cloud.pje.jus.br/enderecos
       repositorio:
-        producao: true
+        producao: false
         client-id: repositorio
         client-secret: 7a8cf3d8-f0d7-46a3-9468-983b436cbc04
         url: https://gateway.cloud.pje.jus.br/repositorio

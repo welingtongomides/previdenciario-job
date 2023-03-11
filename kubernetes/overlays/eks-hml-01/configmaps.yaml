@@ -117,24 +117,24 @@ data:
           url: https://hapi.dataprev.gov.br
           token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
       laudomedico:
-        producao: true
+        producao: false
         #HML
-        #url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+        url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         #PROD
-        url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+        # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         tamanhoMaximoElementos: 5
       dossiemedico:
-        producao: true
+        producao: false
         #HML
-        #url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+        url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
         #PROD
-        url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
+        # url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        producao: true
+        producao: false
         #HML
-        #url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
         #PROD
-        url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        # url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
         producao: false
         #HML
@@ -175,4 +175,4 @@ data:
         org.hibernate.SQL: INFO
         org.hibernate.type.descriptor.sql.BasicBinder: INFO
         com.zaxxer.hikari: INFO
-...
+

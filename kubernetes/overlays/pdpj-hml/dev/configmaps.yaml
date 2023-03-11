@@ -35,16 +35,16 @@ data:
         scheduling:
           enabled: false  ## Habilita/desabilita Tarefas Agendadas
           dossies:
-            enabled: true
+            enabled: false
             fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
             publishRabbitMQ:
-              enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
+              enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
               messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
           downloadSentenca:
-            enabled: true  ## Habilita/Desabilita download de sentença da intimação
+            enabled: false  ## Habilita/Desabilita download de sentença da intimação
             fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
           servicosativos:
-            enabled: true  ## Habilita/Desabilita atualização dos serviços ativos
+            enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
             fixedRate: 72000000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos: 72000000ms = 20hs
 
     #
@@ -117,20 +117,20 @@ data:
           url: https://hapi.dataprev.gov.br
           token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
       laudomedico:
-        producao: true
+        producao: false
         #HML
         url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         #PROD
         # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
         tamanhoMaximoElementos: 5
       dossiemedico:
-        producao: true
+        producao: false
         #HML
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
         #PROD
         #url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        producao: true
+        producao: false
         #HML
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
         #PROD
@@ -175,5 +175,3 @@ data:
         org.hibernate.SQL: DEBUG
         org.hibernate.type.descriptor.sql.BasicBinder: TRACE
         com.zaxxer.hikari: INFO        
-       
-...
