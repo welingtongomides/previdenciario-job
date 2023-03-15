@@ -65,10 +65,10 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	@Autowired
 	private PedidoDossieRepository repository;
 	
-	@Value("${pdpj.tarefasAgendadas.scheduling.dossies.publishRabbitMQ.enabled}")
+	@Value("${pdpj.publishRabbitMQ.enabled}")
 	private boolean publishRabbitMQ;
     
-	@Value("${pdpj.tarefasAgendadas.scheduling.dossies.publishRabbitMQ.messageAppName}")
+	@Value("${pdpj.publishRabbitMQ.messageAppName}")
 	private String messageAppName;    
 
 	@Autowired

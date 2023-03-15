@@ -104,20 +104,6 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 
 	private DadosIntimacaoMapper dadosIntimacaoMapper = MapperFactory.build(DadosIntimacaoMapper.class);
 
-	@Value("${dataprev-config.intimacaojudicial.producao}")
-	private boolean ambienteProducao;
-
-	@Value("${keycloak.auth-server-url}")
-	private String keycloakAuthServerUrl;
-
-	@Value("${keycloak.resource}")
-	private String keycloakResource;
-
-	@Value("${keycloak.credentials.secret}")
-	private String keycloakCredentialsSecret;
-
-	@Value("${keycloak.realm}")
-	private String keycloakRealm;
 
 	@Autowired
 	private IIntimacaoJudicialApi api;
@@ -142,32 +128,25 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
  
 
 	// TODO manter
-	public void atulizaServicosAtivos() throws JsonMappingException, JsonProcessingException, BusinessException {
-		
-		List<Servico> listService = this.getServicosAtivos(null, null).getBody();
-
-		if(!listService.isEmpty()) {
+	public void atulizarServicosAtivos() throws JsonMappingException, JsonProcessingException, BusinessException {		
+		List<Servico> listService = this.getServicosAtivos(null, 60).getBody();
+		if(listService != null && !listService.isEmpty()) {
 			servicoDataprevRepository.deleteAll();
 			listService.forEach(servico -> {
 				ServicoDataPrev obj = new ServicoDataPrev(servico);
 				servicoDataprevRepository.save(obj);	
 			});
-		}
-		
+		}		
 	}
 	
 	private EnvelopeResponse<List<Servico>> getServicosAtivos(Integer limit, Integer offset)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
 		try {
-
 			ignoreCertificates();
-
-			ResponseEntity<List<Servico>> responseEntity = api.getServicosAtivos(getBearerAccessToken(ambienteProducao),
+			ResponseEntity<List<Servico>> responseEntity = api.getServicosAtivos(getBearerAccessToken(),
 					limit, offset);
-
 			if (isRespostaSucesso(responseEntity)) {
-
 				// FIXME solução deverá ser removida apos ->
 				// https://www.cnj.jus.br/jira/browse/J4PREV-502
 				responseEntity.getBody().forEach(service -> {
@@ -839,6 +818,15 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 		
 	}
 
+	/**
+	 * @deprecated
+	 * @param X_PDPJ_CPF_USUARIO_OPERADOR
+	 * @param numeroProcesso
+	 * @return
+	 * @throws JsonMappingException
+	 * @throws FeignServerException
+	 * @throws JsonProcessingException
+	 */
 	public EnvelopeResponse<DadosIntimacaoJudicial> getDadosIntimacaoByNumeroProcesso(
 			String X_PDPJ_CPF_USUARIO_OPERADOR, String numeroProcesso)
 			throws JsonMappingException, FeignServerException, JsonProcessingException {
@@ -861,20 +849,13 @@ public class IntimacaoJudicialService extends PrevidenciarioBaseService {
 			headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
 
 			MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
-			// remover form.add("response_type", "token");
 
-			// STG
-			// form.add("grant_type", "client_credentials");
-			// form.add("client_id", "previdenciario");
-			// form.add("client_secret", "b48aa6cc-fc5e-4742-882b-2468ba323dba");
-
-			// PRD
 			form.add("grant_type", "client_credentials");
-			form.add("client_id", keycloakResource);
-			form.add("client_secret", keycloakCredentialsSecret);
+			form.add("client_id", getKeycloakResource());
+			form.add("client_secret", getKeycloakCredentialsSecret());
 
 			ResponseEntity<OutputDataPrevToken> token = template.exchange(
-					keycloakAuthServerUrl + "/realms/" + keycloakRealm + "/protocol/openid-connect/token",
+					getKeycloakAuthServerUrl() + "/realms/" + getKeycloakRealm() + "/protocol/openid-connect/token",
 					HttpMethod.POST, new HttpEntity<>(form, headers), OutputDataPrevToken.class);
 
 			String access_token = token.getBody().getAccessToken();

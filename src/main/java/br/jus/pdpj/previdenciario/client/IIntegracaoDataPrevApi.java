@@ -11,15 +11,14 @@ import br.jus.pdpj.previdenciario.configurations.FeignClientConfiguration;
 
 /**
  * 
- * @author Murillo Pontes~
+ * @author Murillo Pontes
  * 
  *
  */
-@FeignClient(name = "integracao-dataprev", url = "${dataprev-config.authorization.prd.url}", configuration = FeignClientConfiguration.class)
+@FeignClient(name = "integracao-dataprev", url = "${dataprev-config.authorization.url}", configuration = FeignClientConfiguration.class)
 public interface IIntegracaoDataPrevApi {
-	
-    //XXX: Interface para gerar tokens de produção do DATAPREV
+
 	@RequestMapping(method = RequestMethod.POST, value = "/token?grant_type=client_credentials", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
 	OutputDataPrevToken obterTokenClientCredentials(@RequestHeader("Authorization") String basicAuth);
-	
+
 }

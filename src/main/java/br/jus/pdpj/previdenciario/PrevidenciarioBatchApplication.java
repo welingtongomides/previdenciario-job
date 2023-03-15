@@ -44,6 +44,9 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 	@Autowired
 	private TarefasAgendadas tarefasAgendadas;
 
+	@Autowired
+	private DataSource dataSource;
+
 	public static void main(String[] args) throws JobExecutionAlreadyRunningException, JobRestartException,
 			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
 
@@ -59,7 +62,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		System.exit(SpringApplication.exit(ctx));
 	}
 
-	@Bean("tarefas")	
+	@Bean("tarefas")
 	public Job job() {
 		return this.jobBuilderFactory.get("tarefas").start(stepIniciarProcessoDeRegistro())
 				.next(stepIniciarProcessoDownloadSentencas()).next(stepIniciarProcessoAtualizacaoServicosAtivos())
@@ -105,40 +108,25 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
 				try {
 					tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
-				} catch (Exception e) {					
+				} catch (Exception e) {
 					e.printStackTrace();
 				}
 				return RepeatStatus.FINISHED;
 			}
 		}).build();
 	}
-	
-	 @Autowired
-     private DataSource dataSource;
 
 	@Override
 	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);		 
+		super.setDataSource(dataSource);
 	}
-	
-	@Bean
-    @Primary
-    public JpaTransactionManager jpaTransactionManager() {
-         final JpaTransactionManager tm = new JpaTransactionManager();
-         tm.setDataSource(dataSource);
-         return tm;
-    }
 
-//	@Override
-//	@Autowired
-//	public void setDataSource(@Qualifier("batchDataSource") DataSource batchDataSource) {
-//		super.setDataSource(batchDataSource);
-//	}
-//
-//	@Bean
-//	public BatchDataSourceInitializer batchDataSourceInitializer(
-//			@Qualifier("batchDataSource") DataSource batchDataSource, ResourceLoader resourceLoader) {
-//		return new BatchDataSourceInitializer(batchDataSource, resourceLoader, new BatchProperties());
-//	}
+	@Bean
+	@Primary
+	public JpaTransactionManager jpaTransactionManager() {
+		final JpaTransactionManager tm = new JpaTransactionManager();
+		tm.setDataSource(dataSource);
+		return tm;
+	}
 
 }

@@ -38,14 +38,7 @@ import feign.FeignException.FeignServerException;
 public class DossieMedicoService extends PrevidenciarioBaseService {
 
 	private static final Logger logger = LoggerFactory.getLogger(DossieMedicoService.class);
-
-//	private DossieMedicoMapper dossieMedicoMapper = MapperFactory.build(DossieMedicoMapper.class);
-
-//	private ProtocoloInssMapper protocoloInssMapper = MapperFactory.build(ProtocoloInssMapper.class);
 	
-	@Value("${dataprev-config.dossiemedico.producao}")
-	private boolean ambienteProducao;
-
 	@Autowired
 	private PedidoDossieService pedidoDossieService;
 
@@ -191,8 +184,7 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 			/*
 			 * Solicita o status do protocolo infomrado junto ao DATAPREV.
 			 */
-			ResponseEntity<ProtocoloTO> responseEntity = api.obterStatusPorProtocolo(this.getBearerAccessToken(ambienteProducao),
-					protocolo);
+			ResponseEntity<ProtocoloTO> responseEntity = api.obterStatusPorProtocolo(this.getBearerAccessToken(), protocolo);
 
 			if (isRespostaSucesso(responseEntity)) {
 
@@ -337,8 +329,7 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 			ignoreCertificates();
 
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api
-					.obterConsultaDiferidaPorProtocolo(this.getBearerAccessToken(ambienteProducao), 
-							pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+					.obterConsultaDiferidaPorProtocolo(this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
 			if (isRespostaSucesso(responseEntity)) {
 
@@ -354,17 +345,12 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 					return;
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
-
 					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
-
 				}
-
-
 			}
 
 		} catch (FeignServerException e) {
 			e.printStackTrace();
-
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
 			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",

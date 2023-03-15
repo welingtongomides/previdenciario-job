@@ -47,7 +47,6 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import br.jus.pdpj.previdenciario.client.IIntegracaoDataPrevApi;
-import br.jus.pdpj.previdenciario.client.IIntegracaoDataPrevApiHML;
 import br.jus.pdpj.previdenciario.client.IRepositorioApi;
 import br.jus.pdpj.previdenciario.clients.inss.model.OutputDataPrevToken;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
@@ -62,47 +61,45 @@ import feign.FeignException.FeignServerException;
 public class PrevidenciarioBaseService {
 
 	public static final String CPF_USUARIO_OPERADOR_HEADER = "X-PDPJ-CPF-USUARIO-OPERADOR";
-	
+
 	public static final String CPF_USUARIO_AUTENTICADO_HEADER = "X-PDPJ-CPF-USUARIO-AUTENTICADO";
 
 	private static final Logger logger = LoggerFactory.getLogger(PrevidenciarioBaseService.class);
-
-//	@Value("${dataprev-config.authorization.dossie.token}")
-//	private String authorizationToken;
 
 	@Value("${dataprev-config.ignore-certificates}")
 	private boolean ignoreCertificates;
 
 	@Value("${server.tomcat.connection-timeout}")
 	private int connectionTimeoutDefault;
-	
-	@Value("${dataprev-config.authorization.hml.token}")
-	private String tokenCredentialsDataprevHml;
-	
-	@Value("${dataprev-config.authorization.prd.token}")
-	private String tokenCredentialsDataprevPrd;
-	
+
+	@Value("${dataprev-config.authorization.token}")
+	private String tokenCredentialsDataprev;
+
 	@Value("${cnj-config.repositorio.client-id}")
 	private String clientIdRepositorio;
-	
+
 	@Value("${cnj-config.repositorio.client-secret}")
 	private String clientSecretRepositorio;
-	
+
 	@Value("${keycloak.auth-server-url}")
 	private String keycloakAuthServerUrl;
-	
+
 	@Value("${keycloak.realm}")
 	private String keycloakRealm;
+	 
+	@Value("${keycloak.resource}")
+	private String keycloakResource;
 
-	
+	@Value("${keycloak.credentials.secret}")
+	private String keycloakCredentialsSecret;
+
+ 
+
 	@Autowired
 	private HttpServletRequest request;
 
 	@Autowired
 	private IIntegracaoDataPrevApi iIntegracaoDataPrevApi;
-	
-	@Autowired
-	private IIntegracaoDataPrevApiHML iIntegracaoDataPrevApiHml;
 
 	@Autowired
 	private IRepositorioApi apiRepositorio;
@@ -120,7 +117,7 @@ public class PrevidenciarioBaseService {
 	public String getCpfUsuarioOperador() {
 		return Util.limpaCpfCnpj(request.getHeader(CPF_USUARIO_OPERADOR_HEADER));
 	}
-	
+
 	/**
 	 * Retorna o valor constante no cabeçaho 'X-PDPJ-CPF-USUARIO-AUTENTICADO' da
 	 * requisição HTTP. Esse header personalizado deve ser informado na requisição
@@ -229,39 +226,15 @@ public class PrevidenciarioBaseService {
 		}
 	}
 
-//	public String getAuthorizationToken() {
-//		return authorizationToken;
-//	}
-//
-//	public void setAuthorizationToken(String authorizationToken) {
-//		this.authorizationToken = authorizationToken;
-//	}
-
-//	public String getBasicAccessToken() {
-//		OutputDataPrevToken token = iIntegracaoDataPrevApi
-//				.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(getAuthorizationToken()));
-//		return ClientUtil.geraBasicAuthorizationHeader(token.getAccessToken());
-//	}
-
 	// TODO manter
-	public String getBearerAccessToken(boolean ambienteProducao) {
-		
-		if (ambienteProducao) {
-			
-			OutputDataPrevToken token = iIntegracaoDataPrevApi
-					.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprevPrd));
-			return ClientUtil.geraBearerAuthorization(token.getAccessToken());
-			
-		} 
-		
-		OutputDataPrevToken token = iIntegracaoDataPrevApiHml
-				.obterTokenClientCredentialsHML(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprevHml));
-		
+	public String getBearerAccessToken() {
+
+		OutputDataPrevToken token = iIntegracaoDataPrevApi
+				.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprev));
 		return ClientUtil.geraBearerAuthorization(token.getAccessToken());
-		
+
 	}
-	
-	
+
 	public RetornoRelatorio getRetornoRelatorio(byte[] relatorio, String numeroProtocolo) {
 		RetornoRelatorio retornoRelatorio = new RetornoRelatorio();
 		retornoRelatorio.setDataRequisicao(new Date());
@@ -434,7 +407,7 @@ public class PrevidenciarioBaseService {
 
 		try {
 
-			URL url = new URL(urlDownloadSentenca);			
+			URL url = new URL(urlDownloadSentenca);
 			URLConnection uc = url.openConnection();
 			// 5 min para baixar a sentenca
 			uc.setConnectTimeout(300000);
@@ -513,13 +486,13 @@ public class PrevidenciarioBaseService {
 		MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
 		form.add("grant_type", "client_credentials");
 		form.add("client_id", clientIdRepositorio);
-		//STH
-		//form.add("client_secret", "6bad04e2-d60e-4f99-8704-0d8801b741dc");
-		//PRD
+		// STH
+		// form.add("client_secret", "6bad04e2-d60e-4f99-8704-0d8801b741dc");
+		// PRD
 		form.add("client_secret", clientSecretRepositorio);
-		
+
 		ResponseEntity<OutputDataPrevToken> token = template.exchange(
-				keycloakAuthServerUrl+"/realms/"+keycloakRealm+"/protocol/openid-connect/token", HttpMethod.POST,
+				keycloakAuthServerUrl + "/realms/" + keycloakRealm + "/protocol/openid-connect/token", HttpMethod.POST,
 				new HttpEntity<>(form, headers), OutputDataPrevToken.class);
 
 //		ResponseEntity<OutputDataPrevToken> token = template.exchange(
@@ -536,47 +509,46 @@ public class PrevidenciarioBaseService {
 		String hash = null;
 
 		try {
-			
+
 			hash = getJsonSHA1(documentoBase64);
-			
+
 			String acees_token = getTokenRepositorioPDPJ();
-			
+
 			String urlUploald = (apiRepositorio.getUrlParaUpload("Bearer " + acees_token, hash, contentType, "000"))
 					.getBody();
 
-			//HttpHeaders headers = new HttpHeaders();
-			//HttpEntity<?> request = new HttpEntity<>(headers);
+			// HttpHeaders headers = new HttpHeaders();
+			// HttpEntity<?> request = new HttpEntity<>(headers);
 
 			getRestTemplate().put(new URI(urlUploald), documentoBase64);
 
-			/**FIXME Remover essa implementação**/
-			//ResponseEntity<DownloadDTO> urlDownload = apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
-			//return urlDownload.getBody().getUrl();
+			/** FIXME Remover essa implementação **/
+			// ResponseEntity<DownloadDTO> urlDownload =
+			// apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
+			// return urlDownload.getBody().getUrl();
 
 		} catch (FeignException | RestClientException | URISyntaxException e) {
 			e.printStackTrace();
-			//logger.error(e.getMessage(), e);
+			// logger.error(e.getMessage(), e);
 		}
 
 		return hash;
 
 	}
 
-
-	public String recuperaUrlDocumentoRepositorio(String hash)
-			throws IllegalAccessException {
+	public String recuperaUrlDocumentoRepositorio(String hash) throws IllegalAccessException {
 
 		try {
 
 			String acees_token = getTokenRepositorioPDPJ();
 
-			//HttpHeaders headers = new HttpHeaders();
-			//HttpEntity<?> request = new HttpEntity<>(headers);
+			// HttpHeaders headers = new HttpHeaders();
+			// HttpEntity<?> request = new HttpEntity<>(headers);
 			ResponseEntity<DownloadDTO> urlDownload = apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
 			return urlDownload.getBody().getUrl();
 
 		} catch (FeignException | RestClientException e) {
-			//logger.error(e.getMessage(), e);
+			// logger.error(e.getMessage(), e);
 		}
 
 		return null;
@@ -584,22 +556,15 @@ public class PrevidenciarioBaseService {
 	}
 
 	private String getJsonSHA1(String sentenca) {
-
 		try {
-
 			MessageDigest digest = MessageDigest.getInstance("SHA-1");
-
 			byte[] bytes = digest.digest(sentenca.getBytes(StandardCharsets.UTF_8));
-
 			return bytesToHex(bytes);
-
 		} catch (NoSuchAlgorithmException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		return null;
-
 	}
 
 	private static String bytesToHex(byte[] hash) {
@@ -614,4 +579,36 @@ public class PrevidenciarioBaseService {
 		return hexString.toString();
 	}
 
+	public String getKeycloakAuthServerUrl() {
+		return keycloakAuthServerUrl;
+	}
+
+	public void setKeycloakAuthServerUrl(String keycloakAuthServerUrl) {
+		this.keycloakAuthServerUrl = keycloakAuthServerUrl;
+	}
+
+	public String getKeycloakRealm() {
+		return keycloakRealm;
+	}
+
+	public void setKeycloakRealm(String keycloakRealm) {
+		this.keycloakRealm = keycloakRealm;
+	}
+
+	public String getKeycloakResource() {
+		return keycloakResource;
+	}
+
+	public void setKeycloakResource(String keycloakResource) {
+		this.keycloakResource = keycloakResource;
+	}
+
+	public String getKeycloakCredentialsSecret() {
+		return keycloakCredentialsSecret;
+	}
+
+	public void setKeycloakCredentialsSecret(String keycloakCredentialsSecret) {
+		this.keycloakCredentialsSecret = keycloakCredentialsSecret;
+	}
+	
 }

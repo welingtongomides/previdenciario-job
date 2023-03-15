@@ -14,9 +14,6 @@ import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.repositories.IntimacaoJudicialRepository;
 
 @Service
-// @Configuration
-//@EnableScheduling
-//@ConditionalOnProperty(prefix = "pdpj.tarefasAgendadas.scheduling", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class TarefasAgendadas {
 
 	@Autowired
@@ -92,7 +89,7 @@ public class TarefasAgendadas {
 	@Transactional
 	public void iniciarProcessoAtualizacaoServicosAtivos() {
 		try {
-			intimacaoJudicialService.atulizaServicosAtivos();
+			intimacaoJudicialService.atulizarServicosAtivos();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

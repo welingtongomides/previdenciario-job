@@ -27,7 +27,7 @@ public interface IIntimacaoJudicialApi {
 	@PostMapping(value = "/intimacao", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	ResponseEntity<ProtocoloRecebimentoIntimacao> incluirIntimacao(@RequestHeader("Authorization") String basicAuth,
 			@RequestBody InputIntimacaoJudicialDataPrev intimacaoDto);
-	
+
 	@GetMapping(value = "/servico-ativo", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	ResponseEntity<List<Servico>> getServicosAtivos(@RequestHeader("Authorization") String basicAuth,
 			@RequestParam(value = "limit", required = false, defaultValue = "20") Integer limit,
