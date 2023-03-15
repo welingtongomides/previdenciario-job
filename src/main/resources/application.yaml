@@ -11,9 +11,6 @@ feign:
 #
 ## Server
 server:
-  servlet:
-    context-path: /
-  port: 8880
   tomcat:
     connection-timeout: 10000
 
@@ -137,24 +134,6 @@ keycloak:
 eureka:
   client:
     enabled: false
-#    serviceUrl:
-#      defaultZone: https://discovery.stg.cloud.pje.jus.br/eureka
-#    enabled: false
-#  instance:
-#    healthCheckUrlPath: /actuator/health
-#    statusPageUrlPath: /actuator/info
-#    homePageUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev
-#    metadataMap:
-#      pdpj: false ## true, habilita no marketplace
-
-#
-## Actuator
-#management:
-#  endpoints:
-#    web.exposure.include: "*"
-#  endpoint:
-#    health:
-#      show-details: ALWAYS 
 
 #
 ## Log

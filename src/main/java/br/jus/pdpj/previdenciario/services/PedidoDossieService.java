@@ -12,6 +12,8 @@ import javax.persistence.criteria.Predicate;
 import javax.validation.constraints.NotNull;
 
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,7 +45,6 @@ import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
 import br.jus.pdpj.previdenciario.utils.Util;
-import br.jus.pdpj.starter.configurations.properties.PDPJProperties;
 
 /**
  * 
@@ -53,14 +54,13 @@ import br.jus.pdpj.starter.configurations.properties.PDPJProperties;
 @Service
 public class PedidoDossieService extends PrevidenciarioBaseService {
 
+	private static final Logger logger = LoggerFactory.getLogger(PedidoDossieService.class);
+	
 	@Autowired
 	private final ObjectMapper mapper;
 
 	@Autowired
 	private final RabbitTemplate rabbitTemplate;
-
-	@Autowired
-	private PDPJProperties pdpjProperties;
 
 	@Autowired
 	private PedidoDossieRepository repository;
@@ -72,12 +72,18 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private String messageAppName;    
 
 	@Autowired
-	public PedidoDossieService(RabbitTemplate rabbitTemplate, ObjectMapper mapper, PDPJProperties pdpjProperties) {
+	public PedidoDossieService(RabbitTemplate rabbitTemplate, ObjectMapper mapper) {
 		this.rabbitTemplate = rabbitTemplate;
 		this.mapper = mapper;
-		this.pdpjProperties = pdpjProperties;
 	}
 
+	/**
+	 * @deprecated
+	 * @param flagAtivo
+	 * @param statusDossie
+	 * @param tipo
+	 * @return
+	 */
 	public List<PedidoDossie> recuperarPedidosDossie(@NotNull Boolean flagAtivo, @NotNull StatusDossieEnum statusDossie,
 			TipoDossieEnum tipo) {
 		return this.pesquisarPedidosDossiePor(tipo, flagAtivo, null, statusDossie);
@@ -89,6 +95,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return this.pesquisarPedidosDossiePor(tipo, flagAtivo, statusDossies);
 	}
 
+	// TODO manter
 	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {			
 			repository.saveAndFlush(pedidoDossie);
@@ -97,6 +104,14 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		repository.save(pedidoDossie);
 	}
 
+	/**
+	 * @deprecated
+	 * @param cpf
+	 * @param tipo
+	 * @param xPdpjCpfUsuarioOperado
+	 * @param statusDossie
+	 * @return
+	 */
 	public PedidoDossie pesquisarPedidosDossiesAtivosPor(@NotNull String cpf, @NotNull TipoDossieEnum tipo, String xPdpjCpfUsuarioOperado, StatusDossieEnum statusDossie) {
 				
 		PedidoDossie filtro = new PedidoDossie();
@@ -240,9 +255,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 				Predicate aguardandoOrProcessando = builder.or(predicateForAguardandoProcessamento, predicateForProcessando);
 				
 				predicates.add(aguardandoOrProcessando);
-				
-				
-				
 			}
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
@@ -251,6 +263,13 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
+	/**
+	 * @deprecated
+	 * @param page
+	 * @param size
+	 * @param dossieFiltro
+	 * @return
+	 */
 	public Page<PedidoDossie> pesquisaPaginada(int page, int size, DossieFiltro dossieFiltro) {
 
 		PedidoDossie filtro = new PedidoDossie();
@@ -266,7 +285,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-	public Specification<PedidoDossie> getSpecFrom(DossieFiltro dossieFiltro, Example<PedidoDossie> example) {
+	private Specification<PedidoDossie> getSpecFrom(DossieFiltro dossieFiltro, Example<PedidoDossie> example) {
 
 		return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
@@ -345,7 +364,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			return message.getRoutingKey();
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 			return null;
 		}
 
@@ -359,7 +378,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 				return m;
 			});
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 //              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
 		}
 	}
@@ -427,27 +446,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			
 			
 		} catch (JsonProcessingException | IllegalAccessException e) {
-			e.printStackTrace();
-		}
-		
-	}
-
-//	@SuppressWarnings({ "unused", "deprecation" })
-//	private OutputDossieMedico.HistorioPedidosDossie buscarHistoricoPedidosDossie(@NotNull InputLaudoMedico dto) {
-//
-//		PedidoDossie pedidoDossieMedico = this.dossieMapper.toEntity(dto);
-//
-//		OutputDossieMedico.HistorioPedidosDossie historioPedidosDossie = new OutputDossieMedico.HistorioPedidosDossie();
-//
-//		List<PedidoDossie> listaDossieMedico = repository.findByCpfOrderByDataCriacaoDesc(pedidoDossieMedico.getCpf());
-//
-//		if (!listaDossieMedico.isEmpty()) {
-//			historioPedidosDossie.setTotalPedidosRealizados(listaDossieMedico.size());
-//			historioPedidosDossie.setPedidos(listaDossieMedico.stream().limit(5).collect(Collectors.toList()));
-//
-//		}
-//
-//		return historioPedidosDossie;
-//	}
-
+			logger.error(e.getMessage(), e);
+		}		
+	} 
 }

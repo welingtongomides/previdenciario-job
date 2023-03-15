@@ -49,107 +49,14 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 	@Autowired
 	private IDossiePrevidenciarioApi api;
 
-//	//@Transactional
-//	@SuppressWarnings("unchecked")
-//	public EnvelopeResponse<List<ProtocoloTO>> solicitarDossie(List<InputDossiePrevidenciario> listInput)
-//			throws BusinessException, JsonMappingException, JsonProcessingException {
-//
-//		List<ProtocoloTO> listRetorno = new ArrayList<ProtocoloTO>();
-//
-//		listInput.forEach(input -> {
-//
-//			ProtocoloDossie protocoloDossie = null;
-//
-//			/*
-//			 * Verifica na base de dados se o CPF informado está com status
-//			 * AGUARDANDO_PROCESSAMENTO ou PROCESSANDO
-//			 */
-//			PedidoDossie pedidoDossie = pedidoDossieService.pesquisarPedidosDossiesAtivosPor(input.getCpf().toString(),
-//					TipoDossieEnum.PREVIDENCIARIO, getCpfUsuarioOperador(), StatusDossieEnum.AGUARDANDO_PROCESSAMENTO);
-//
-//			if (pedidoDossie != null) {
-//
-//				/* Verifica junto ao DATAPREV o STATUS do dossie e atualiza em Base de Dados PDPJ.* */
-//
-//				try {
-//
-//					obterStatusSolicitacao(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
-//
-//				} catch (JsonProcessingException | BusinessException e) {
-//					e.printStackTrace();
-//
-//					ProtocoloTO output = new ProtocoloTO();
-//					output.setDataSolicitacao(pedidoDossie.getDataCriacao());
-//					output.setTipoParametro("CPF");
-//					output.setProtocolo(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
-//					output.setStatusDossie(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie().name());
-//					output.setTipoDossie(pedidoDossie.getTipo().name());
-//					output.setParametro(pedidoDossie.getCpf());
-//					listRetorno.add(output);
-//					return;
-//				}
-//
-//				/* Retorna o novo STATUS do Dossie na Base de Dados PDPJ. */
-//				protocoloDossie = pedidoDossieService.pesquisarPedidosDossiePorProtocolo(true,
-//						pedidoDossie.getProtocoloDossieAtivo().getProtocolo(), TipoDossieEnum.PREVIDENCIARIO)
-//						.getProtocoloDossieAtivo();
-//
-//			}
-//
-//			if (protocoloDossie != null
-//					&& (StatusDossieEnum.isDossieProcessando(protocoloDossie.getStatusDossie().name()))) {
-//
-//				ProtocoloTO output = new ProtocoloTO();
-//				output.setDataSolicitacao(protocoloDossie.getCreation());
-//				output.setTipoParametro("CPF");
-//				output.setProtocolo(protocoloDossie.getProtocolo());
-//				output.setStatusDossie(protocoloDossie.getStatusDossie().name());
-//				output.setTipoDossie(pedidoDossie.getTipo().name());
-//				output.setParametro(pedidoDossie.getCpf());
-//				listRetorno.add(output);
-//				// return;
-//
-//			} else {
-//
-//				ignoreCertificates();
-//
-//				PedidoDossie novoPedidoDossie = this.criarPedidoDossie(input, getCpfUsuarioOperador());
-//
-//				try {
-//
-//					InputDossiePrevidenciarioDataPrev inputDataPrev = new InputDossiePrevidenciarioDataPrev();
-//					inputDataPrev.setCpf(input.getCpf().toString());
-//					inputDataPrev.setNomeCliente(input.getNomeCliente());
-//
-//					ResponseEntity<ProtocoloTO> responseEntity = api
-//							.solicitarDossiePrevidenciarioPorCpf(this.getBearerAccessToken(ambienteProducao), inputDataPrev);
-//
-//					if (isRespostaSucesso(responseEntity)) {
-//						ProtocoloTO output = responseEntity.getBody();
-//						protocoloDossie = new ProtocoloDossie(output);
-//						protocoloDossie.setActive(true);
-//						protocoloDossie.setCreation(new Date());
-//						protocoloDossie.setxPdpjCpfUsuarioOperado(getCpfUsuarioOperador());
-//						protocoloDossie.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
-//						novoPedidoDossie.addProtocoloDossie(protocoloDossie);
-//						pedidoDossieService.salvar(novoPedidoDossie, true);
-//						listRetorno.add(output);
-//					}
-//
-//				} catch (HttpClientErrorException | HttpServerErrorException e) {
-//					logger.error(e.getMessage(), e);
-//					pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(novoPedidoDossie, e);
-//					// adicionarErrorListaRetornoSolicitacao(listRetorno, input);
-//				}
-//
-//			}
-//
-//		});
-//
-//		return new EnvelopeResponse<List<ProtocoloTO>>(listRetorno, HttpStatus.OK.value());
-//
-//	}
-
+	/**
+	 * @deprecated
+	 * @param protocolo
+	 * @return
+	 * @throws BusinessException
+	 * @throws JsonMappingException
+	 * @throws JsonProcessingException
+	 */
 	@SuppressWarnings("unchecked")
 	public EnvelopeResponse<ProtocoloTO> obterStatusSolicitacao(String protocolo)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
@@ -163,10 +70,8 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 					TipoDossieEnum.PREVIDENCIARIO);
 
 			if (pedidoDossie == null) {
-
 				String json = createJsonMessage(HttpStatus.NOT_FOUND.value(), HttpStatus.NOT_FOUND.getReasonPhrase());
 				return new EnvelopeResponse<>(HttpStatus.NOT_FOUND.value(), json);
-
 			}
 
 			// if (StringUtils.isNotBlank(pedidoDossie.getJsonResponse())) {
@@ -238,74 +143,15 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 		}
 	}
 
-//	@SuppressWarnings("unchecked")
-//	public EnvelopeResponse<ProtocoloTO> cancelarSolicitacaoDossie(String protocolo)
-//			throws BusinessException, JsonMappingException, JsonProcessingException {
-//
-//		try {
-//
-//			PedidoDossie pedidoDossie = pedidoDossieService.pesquisarPedidosDossiePorProtocolo(true, protocolo,
-//					TipoDossieEnum.PREVIDENCIARIO);
-//
-//			if (pedidoDossie == null) {
-//				String json = createJsonMessage(HttpStatus.NOT_FOUND.value(), HttpStatus.NOT_FOUND.getReasonPhrase());
-//				return new EnvelopeResponse<>(HttpStatus.NOT_FOUND.value(), json);
-//
-//			} else if (StatusDossieEnum
-//					.isNotDossieProcessando(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie().name())) {
-//				throw new BusinessException(
-//						"Não é possível cancelar dossiê com status: "
-//								+ pedidoDossie.getProtocoloDossieAtivo().getStatusDossie().name(),
-//								HttpStatus.BAD_REQUEST.value());
-//			}
-//
-//			ignoreCertificates();
-//
-//			ResponseEntity<ProtocoloTO> responseEntity = api.cancelarDossiePorProtocolo(this.getBearerAccessToken(ambienteProducao),
-//					protocolo);
-//
-//			if (isRespostaSucesso(responseEntity)) {
-//
-//				pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
-//					protocoloDossie.setActive(false);
-//				});
-//
-//				ProtocoloTO output = responseEntity.getBody();
-//				ProtocoloDossie protocoloDossie = new ProtocoloDossie(output);
-//				protocoloDossie.setActive(true);
-//				protocoloDossie.setCreation(new Date());
-//				protocoloDossie.setxPdpjCpfUsuarioOperado(getCpfUsuarioOperador());
-//				protocoloDossie.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
-//				protocoloDossie.setStatusDossie(StatusDossieEnum.valueOf(responseEntity.getBody().getStatusDossie()));
-//				pedidoDossie.addProtocoloDossie(protocoloDossie);
-//				pedidoDossie.setAtivo(true);
-//				pedidoDossieService.salvar(pedidoDossie, false);
-//
-//				EnvelopeResponse<ProtocoloTO> response = new EnvelopeResponse<ProtocoloTO>(responseEntity.getBody(),
-//						responseEntity.getStatusCodeValue());
-//
-//				/*
-//				 * Removido - Não há necessidade de Notificar quem cancela já que ele executa a
-//				 * ação
-//				 */
-//				// pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie,
-//				// response,
-//				// "RealizouEntregaDossiePrevidenciario");
-//
-//				return response;
-//			}
-//
-//			return new EnvelopeResponse<ProtocoloTO>(responseEntity.getStatusCodeValue(), responseEntity.toString());
-//
-//		} catch (FeignServerException e) {
-//			logger.error(e.getMessage(), e);
-//			return extrairMensagemFeignException(e);
-//		} catch (HttpClientErrorException | HttpServerErrorException e) {
-//			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
-//					e.getRawStatusCode());
-//		}
-//	}
-
+ 
+	/**
+	 * @deprecated
+	 * @param protocolo
+	 * @return
+	 * @throws BusinessException
+	 * @throws JsonMappingException
+	 * @throws JsonProcessingException
+	 */
 	@SuppressWarnings("unchecked")
 	public EnvelopeResponse<RetornoDossiePrevidenciarioTO> obterDossiePrevidenciario(@NotNull String protocolo)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
@@ -385,11 +231,8 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 						} catch (JsonProcessingException e) {
 							e.printStackTrace();
 						}
-
 					}
-
 					pedidoDossieService.salvar(pedidoDossie, false);
-
 				}
 
 				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
@@ -404,16 +247,14 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 						pedidoDossieService.salvar(pedidoDossie, false);
 
 					} catch (JsonProcessingException e) {
-						e.printStackTrace();
+						logger.error(e.getMessage(), e);
 					}
 
 					EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
 							responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
 					return response;
-
 				}
-
 			}
 
 			String json = createJsonMessage(HttpStatus.BAD_REQUEST.value(), "O Dossiê encontra-se com status: "
@@ -422,59 +263,17 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 			return new EnvelopeResponse<>(HttpStatus.BAD_REQUEST.value(), json);
 
 		} catch (FeignServerException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 			return extrairMensagemFeignException(e);
 
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
 					e.getRawStatusCode());
 		}
 	}
 
-//	private String getJsonSHA1(PedidoDossie pedidoDossie) {
-//
-//		ObjectMapper mapper = new ObjectMapper();
-//
-//		try {
-//
-//			MessageDigest digest = MessageDigest.getInstance("SHA-1");
-//
-//			String jsonString = mapper.writeValueAsString(pedidoDossie);
-//
-//			byte[] bytes = digest.digest(
-//					jsonString.getBytes(StandardCharsets.UTF_8));
-//
-//			String hash = bytesToHex(bytes);
-//
-//			System.out.println(hash);
-//
-//		} catch (JsonProcessingException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		} catch (NoSuchAlgorithmException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//
-//		return null;		
-//
-//
-//	}
-
-//	private static String bytesToHex(byte[] hash) {
-//		StringBuilder hexString = new StringBuilder(2 * hash.length);
-//		for (int i = 0; i < hash.length; i++) {
-//			String hex = Integer.toHexString(0xff & hash[i]);
-//			if(hex.length() == 1) {
-//				hexString.append('0');
-//			}
-//			hexString.append(hex);
-//		}
-//		return hexString.toString();
-//	}
-
-	// TODO manter
+ 	// TODO manter
 	@Transactional
 	public void taferasAgendadasPrevidenciario(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
@@ -505,7 +304,7 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 			}
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 		}
 //		catch (HttpClientErrorException | HttpServerErrorException e) {
 //			e.printStackTrace();
@@ -513,54 +312,6 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 //					e.getRawStatusCode());
 //		}
 	}
-
-//	@Transactional
-//	private PedidoDossie criarPedidoDossie(@NotNull InputDossiePrevidenciario input,
-//			@NotNull String xPdpjUsuarioOperador) {
-//
-//		PedidoDossie pedidoDossie = this.dossiePrevidenciarioMapper.toEntity(input);
-//
-//		pedidoDossie.setxPdpjCpfUsuarioOperado(xPdpjUsuarioOperador);
-//		pedidoDossie.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
-//		pedidoDossie.setDataCriacao(new Date());
-//		pedidoDossie.setAtivo(true);
-//		pedidoDossie.setTipoRequisicao(TipoRequisicaoEnum.ASSINCRONO);
-//		pedidoDossie.setTipo(TipoDossieEnum.PREVIDENCIARIO);
-//		// pedidoDossie.setNumeroProcesso(input.getNumeroProcesso());
-//
-//		pedidoDossieService.salvar(pedidoDossie, true);
-//
-//		return pedidoDossie;
-//	}
-
-//	private void adicionarErrorListaRetornoSolicitacao(List<ProtocoloTO> listRetorno, InputDossiePrevidenciario input) {
-//		ProtocoloTO outputError = new ProtocoloTO();
-//		outputError.setParametro(input.getCpf().toString());
-//		outputError.setStatusDossie(StatusDossieEnum.ERROR.getDesricao());
-//		listRetorno.add(outputError);
-//	}
-
-//	private void adicionarNovoProtocoloAoDossie(PedidoDossie pedidoDossie,
-//			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity) {
-//
-//		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-//		pedidoDossieService.salvar(pedidoDossie, true);
-//
-//		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
-//		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
-//		protocoloDossie.setTipoDossie(TipoDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getTipoDossie()));
-//		protocoloDossie.setProtocolo(responseEntity.getBody().getCabecalho().getProtocolo());
-//		protocoloDossie.setActive(true);
-//		protocoloDossie.setParametro(pedidoDossie.getCpf());
-//		protocoloDossie.setCreation(new Date());
-//		protocoloDossie.setxPdpjCpfUsuarioOperado(getCpfUsuarioOperador());
-//		protocoloDossie.setxPdpjCpfUsuarioAutenticado(getCpfUsuarioAutenticado());
-//		protocoloDossie.setStatusDossie(StatusDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getStatus()));
-//		pedidoDossie.addProtocoloDossie(protocoloDossie);
-//
-//		pedidoDossieService.salvar(pedidoDossie, true);
-//
-//	}
 
 	// TODO manter
 	@Transactional

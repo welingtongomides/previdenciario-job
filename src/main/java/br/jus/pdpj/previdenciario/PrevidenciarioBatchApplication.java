@@ -2,6 +2,8 @@ package br.jus.pdpj.previdenciario;
 
 import javax.sql.DataSource;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.BatchStatus;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobExecution;
@@ -35,6 +37,8 @@ import br.jus.pdpj.previdenciario.services.TarefasAgendadas;
 @SpringBootApplication
 public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 
+	private static final Logger logger = LoggerFactory.getLogger(PrevidenciarioBatchApplication.class);
+	
 	@Autowired
 	private JobBuilderFactory jobBuilderFactory;
 
@@ -77,8 +81,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 				try {
 					tarefasAgendadas.iniciarProcessoDeRegistro();
 				} catch (Exception e) {
-					// TODO: handle exception
-					e.printStackTrace();
+					logger.error(e.getMessage(), e);
 				}
 				return RepeatStatus.FINISHED;
 			}
@@ -93,8 +96,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 				try {
 					tarefasAgendadas.iniciarProcessoDownloadSentencas();
 				} catch (Exception e) {
-					// TODO: handle exception
-					e.printStackTrace();
+					logger.error(e.getMessage(), e);
 				}
 				return RepeatStatus.FINISHED;
 			}
@@ -109,7 +111,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 				try {
 					tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
 				} catch (Exception e) {
-					e.printStackTrace();
+					logger.error(e.getMessage(), e);
 				}
 				return RepeatStatus.FINISHED;
 			}

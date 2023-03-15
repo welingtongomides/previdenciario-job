@@ -93,8 +93,6 @@ public class PrevidenciarioBaseService {
 	@Value("${keycloak.credentials.secret}")
 	private String keycloakCredentialsSecret;
 
- 
-
 	@Autowired
 	private HttpServletRequest request;
 
@@ -221,18 +219,16 @@ public class PrevidenciarioBaseService {
 				sc.init(null, trustAllCerts, new SecureRandom());
 				HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
 			} catch (Exception e) {
-				e.printStackTrace();
+				logger.error(e.getMessage(), e);
 			}
 		}
 	}
 
 	// TODO manter
 	public String getBearerAccessToken() {
-
 		OutputDataPrevToken token = iIntegracaoDataPrevApi
 				.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprev));
 		return ClientUtil.geraBearerAuthorization(token.getAccessToken());
-
 	}
 
 	public RetornoRelatorio getRetornoRelatorio(byte[] relatorio, String numeroProtocolo) {
@@ -314,7 +310,7 @@ public class PrevidenciarioBaseService {
 			return new EnvelopeResponse(httpCode, message.getResult());
 
 		} catch (Exception ex) {
-
+			logger.error(e.getMessage(), e);
 			// realizar melhorias nesses tratamentos, adicionando um intervalo de codigos de
 			// errros
 			if (e.status() == HttpStatus.REQUEST_TIMEOUT.value() || e.status() == HttpStatus.UNAUTHORIZED.value()) {
@@ -420,7 +416,7 @@ public class PrevidenciarioBaseService {
 			}
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 			return null;
 		}
 
@@ -528,31 +524,24 @@ public class PrevidenciarioBaseService {
 			// return urlDownload.getBody().getUrl();
 
 		} catch (FeignException | RestClientException | URISyntaxException e) {
-			e.printStackTrace();
-			// logger.error(e.getMessage(), e);
+			// e.printStackTrace();
+			logger.error(e.getMessage(), e);
 		}
-
 		return hash;
-
 	}
 
 	public String recuperaUrlDocumentoRepositorio(String hash) throws IllegalAccessException {
-
 		try {
-
 			String acees_token = getTokenRepositorioPDPJ();
-
 			// HttpHeaders headers = new HttpHeaders();
 			// HttpEntity<?> request = new HttpEntity<>(headers);
 			ResponseEntity<DownloadDTO> urlDownload = apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
 			return urlDownload.getBody().getUrl();
 
 		} catch (FeignException | RestClientException e) {
-			// logger.error(e.getMessage(), e);
+			logger.error(e.getMessage(), e);
 		}
-
 		return null;
-
 	}
 
 	private String getJsonSHA1(String sentenca) {
@@ -561,8 +550,7 @@ public class PrevidenciarioBaseService {
 			byte[] bytes = digest.digest(sentenca.getBytes(StandardCharsets.UTF_8));
 			return bytesToHex(bytes);
 		} catch (NoSuchAlgorithmException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 		}
 		return null;
 	}

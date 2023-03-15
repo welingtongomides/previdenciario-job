@@ -6,6 +6,8 @@ import java.util.stream.Stream;
 
 import javax.transaction.Transactional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,8 @@ import br.jus.pdpj.previdenciario.repositories.IntimacaoJudicialRepository;
 @Service
 public class TarefasAgendadas {
 
+	private static final Logger logger = LoggerFactory.getLogger(TarefasAgendadas.class);
+	
 	@Autowired
 	private PedidoDossieService pedidoDossieService;
 
@@ -45,8 +49,8 @@ public class TarefasAgendadas {
 							dossiePrevidenciarioService.taferasAgendadasPrevidenciario(pedidoDossie);
 						}
 					} catch (Exception e) {
-							e.printStackTrace();
-							pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+						logger.error(e.getMessage(), e);
+						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 					}
 				});
 
@@ -57,7 +61,7 @@ public class TarefasAgendadas {
 							dossieMedicoService.taferasAgendadasMedico(pedidoDossie);
 						}
 					} catch (Exception e) {
-						e.printStackTrace();
+						logger.error(e.getMessage(), e);
 						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 					}
 				});
@@ -81,7 +85,7 @@ public class TarefasAgendadas {
 				intimacaoJudicialRepository.saveAndFlush(intimacaoJudicial);
 
 			} catch (IllegalAccessException e) {				
-				e.printStackTrace();
+				logger.error(e.getMessage(), e);
 			}
 		});
 	}
@@ -91,7 +95,7 @@ public class TarefasAgendadas {
 		try {
 			intimacaoJudicialService.atulizarServicosAtivos();
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error(e.getMessage(), e);
 		}
 	}
 
