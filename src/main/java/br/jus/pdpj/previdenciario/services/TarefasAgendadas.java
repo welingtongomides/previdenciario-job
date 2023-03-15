@@ -51,6 +51,7 @@ public class TarefasAgendadas {
 					} catch (Exception e) {
 						logger.error(e.getMessage(), e);
 						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+						logger.info("Erro salvo com sucesso.");
 					}
 				});
 
@@ -63,6 +64,7 @@ public class TarefasAgendadas {
 					} catch (Exception e) {
 						logger.error(e.getMessage(), e);
 						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+						logger.info("Erro salvo com sucesso.");
 					}
 				});
 	}
@@ -93,7 +95,7 @@ public class TarefasAgendadas {
 	@Transactional
 	public void iniciarProcessoAtualizacaoServicosAtivos() {
 		try {
-			intimacaoJudicialService.atulizarServicosAtivos();
+			intimacaoJudicialService.atualizarServicosAtivos();
 		} catch (Exception e) {
 			logger.error(e.getMessage(), e);
 		}

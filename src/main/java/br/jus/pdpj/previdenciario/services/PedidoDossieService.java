@@ -1,5 +1,6 @@
 package br.jus.pdpj.previdenciario.services;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -11,6 +12,7 @@ import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.validation.constraints.NotNull;
 
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,7 +46,6 @@ import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
-import br.jus.pdpj.previdenciario.utils.Util;
 
 /**
  * 
@@ -385,9 +386,23 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	// TODO manter
 	@Transactional
-	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
+	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e)   {
 		
-		String json = Util.stringToJsonString(e.getMessage());
+		/*
+		 * Cria novo protocolo com base no protocolo ativo e persiste na base com o status antes 
+		 * do retorno da Exception. 
+		 * */
+		ProtocoloDossie protocoloDossieNovo = new ProtocoloDossie();
+		try {
+			BeanUtils.copyProperties(protocoloDossieNovo, pedidoDossie.getProtocoloDossieAtivo()); // pedidoDossie.getProtocoloDossieAtivo();
+		} catch (Exception ex) {
+			logger.error(ex.getMessage(), ex);
+		}
+		protocoloDossieNovo.setId(null);
+		 
+		
+		//String json = Util.stringToJsonString(e.getMessage());
+		String json = e.getMessage();
 
 		/*Captura atual status do dossie para persistir na base para futura consultas*/
 		StatusDossieEnum statusDossie = pedidoDossie.getProtocoloDossieAtivo().getStatusDossie();
@@ -404,15 +419,11 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			protocoloDossie.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
 		});
 
-		/*
-		 * Cria novo protocolo com base no protocolo ativo e persiste na base com o status antes 
-		 * do retorno da Exception.
-		 * */
-		ProtocoloDossie protocoloDossie = pedidoDossie.getProtocoloDossieAtivo();
-		protocoloDossie.setStatusDossie(statusDossie);
-		protocoloDossie.setActive(true);
-		protocoloDossie.setCreation(new Date());
-		pedidoDossie.addProtocoloDossie(protocoloDossie);
+		// atualiza o novo protocolo para se reprocessado.
+		protocoloDossieNovo.setStatusDossie(statusDossie);
+		protocoloDossieNovo.setActive(true);
+		protocoloDossieNovo.setCreation(new Date());
+		pedidoDossie.addProtocoloDossie(protocoloDossieNovo);
 		
 		repository.save(pedidoDossie);
 		

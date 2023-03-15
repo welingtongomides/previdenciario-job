@@ -278,7 +278,7 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 	public void taferasAgendadasPrevidenciario(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
-		try {
+// 		try {
 
 			ignoreCertificates();
 
@@ -303,9 +303,9 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 				}
 			}
 
-		} catch (Exception e) {
-			logger.error(e.getMessage(), e);
-		}
+//		} catch (Exception e) {
+//			logger.error(e.getMessage(), e);
+//		}
 //		catch (HttpClientErrorException | HttpServerErrorException e) {
 //			e.printStackTrace();
 //			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",

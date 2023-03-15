@@ -60,7 +60,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	private String protocolo;
 
 	@Column(name = "status_dossie")
-	@Enumerated(EnumType.STRING)
+	@Enumerated(EnumType.STRING)			
 	private StatusDossieEnum statusDossie;
 
 //	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", locale = "pt-BR", timezone = "Brazil/East")
