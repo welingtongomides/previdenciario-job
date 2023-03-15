@@ -90,7 +90,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	}
 
 	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
-		if (flush) {
+		if (flush) {			
 			repository.saveAndFlush(pedidoDossie);
 			return;
 		}

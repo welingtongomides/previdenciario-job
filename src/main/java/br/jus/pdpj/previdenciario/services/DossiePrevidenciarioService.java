@@ -2,6 +2,7 @@ package br.jus.pdpj.previdenciario.services;
 
 import java.util.Date;
 
+import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
 import org.apache.commons.lang3.StringUtils;
@@ -483,6 +484,7 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 //	}
 
 	// TODO manter
+	@Transactional
 	public void taferasAgendadasPrevidenciario(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
@@ -511,14 +513,14 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 				}
 			}
 
-		} catch (FeignServerException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
-
-		} catch (HttpClientErrorException | HttpServerErrorException e) {
-			e.printStackTrace();
-			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
-					e.getRawStatusCode());
 		}
+//		catch (HttpClientErrorException | HttpServerErrorException e) {
+//			e.printStackTrace();
+//			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
+//					e.getRawStatusCode());
+//		}
 	}
 
 //	@Transactional
@@ -570,10 +572,11 @@ public class DossiePrevidenciarioService extends PrevidenciarioBaseService {
 //	}
 
 	// TODO manter
+	@Transactional
 	private void adicionarNovoProtocoloAoDossieTarefas(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity) {
 
-		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+		pedidoDossie.getProtocoloDossieAtivo().setActive(false);		
 		pedidoDossieService.salvar(pedidoDossie, true);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();

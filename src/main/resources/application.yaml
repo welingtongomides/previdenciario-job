@@ -36,12 +36,14 @@ pdpj:
         enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
         fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos
 
+
 #
 ## Spring
 spring:
   batch:
     job:
       enabled: false
+    initialize-schema: never
   application:
     name: previdenciario-batch
   servlet:

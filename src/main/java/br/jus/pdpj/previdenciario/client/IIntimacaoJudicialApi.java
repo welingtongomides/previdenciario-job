@@ -33,7 +33,4 @@ public interface IIntimacaoJudicialApi {
 			@RequestParam(value = "limit", required = false, defaultValue = "20") Integer limit,
 			@RequestParam(value = "offset", required = false, defaultValue = "0") Integer offset);
 
-	
-	// ResponseEntity<DownloadSentencaJudicial> obterPdfSentencaJudicial(String urlDownloadSentenca);
-
 }

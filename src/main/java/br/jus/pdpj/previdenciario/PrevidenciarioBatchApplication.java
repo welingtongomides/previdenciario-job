@@ -26,6 +26,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.orm.jpa.JpaTransactionManager;
 
 import br.jus.pdpj.previdenciario.services.TarefasAgendadas;
 
@@ -46,7 +48,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
 
 		ConfigurableApplicationContext ctx = SpringApplication.run(PrevidenciarioBatchApplication.class, args);
-		
+
 		JobLauncher jobLauncher = ctx.getBean(JobLauncher.class);
 		Job job = ctx.getBean("tarefas", Job.class);
 		JobParameters jobParameters = new JobParametersBuilder().toJobParameters();
@@ -57,12 +59,10 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		System.exit(SpringApplication.exit(ctx));
 	}
 
-	@Bean("tarefas")
+	@Bean("tarefas")	
 	public Job job() {
-		return this.jobBuilderFactory.get("tarefas")
-				.start(stepIniciarProcessoDeRegistro())
-				.next(stepIniciarProcessoDownloadSentencas())
-				.next(stepIniciarProcessoAtualizacaoServicosAtivos())
+		return this.jobBuilderFactory.get("tarefas").start(stepIniciarProcessoDeRegistro())
+				.next(stepIniciarProcessoDownloadSentencas()).next(stepIniciarProcessoAtualizacaoServicosAtivos())
 				.build();
 	}
 
@@ -71,7 +71,12 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		return stepBuilderFactory.get("stepIniciarProcessoDeRegistro").tasklet(new Tasklet() {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-				tarefasAgendadas.iniciarProcessoDeRegistro();
+				try {
+					tarefasAgendadas.iniciarProcessoDeRegistro();
+				} catch (Exception e) {
+					// TODO: handle exception
+					e.printStackTrace();
+				}
 				return RepeatStatus.FINISHED;
 			}
 		}).build();
@@ -82,7 +87,12 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		return stepBuilderFactory.get("stepIniciarProcessoDownloadSentencas").tasklet(new Tasklet() {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-				tarefasAgendadas.iniciarProcessoDownloadSentencas();
+				try {
+					tarefasAgendadas.iniciarProcessoDownloadSentencas();
+				} catch (Exception e) {
+					// TODO: handle exception
+					e.printStackTrace();
+				}
 				return RepeatStatus.FINISHED;
 			}
 		}).build();
@@ -93,15 +103,42 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		return stepBuilderFactory.get("stepIniciarProcessoAtualizacaoServicosAtivos").tasklet(new Tasklet() {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-				tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
+				try {
+					tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
+				} catch (Exception e) {					
+					e.printStackTrace();
+				}
 				return RepeatStatus.FINISHED;
 			}
 		}).build();
 	}
+	
+	 @Autowired
+     private DataSource dataSource;
 
 	@Override
 	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(null);
+		super.setDataSource(dataSource);		 
 	}
 	
+	@Bean
+    @Primary
+    public JpaTransactionManager jpaTransactionManager() {
+         final JpaTransactionManager tm = new JpaTransactionManager();
+         tm.setDataSource(dataSource);
+         return tm;
+    }
+
+//	@Override
+//	@Autowired
+//	public void setDataSource(@Qualifier("batchDataSource") DataSource batchDataSource) {
+//		super.setDataSource(batchDataSource);
+//	}
+//
+//	@Bean
+//	public BatchDataSourceInitializer batchDataSourceInitializer(
+//			@Qualifier("batchDataSource") DataSource batchDataSource, ResourceLoader resourceLoader) {
+//		return new BatchDataSourceInitializer(batchDataSource, resourceLoader, new BatchProperties());
+//	}
+
 }
