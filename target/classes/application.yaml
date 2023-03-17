@@ -11,37 +11,23 @@ feign:
 #
 ## Server
 server:
-  servlet:
-    context-path: /
-  port: 8880
   tomcat:
     connection-timeout: 10000
 
 #
 ## PDPJ
 pdpj:
-  tarefasAgendadas:
-    scheduling:
-      enabled: false  ## Habilita/desabilita Tarefas Agendadas
-      dossies:
-        enabled: false
-        fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
-        publishRabbitMQ:
-          enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
-          messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-      downloadSentenca:
-        enabled: false  ## Habilita/Desabilita download de sentença da intimação
-        fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
-      servicosativos:
-        enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
-        fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos
+  publishRabbitMQ:
+    enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
+    messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
 
 #
 ## Spring
 spring:
   batch:
     job:
-      enabled: false
+      enabled: true
+    initialize-schema: always
   application:
     name: previdenciario-batch
   servlet:
@@ -67,12 +53,12 @@ spring:
     serialization:
       write-dates-as-timestamps: true
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
-    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
-    password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
-    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
-    #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
-    #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
+    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
+    #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
+    #password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
+    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
+    password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
     #url: jdbc:postgresql://pdpj-prod.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario
     #username: usuario_pdpj_previdenciario
     #password: mk6rWrru6dep  
@@ -80,20 +66,10 @@ spring:
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     hikari:       
-      pool-name: previdenciario_batch_HCP_LOCAL
-      #connection-test-query: SELECT 1
-      #connection-timeout: 300000
-      #maximum-pool-size: 100
-      #max-lifetime: 1800000
-      #minimum-idle: 20
-      #validation-timeout: 3000
-      #idle-timeout: 60000
+      pool-name: previdenciario_batch_HCP_LOCAL      
   jpa:
     generate-ddl: false
-    show-sql: true    
-    hibernate:
-      #default_schema: previdenciario #TODO verificar se default_schema realmente existe
-      ddl-auto: none ### update, create, create-drop
+    show-sql: true
     properties:
       hibernate:
         format_sql: true   
@@ -108,36 +84,28 @@ dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 20000
   authorization:
-    prd:
-      url: https://api.dataprev.gov.br
-      token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
-    hml:
-      url: https://hapi.dataprev.gov.br
-      token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-  dossiemedico:
-    producao: true
+    #hml:
+    url: https://hapi.dataprev.gov.br
+    token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
+    # prd:
+    #url: https://api.dataprev.gov.br
+    #token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh    
+  dossiemedico:    
     #HML
-    #url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+    url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
     #PROD
-    url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
-  dossieprevidenciario:
-    producao: true
+    #url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
+  dossieprevidenciario:    
     #HML
-    #url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
     #PROD
-    url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    #url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
   intimacaojudicial:
-    producao: false
-    #ambiente para capturar token
     #HML
-    url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
+    url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
     #PROD
     #url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-  pap:
-    producao: false
-    #PROD
-    url: https://hapi.dataprev.gov.br/doc-previdenciario-degustacao/v1.0.0
-
+  
 cnj-config:
   repositorio:
     producao: false
@@ -166,24 +134,6 @@ keycloak:
 eureka:
   client:
     enabled: false
-#    serviceUrl:
-#      defaultZone: https://discovery.stg.cloud.pje.jus.br/eureka
-#    enabled: false
-#  instance:
-#    healthCheckUrlPath: /actuator/health
-#    statusPageUrlPath: /actuator/info
-#    homePageUrl: https://gateway.stg.cloud.pje.jus.br/previdenciario-api-dev
-#    metadataMap:
-#      pdpj: false ## true, habilita no marketplace
-
-#
-## Actuator
-#management:
-#  endpoints:
-#    web.exposure.include: "*"
-#  endpoint:
-#    health:
-#      show-details: ALWAYS 
 
 #
 ## Log

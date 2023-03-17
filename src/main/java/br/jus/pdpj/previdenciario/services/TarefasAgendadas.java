@@ -69,28 +69,28 @@ public class TarefasAgendadas {
 				});
 	}
 
-	@Transactional
-	public void iniciarProcessoDownloadSentencas() {
-
-		intimacaoJudicialService.recuperaIntimacoesParaDownload().forEach(intimacaoJudicial -> {
-			try {
-				// String sentenca =
-				// intimacaoJudicialService.setencaFromURL(intimacaoJudicial.getUrlDownloadSentencaS3Aws());
-				String sentenca = intimacaoJudicialService
-						.recuperaUrlDocumentoRepositorio(intimacaoJudicial.getUrlDownloadSentencaS3Aws());
-
-				String urlDownload = intimacaoJudicialService.armazenarDocumentoRepositorio(sentenca,
-						intimacaoJudicial.getMimetype());
-
-				intimacaoJudicial.setUrlDownloadSentencaS3Aws(urlDownload);
-
-				intimacaoJudicialRepository.saveAndFlush(intimacaoJudicial);
-
-			} catch (IllegalAccessException e) {				
-				logger.error(e.getMessage(), e);
-			}
-		});
-	}
+//	@Transactional
+//	public void iniciarProcessoDownloadSentencas() {
+//
+//		intimacaoJudicialService.recuperaIntimacoesParaDownload().forEach(intimacaoJudicial -> {
+//			try {
+//				// String sentenca =
+//				// intimacaoJudicialService.setencaFromURL(intimacaoJudicial.getUrlDownloadSentencaS3Aws());
+//				String sentenca = intimacaoJudicialService
+//						.recuperaUrlDocumentoRepositorio(intimacaoJudicial.getUrlDownloadSentencaS3Aws());
+//
+//				String urlDownload = intimacaoJudicialService.armazenarDocumentoRepositorio(sentenca,
+//						intimacaoJudicial.getMimetype());
+//
+//				intimacaoJudicial.setUrlDownloadSentencaS3Aws(urlDownload);
+//
+//				intimacaoJudicialRepository.saveAndFlush(intimacaoJudicial);
+//
+//			} catch (IllegalAccessException e) {				
+//				logger.error(e.getMessage(), e);
+//			}
+//		});
+//	}
 	
 	@Transactional
 	public void iniciarProcessoAtualizacaoServicosAtivos() {

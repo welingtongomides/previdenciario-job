@@ -68,8 +68,10 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 
 	@Bean("tarefas")
 	public Job job() {
-		return this.jobBuilderFactory.get("tarefas").start(stepIniciarProcessoDeRegistro())
-				.next(stepIniciarProcessoDownloadSentencas()).next(stepIniciarProcessoAtualizacaoServicosAtivos())
+		return this.jobBuilderFactory.get("tarefas")
+				.start(stepIniciarProcessoDeRegistro())
+				//.next(stepIniciarProcessoDownloadSentencas())
+				.next(stepIniciarProcessoAtualizacaoServicosAtivos())
 				.build();
 	}
 
@@ -88,20 +90,20 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 		}).build();
 	}
 
-	@Bean
-	public Step stepIniciarProcessoDownloadSentencas() {
-		return stepBuilderFactory.get("stepIniciarProcessoDownloadSentencas").tasklet(new Tasklet() {
-			@Override
-			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-				try {
-					tarefasAgendadas.iniciarProcessoDownloadSentencas();
-				} catch (Exception e) {
-					logger.error(e.getMessage(), e);
-				}
-				return RepeatStatus.FINISHED;
-			}
-		}).build();
-	}
+//	@Bean
+//	public Step stepIniciarProcessoDownloadSentencas() {
+//		return stepBuilderFactory.get("stepIniciarProcessoDownloadSentencas").tasklet(new Tasklet() {
+//			@Override
+//			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
+//				try {
+//					tarefasAgendadas.iniciarProcessoDownloadSentencas();
+//				} catch (Exception e) {
+//					logger.error(e.getMessage(), e);
+//				}
+//				return RepeatStatus.FINISHED;
+//			}
+//		}).build();
+//	}
 
 	@Bean
 	public Step stepIniciarProcessoAtualizacaoServicosAtivos() {
