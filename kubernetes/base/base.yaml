@@ -28,8 +28,8 @@ spec:
               env:
                 - name: TZ
                   value: America/Sao_Paulo
-                - name: JAVA_OPTS
-                  value: "-Xms128M -Xmx256M"
+                #- name: JAVA_OPTS
+                #  value: "-Xms128M -Xmx256M"
               envFrom:
                 - secretRef:
                     name: previdenciario-db-secret
