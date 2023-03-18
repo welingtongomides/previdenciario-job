@@ -36,6 +36,8 @@ spec:
                 - secretRef:
                     name: previdenciario-rabbitmq-secret
                 - secretRef:
+                    name: previdenciario-keycloak-secret
+                - secretRef:
                     name: previdenciario-dataprev-secret
               volumeMounts:
                 - name: previdenciario-batch-config
