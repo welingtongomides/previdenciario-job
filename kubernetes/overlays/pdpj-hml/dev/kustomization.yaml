@@ -15,4 +15,4 @@ patches:
     metadata:
       name: previdenciario-batch
     spec:
-      suspend: true
+      suspend: false

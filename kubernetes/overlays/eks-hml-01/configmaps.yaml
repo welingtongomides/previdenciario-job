@@ -7,7 +7,7 @@ metadata:
     app: pdpj-previdenciario-batch
 data:
   application.yaml: |
-
+    #
     #
     ## Feign
     feign:
@@ -17,42 +17,46 @@ data:
             connectTimeout: 20000
             readTimeout: 20000
             loggerLevel: basic #none, basic, headers, full
-
+    #
     #
     ## Server
     server:
-      servlet:
-        context-path: "/"
-      port: 8080
+      #servlet:
+      #  context-path: "/"
+      #port: 8080
       tomcat:
         connection-timeout: 10000
-
+    #
     #
     ## PDPJ
     pdpj:
       appName: ${APP_NAME:previdenciario-batch}
-      tarefasAgendadas:
-        scheduling:
-          enabled: true  ## Habilita/desabilita Tarefas Agendadas
-          dossies:
-            enabled: true
-            fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
-            publishRabbitMQ:
-              enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
-              messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-          downloadSentenca:
-            enabled: true  ## Habilita/Desabilita download de sentença da intimação
-            fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
-          servicosativos:
-            enabled: true  ## Habilita/Desabilita atualização dos serviços ativos
-            fixedRate: 72000000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos: 72000000ms = 20hs
-
+      ##tarefasAgendadas:
+      ##  scheduling:
+      ##    enabled: false  ## Habilita/desabilita Tarefas Agendadas
+      ##    dossies:
+      ##      enabled: false
+      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
+      ##      publishRabbitMQ:
+      ##        enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
+      ##        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
+      ##    downloadSentenca:
+      ##      enabled: false  ## Habilita/Desabilita download de sentença da intimação
+      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
+      ##    servicosativos:
+      ##      enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
+      ##      fixedRate: 72000000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos: 72000000ms = 20hs
+      publishRabbitMQ:
+        enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
+        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
+    #
     #
     ## Spring
     spring:
       batch:
         job:
-          enabled: false
+          enabled: true
+        initialize-schema: always
       application:
         name: previdenciario-batch
       servlet:
@@ -85,10 +89,10 @@ data:
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
-          poolName: PrevidenciarioHCP
+          poolName: PrevidenciarioHCP_DEV
       jpa:
         generate-ddl: false
-        show-sql: false
+        show-sql: true
         hibernate:
           ddl-auto: none ### update, create, create-drop
         properties:
@@ -103,76 +107,93 @@ data:
         enabled: false
       flyway:
         enabled: false
-
+    #
     #
     ## DATAPREV Config
     dataprev-config:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
       timeout: 10000
       authorization:
-        prd:
-          url: https://api.dataprev.gov.br
-          token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
-        hml:
-          url: https://hapi.dataprev.gov.br
-          token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-      laudomedico:
-        producao: false
-        #HML
-        url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-        #PROD
-        # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-        tamanhoMaximoElementos: 5
+        ##prd:
+        ##  url: https://api.dataprev.gov.br
+        ##  token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+        ##hml:
+        ##  url: https://hapi.dataprev.gov.br
+        ##  token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+        url: https://hapi.dataprev.gov.br
+        token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+      ##laudomedico:
+      ##  producao: false
+      ##  #HML
+      ##  url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+      ##  #PROD
+      ##  # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+      ##  tamanhoMaximoElementos: 5
       dossiemedico:
-        producao: false
-        #HML
+        ##producao: false
+        ###HML
+        ##url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+        ###PROD
+        ###url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-        #PROD
-        # url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        producao: false
-        #HML
+        ##producao: false
+        ###HML
+        ##url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        ###PROD
+        ###url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-        #PROD
-        # url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
-        producao: false
-        #HML
+        ##producao: false
+        ###HML
+        ##url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
+        ###PROD
+        ###url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
         url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
-        #PROD
-        #url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-      pap:
-        producao: false
-        #HML
-        url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
-
+      ##pap:
+      ##  producao: false
+      ##  #HML
+      ##  url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
+    #
     #
     ## CNJ Config
     cnj-config:
-      cabecalhoprocessual:
-        url: https://gateway.stg.cloud.pje.jus.br/cabecalho-processual
-      cadastropessoas:
-        url: https://gateway.stg.cloud.pje.jus.br/pessoas-api
-      endereco:
-        url: https://gateway.stg.cloud.pje.jus.br/enderecos
+      ##cabecalhoprocessual:
+      ##  url: https://gateway.stg.cloud.pje.jus.br/cabecalho-processual
+      ##cadastropessoas:
+      ##  url: https://gateway.stg.cloud.pje.jus.br/pessoas-api
+      ##endereco:
+      ##  url: https://gateway.stg.cloud.pje.jus.br/enderecos
       repositorio:
-        producao: false
+        ##producao: false
         client-id: repositorio
-        client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
+        client-secret: ${CNJ_CONFIG_REPOSITORIO_CLIENT_SECRET}
         url: https://gateway.stg.cloud.pje.jus.br/repositorio
-
+    #
+    #
+    ## Keycloak
+    keycloak:
+      auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
+      realm: pje
+      resource: previdenciario
+      bearer-only: true
+      principal-attribute: preferred_username
+      cors: true
+      ssl-required: none
+      credentials:
+        secret: ${KEYCLOAK_CREDENTIALS_SECRET}
+    #
     #
     ## Discovery/Eureka
     eureka:
       client:
         enabled: false
-
+    #
     #
     ## Log
     logging:
       level:
-        br.jus.pdpj: INFO
-        org.hibernate.SQL: INFO
-        org.hibernate.type.descriptor.sql.BasicBinder: INFO
+        br.jus.pdpj: DEBUG
+        org.hibernate.SQL: DEBUG
+        org.hibernate.type.descriptor.sql.BasicBinder: TRACE
         com.zaxxer.hikari: INFO
-

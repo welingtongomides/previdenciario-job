@@ -4,8 +4,8 @@ kind: CronJob
 metadata:
   name: previdenciario-batch
 spec:
-  schedule: "*/10 * * * *"
-  suspend: false
+  schedule: "*/15 * * * *"
+  suspend: true
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 300
   jobTemplate:
@@ -28,13 +28,15 @@ spec:
               env:
                 - name: TZ
                   value: America/Sao_Paulo
-                - name: JAVA_OPTS
-                  value: "-Xms128M -Xmx256M"
+                #- name: JAVA_OPTS
+                #  value: "-Xms128M -Xmx256M"
               envFrom:
                 - secretRef:
                     name: previdenciario-db-secret
                 - secretRef:
                     name: previdenciario-rabbitmq-secret
+                - secretRef:
+                    name: previdenciario-keycloak-secret
                 - secretRef:
                     name: previdenciario-dataprev-secret
               volumeMounts:

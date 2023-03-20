@@ -1,4 +1,5 @@
 #
+#
 ## Feign
 feign:
   client:
@@ -7,20 +8,20 @@ feign:
         connectTimeout: 20000
         readTimeout: 20000
         loggerLevel: basic #none, basic, headers, full
-
+#
 #
 ## Server
 server:
   tomcat:
     connection-timeout: 10000
-
+#
 #
 ## PDPJ
 pdpj:
   publishRabbitMQ:
     enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
     messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-
+#
 #
 ## Spring
 spring:
@@ -61,26 +62,27 @@ spring:
     #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
     #url: jdbc:postgresql://pdpj-prod.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario
     #username: usuario_pdpj_previdenciario
-    #password: mk6rWrru6dep  
+    #password: mk6rWrru6dep
     #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/previdenciario}
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
-    hikari:       
-      pool-name: previdenciario_batch_HCP_LOCAL      
+    hikari:
+      pool-name: previdenciario_batch_HCP_LOCAL
   jpa:
     generate-ddl: false
     show-sql: true
     properties:
       hibernate:
-        format_sql: true   
+        default_schema: previdenciario
+        format_sql: true
   zipkin:
     enabled: false
   flyway:
     enabled: false
-
+#
 #
 ## DATAPREV Config
-dataprev-config:  
+dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 20000
   authorization:
@@ -89,13 +91,13 @@ dataprev-config:
     token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
     # prd:
     #url: https://api.dataprev.gov.br
-    #token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh    
-  dossiemedico:    
+    #token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
+  dossiemedico:
     #HML
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
     #PROD
     #url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
-  dossieprevidenciario:    
+  dossieprevidenciario:
     #HML
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
     #PROD
@@ -105,17 +107,19 @@ dataprev-config:
     url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
     #PROD
     #url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-  
+#
+#
+## CNJ Config
 cnj-config:
   repositorio:
     producao: false
     client-id: repositorio
     client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
-    #STG    
+    #STG
     url: https://gateway.stg.cloud.pje.jus.br/repositorio
-    #PRD    
-    #url: https://gateway.cloud.pje.jus.br/repositorio    
-
+    #PRD
+    #url: https://gateway.cloud.pje.jus.br/repositorio
+#
 #
 ## Keycloak
 keycloak:
@@ -128,13 +132,13 @@ keycloak:
   ssl-required: none
   credentials:
     secret: ${KEYCLOAK_CREDENTIALS_SECRET:b48aa6cc-fc5e-4742-882b-2468ba323dba}
-
+#
 #
 ## Discovery/Eureka
 eureka:
   client:
     enabled: false
-
+#
 #
 ## Log
 logging:
