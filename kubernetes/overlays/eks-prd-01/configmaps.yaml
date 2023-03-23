@@ -65,9 +65,9 @@ data:
           max-request-size: 20MB
       aop:
         auto: false
-      config:
-        name: application.yaml
-        location: file:./config/
+      # config:
+        # name: application.yaml
+        # location: file:./config/
       profiles:
         active: sso-security
       rabbitmq:
@@ -150,10 +150,8 @@ data:
         ###PROD
         ###url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
         url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-      ##pap:
-      ##  producao: false
-      ##  #HML
-      ##  url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
+      pap:
+        url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
     #
     #
     ## CNJ Config

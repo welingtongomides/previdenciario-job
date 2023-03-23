@@ -5,14 +5,14 @@ resources:
 - ../../../base
 - configmaps.yaml
 
-patches:
-- target:
-    kind: CronJob
-    name: previdenciario-batch
-  patch: |-
-    apiVersion: batch/v1
-    kind: CronJob
-    metadata:
-      name: previdenciario-batch
-    spec:
-      suspend: false
+# patches:
+# - target:
+    # kind: CronJob
+    # name: previdenciario-batch
+  # patch: |-
+    # apiVersion: batch/v1
+    # kind: CronJob
+    # metadata:
+      # name: previdenciario-batch
+    # spec:
+      # suspend: false
