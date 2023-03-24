@@ -24,12 +24,12 @@ spec:
           containers:
             - name: previdenciario-batch
               image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
-              command: ["java", "-Duser.timezone=America/Sao_Paulo", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar"]
+              command: ["java", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar"]
               env:
                 - name: TZ
                   value: America/Sao_Paulo
-                #- name: JAVA_OPTS
-                #  value: "-Xms128M -Xmx256M"
+                - name: JAVA_OPTS
+                  value: "-Dspring.config.location=/opt/previdenciario-batch/config/ -Dspring.config.name=application.yaml -Duser.timezone=America/Sao_Paulo -Djava.security.egd=file:/dev/./urandom"
               envFrom:
                 - secretRef:
                     name: previdenciario-db-secret
