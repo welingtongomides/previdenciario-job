@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
-import br.jus.pdpj.previdenciario.repositories.IntimacaoJudicialRepository;
 
 @Service
 public class TarefasAgendadas {
@@ -32,11 +31,17 @@ public class TarefasAgendadas {
 	@Autowired
 	private IntimacaoJudicialService intimacaoJudicialService;
 
-	@Autowired
-	private IntimacaoJudicialRepository intimacaoJudicialRepository;
+//	@Autowired
+//	private IntimacaoJudicialRepository intimacaoJudicialRepository;
 
 	@Transactional
-	public void iniciarProcessoDeRegistro() {
+	public void iniciarProcessamentoDossiesComErros() {
+
+		 
+	}
+	
+	@Transactional
+	public void iniciarProcessamentoDeDossies() {
 
 		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
 				c -> c.equals(StatusDossieEnum.AGUARDANDO_PROCESSAMENTO) || c.equals(StatusDossieEnum.PROCESSANDO))

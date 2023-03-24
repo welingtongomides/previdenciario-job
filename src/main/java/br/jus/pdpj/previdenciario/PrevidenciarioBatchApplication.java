@@ -81,7 +81,7 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
 				try {
-					tarefasAgendadas.iniciarProcessoDeRegistro();
+					tarefasAgendadas.iniciarProcessamentoDeDossies();
 				} catch (Exception e) {
 					logger.error(e.getMessage(), e);
 				}

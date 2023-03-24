@@ -33,8 +33,6 @@ import feign.FeignException.FeignServerException;
 
 /**
  *
- *
- *
  * @author Murillo Pontes
  *
  */
