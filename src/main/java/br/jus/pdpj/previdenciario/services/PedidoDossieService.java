@@ -444,9 +444,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			
 			String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
 			
-			if (publishRabbitMQ) {			
-				routingKey = realizarNotificaoDossie(urlDownload, eventName, pedidoDossie.getCpf(), pedidoDossie.getNumeroProcesso());	
-			}
+//			if (publishRabbitMQ) {			
+//				routingKey = realizarNotificaoDossie(urlDownload, eventName, pedidoDossie.getCpf(), pedidoDossie.getNumeroProcesso());	
+//			}
 
 			pedidoDossie.setDataEntregaResposta(new Date());
 			pedidoDossie.setRoutingKey(routingKey);		

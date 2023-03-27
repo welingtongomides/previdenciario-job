@@ -50,9 +50,7 @@ public class TarefasAgendadas {
 		pedidoDossieService.recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.PREVIDENCIARIO)
 				.forEach(pedidoDossie -> {
 					try {
-						if (TipoDossieEnum.PREVIDENCIARIO.equals(pedidoDossie.getTipo())) {
-							dossiePrevidenciarioService.taferasAgendadasPrevidenciario(pedidoDossie);
-						}
+						dossiePrevidenciarioService.taferasAgendadasPrevidenciario(pedidoDossie);						
 					} catch (Exception e) {
 						logger.error(e.getMessage(), e);
 						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
@@ -62,10 +60,8 @@ public class TarefasAgendadas {
 
 		pedidoDossieService.recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO)
 				.forEach(pedidoDossie -> {
-					try {
-						if (TipoDossieEnum.MEDICO.equals(pedidoDossie.getTipo())) {
-							dossieMedicoService.taferasAgendadasMedico(pedidoDossie);
-						}
+					try {						
+						dossieMedicoService.taferasAgendadasMedico(pedidoDossie);
 					} catch (Exception e) {
 						logger.error(e.getMessage(), e);
 						pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);

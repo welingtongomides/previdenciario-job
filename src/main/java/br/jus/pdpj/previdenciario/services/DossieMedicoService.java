@@ -26,7 +26,6 @@ import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
-import feign.FeignException.FeignServerException;
 
 /**
  * 
@@ -162,7 +161,7 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 	public void taferasAgendadasMedico(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
-//		try {
+		try {
 
 			ignoreCertificates();
 
@@ -187,8 +186,32 @@ public class DossieMedicoService extends PrevidenciarioBaseService {
 				}
 			}
 
-//		} catch (FeignServerException e) {
-//			logger.error(e.getMessage(), e);
+		} catch (Exception e) {
+
+			if (e instanceof FeignException) {
+				EnvelopeResponse<?> result = extrairMensagemFeignException((FeignException) e);
+				if (result != null && result.getError() && result.getCode() == HttpStatus.NOT_FOUND.value()) {
+					pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+					pedidoDossieService.salvar(pedidoDossie, true);
+
+					ProtocoloDossie protocoloDossie = new ProtocoloDossie();
+					protocoloDossie.setTipoParametro("CPF");
+					protocoloDossie.setTipoDossie(TipoDossieEnum.MEDICO);
+					// protocoloDossie.setProtocolo();
+					protocoloDossie.setActive(true);
+					protocoloDossie.setParametro(pedidoDossie.getCpf());
+					protocoloDossie.setCreation(new Date());
+					protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+					protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
+					protocoloDossie.setStatusDossie(StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO);
+					pedidoDossie.addProtocoloDossie(protocoloDossie);
+					pedidoDossieService.salvar(pedidoDossie, true);
+				}
+				
+			}
+			logger.error(e.getMessage(), e);
+		}
+			
 //		} catch (HttpClientErrorException | HttpServerErrorException e) {
 //			logger.error(e.getMessage(), e);
 //			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
