@@ -8,10 +8,10 @@
 		<relativePath/>
 	</parent>
 	<groupId>br.jus.pdpj</groupId>
-	<artifactId>ms-prevjud-batch</artifactId>
+	<artifactId>pdpj-prevjud-batch</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>ms-prevjud-batch</name>
-	<description>ms-prevjud-batch</description>
+	<name>pdpj-prevjud-batch</name>
+	<description>pdpj-prevjud-batch</description>
 	<properties>
 		<java.version>11</java.version>
 		<spring-cloud.version>Hoxton.SR8</spring-cloud.version>
@@ -167,19 +167,16 @@
 			<artifactId>itext</artifactId>
 			<version>2.1.7.js2</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-core -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-core</artifactId>
 			<version>2.4.0</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-parser-html-module -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-parser-html-module</artifactId>
 			<version>2.4.0</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-parser-pdf-module -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-parser-pdf-module</artifactId>
@@ -189,14 +186,12 @@
 			<groupId>technology.tabula</groupId>
 			<artifactId>tabula</artifactId>
 			<version>1.0.3</version>
-		</dependency>
-                
+		</dependency>                
         <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-validator</artifactId>
             <version>5.3.6.Final</version>
-        </dependency>
-        
+        </dependency>        
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>

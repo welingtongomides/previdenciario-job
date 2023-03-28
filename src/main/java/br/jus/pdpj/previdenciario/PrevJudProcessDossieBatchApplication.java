@@ -4,9 +4,7 @@ import javax.sql.DataSource;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.BatchStatus;
 import org.springframework.batch.core.Job;
-import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.JobParameters;
 import org.springframework.batch.core.JobParametersBuilder;
 import org.springframework.batch.core.JobParametersInvalidException;
@@ -31,13 +29,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.orm.jpa.JpaTransactionManager;
 
-import br.jus.pdpj.previdenciario.services.TarefasAgendadas;
+import br.jus.pdpj.previdenciario.services.DossieMedicoService;
+import br.jus.pdpj.previdenciario.services.DossiePrevidenciarioService;
 
 @EnableBatchProcessing
 @SpringBootApplication
-public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
+public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer {
 
-	private static final Logger logger = LoggerFactory.getLogger(PrevidenciarioBatchApplication.class);
+	private static final Logger logger = LoggerFactory.getLogger(PrevJudProcessDossieBatchApplication.class);
 	
 	@Autowired
 	private JobBuilderFactory jobBuilderFactory;
@@ -46,7 +45,10 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 	private StepBuilderFactory stepBuilderFactory;
 
 	@Autowired
-	private TarefasAgendadas tarefasAgendadas;
+	private DossieMedicoService dossieMedicoService;
+	
+	@Autowired
+	private DossiePrevidenciarioService dossiePrevidenciarioService;
 
 	@Autowired
 	private DataSource dataSource;
@@ -54,34 +56,32 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 	public static void main(String[] args) throws JobExecutionAlreadyRunningException, JobRestartException,
 			JobInstanceAlreadyCompleteException, JobParametersInvalidException {
 
-		ConfigurableApplicationContext ctx = SpringApplication.run(PrevidenciarioBatchApplication.class, args);
+		ConfigurableApplicationContext ctx = SpringApplication.run(PrevJudProcessDossieBatchApplication.class, args);
 
 		JobLauncher jobLauncher = ctx.getBean(JobLauncher.class);
-		Job job = ctx.getBean("tarefas", Job.class);
+		
 		JobParameters jobParameters = new JobParametersBuilder().toJobParameters();
 
-		JobExecution jobExecution = jobLauncher.run(job, jobParameters);
-		BatchStatus batchStatus = jobExecution.getStatus();
-		System.out.println("Batch Status -> " + batchStatus.getBatchStatus());
+		jobLauncher.run(ctx.getBean("process", Job.class), jobParameters);
+		
 		System.exit(SpringApplication.exit(ctx));
 	}
 
-	@Bean("tarefas")
-	public Job job() {
-		return this.jobBuilderFactory.get("tarefas")
-				.start(stepIniciarProcessoDeRegistro())
-				//.next(stepIniciarProcessoDownloadSentencas())
-				.next(stepIniciarProcessoAtualizacaoServicosAtivos())
+	@Bean("process")
+	public Job jobDossierRequest() {
+		return this.jobBuilderFactory.get("medicalFile")
+				.start(stepProcessMedicalFile())
+				.next(stepProcessSocialSecurity())
 				.build();
 	}
-
+		
 	@Bean
-	public Step stepIniciarProcessoDeRegistro() {
-		return stepBuilderFactory.get("stepIniciarProcessoDeRegistro").tasklet(new Tasklet() {
+	public Step stepProcessMedicalFile() {
+		return stepBuilderFactory.get("stepProcessMedicalFile").tasklet(new Tasklet() {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
 				try {
-					tarefasAgendadas.iniciarProcessamentoDeDossies();
+					dossieMedicoService.process();
 				} catch (Exception e) {
 					logger.error(e.getMessage(), e);
 				}
@@ -89,29 +89,14 @@ public class PrevidenciarioBatchApplication extends DefaultBatchConfigurer {
 			}
 		}).build();
 	}
-
-//	@Bean
-//	public Step stepIniciarProcessoDownloadSentencas() {
-//		return stepBuilderFactory.get("stepIniciarProcessoDownloadSentencas").tasklet(new Tasklet() {
-//			@Override
-//			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-//				try {
-//					tarefasAgendadas.iniciarProcessoDownloadSentencas();
-//				} catch (Exception e) {
-//					logger.error(e.getMessage(), e);
-//				}
-//				return RepeatStatus.FINISHED;
-//			}
-//		}).build();
-//	}
-
+	
 	@Bean
-	public Step stepIniciarProcessoAtualizacaoServicosAtivos() {
-		return stepBuilderFactory.get("stepIniciarProcessoAtualizacaoServicosAtivos").tasklet(new Tasklet() {
+	public Step stepProcessSocialSecurity() {
+		return stepBuilderFactory.get("stepProcessSocialSecurity").tasklet(new Tasklet() {
 			@Override
 			public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
 				try {
-					tarefasAgendadas.iniciarProcessoAtualizacaoServicosAtivos();
+					dossiePrevidenciarioService.process();
 				} catch (Exception e) {
 					logger.error(e.getMessage(), e);
 				}

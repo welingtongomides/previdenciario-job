@@ -80,7 +80,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@JoinColumn(name = "pedido_dossie_id")
 	@JsonBackReference
 	private PedidoDossie pedidoDossie;
-
+	
 	public ProtocoloDossie() {
 		super();
 	}
@@ -205,6 +205,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
 		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
 	}
+		 
 
 	@Override
 	public int hashCode() {

@@ -1,6 +1,5 @@
 package br.jus.pdpj.previdenciario.services;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -47,21 +46,16 @@ import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
 
-/**
- * 
- * @author Murillo Pontes
- *
- */
 @Service
 public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	private static final Logger logger = LoggerFactory.getLogger(PedidoDossieService.class);
 	
 	@Autowired
-	private final ObjectMapper mapper;
+	private ObjectMapper mapper;
 
 	@Autowired
-	private final RabbitTemplate rabbitTemplate;
+	private RabbitTemplate rabbitTemplate;
 
 	@Autowired
 	private PedidoDossieRepository repository;
@@ -72,11 +66,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	@Value("${pdpj.publishRabbitMQ.messageAppName}")
 	private String messageAppName;    
 
-	@Autowired
-	public PedidoDossieService(RabbitTemplate rabbitTemplate, ObjectMapper mapper) {
-		this.rabbitTemplate = rabbitTemplate;
-		this.mapper = mapper;
-	}
 
 	/**
 	 * @deprecated
@@ -85,19 +74,19 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	 * @param tipo
 	 * @return
 	 */
-	public List<PedidoDossie> recuperarPedidosDossie(@NotNull Boolean flagAtivo, @NotNull StatusDossieEnum statusDossie,
+	public List<PedidoDossie> find(@NotNull Boolean flagAtivo, @NotNull StatusDossieEnum statusDossie,
 			TipoDossieEnum tipo) {
-		return this.pesquisarPedidosDossiePor(tipo, flagAtivo, null, statusDossie);
+		return this.findBy(tipo, flagAtivo, null, statusDossie);
 	}
 	
 	// TODO manter
-	public List<PedidoDossie> recuperarPedidosDossie(@NotNull Boolean flagAtivo, @NotNull List<StatusDossieEnum> statusDossies,
+	public List<PedidoDossie> find(@NotNull Boolean flagAtivo, @NotNull List<StatusDossieEnum> statusDossies,
 			TipoDossieEnum tipo) {
-		return this.pesquisarPedidosDossiePor(tipo, flagAtivo, statusDossies);
+		return this.findBy(tipo, flagAtivo, statusDossies);
 	}
 
 	// TODO manter
-	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
+	public void save(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {			
 			repository.saveAndFlush(pedidoDossie);
 			return;
@@ -113,7 +102,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	 * @param statusDossie
 	 * @return
 	 */
-	public PedidoDossie pesquisarPedidosDossiesAtivosPor(@NotNull String cpf, @NotNull TipoDossieEnum tipo, String xPdpjCpfUsuarioOperado, StatusDossieEnum statusDossie) {
+	public PedidoDossie find(@NotNull String cpf, @NotNull TipoDossieEnum tipo, String xPdpjCpfUsuarioOperado, StatusDossieEnum statusDossie) {
 				
 		PedidoDossie filtro = new PedidoDossie();
 
@@ -160,7 +149,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-	public PedidoDossie pesquisarPedidosDossiePorProtocolo(@NotNull Boolean flagAtivo, @NotNull String protocolo,
+	public PedidoDossie findBy(@NotNull Boolean flagAtivo, @NotNull String protocolo,
 			@NotNull TipoDossieEnum tipo) {
 
 		PedidoDossie filtro = new PedidoDossie();
@@ -174,7 +163,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	}
 	
 	// TODO manter
-	private List<PedidoDossie> pesquisarPedidosDossiePor(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
+	private List<PedidoDossie> findBy(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies) {
 		
 		PedidoDossie filtro = new PedidoDossie();
@@ -212,7 +201,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-	public List<PedidoDossie> pesquisarPedidosDossiePor(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
+	public List<PedidoDossie> findBy(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			String protocolo, StatusDossieEnum statusDossie) {
 
 		PedidoDossie filtro = new PedidoDossie();
@@ -442,8 +431,8 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			String json = mapper.writeValueAsString(dossie.getBody());
 			pedidoDossie.setJsonResponse(json);
 			
-			String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
-			
+//			String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
+//			
 //			if (publishRabbitMQ) {			
 //				routingKey = realizarNotificaoDossie(urlDownload, eventName, pedidoDossie.getCpf(), pedidoDossie.getNumeroProcesso());	
 //			}
@@ -456,8 +445,23 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			repository.saveAndFlush(pedidoDossie);
 			
 			
-		} catch (JsonProcessingException | IllegalAccessException e) {
+		} catch (JsonProcessingException e) {//| IllegalAccessException e
 			logger.error(e.getMessage(), e);
 		}		
 	} 
+	
+	
+	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type) {
+		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
+		protocoloDossie.setTipoParametro("CPF");
+		protocoloDossie.setTipoDossie(type);
+		// protocoloDossie.setProtocolo();
+		protocoloDossie.setActive(true);
+		protocoloDossie.setParametro(pedidoDossie.getCpf());
+		protocoloDossie.setCreation(new Date());
+		protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+		protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
+		protocoloDossie.setStatusDossie(status);
+		return protocoloDossie;
+	}
 }
