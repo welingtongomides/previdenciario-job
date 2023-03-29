@@ -451,11 +451,11 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	} 
 	
 	
-	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type) {
+	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type, String protocolo) {
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro("CPF");
 		protocoloDossie.setTipoDossie(type);
-		// protocoloDossie.setProtocolo();
+		protocoloDossie.setProtocolo(protocolo);
 		protocoloDossie.setActive(true);
 		protocoloDossie.setParametro(pedidoDossie.getCpf());
 		protocoloDossie.setCreation(new Date());

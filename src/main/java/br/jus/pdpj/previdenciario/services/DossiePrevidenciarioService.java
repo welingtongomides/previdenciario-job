@@ -65,15 +65,15 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
  		try {
  			
  			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
- 				
- 				pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-				pedidoDossieService.save(pedidoDossie, true);
-
-				ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_POR_FALHA, TipoDossieEnum.PREVIDENCIARIO);
-				
-				pedidoDossie.addProtocoloDossie(protocoloDossie);
-				
-				pedidoDossieService.save(pedidoDossie, true);
+ 				// TODO murillo.marinho falta implementar
+// 				pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+//				pedidoDossieService.save(pedidoDossie, true);
+//
+//				ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_POR_FALHA, TipoDossieEnum.PREVIDENCIARIO);
+//				
+//				pedidoDossie.addProtocoloDossie(protocoloDossie);
+//				
+//				pedidoDossieService.save(pedidoDossie, true);
 				
 				return;
  			}
@@ -106,10 +106,13 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 			if(e instanceof FeignException) {
 				EnvelopeResponse<?> result = extrairMensagemFeignException((FeignException)e);
 				if( result != null && result.getError() && result.getCode() == HttpStatus.NOT_FOUND.value()	) {
+					
+					String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+					
 					pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 					pedidoDossieService.save(pedidoDossie, true);
 
-					ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO, TipoDossieEnum.PREVIDENCIARIO);
+					ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO, TipoDossieEnum.PREVIDENCIARIO, protocolo);
 					
 					pedidoDossie.addProtocoloDossie(protocoloDossie);
 					

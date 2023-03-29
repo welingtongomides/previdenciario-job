@@ -90,19 +90,23 @@ public class DossieMedicoService extends PedidoDossieService {
 			if (e instanceof FeignException) {
 				EnvelopeResponse<?> result = extrairMensagemFeignException((FeignException) e);
 				if (result != null && result.getError() && result.getCode() == HttpStatus.NOT_FOUND.value()) {
+					
+					String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+					
 					pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 					pedidoDossieService.save(pedidoDossie, true);
 
 					ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 					protocoloDossie.setTipoParametro("CPF");
 					protocoloDossie.setTipoDossie(TipoDossieEnum.MEDICO);
-					// protocoloDossie.setProtocolo();
+					protocoloDossie.setProtocolo(protocolo);
 					protocoloDossie.setActive(true);
 					protocoloDossie.setParametro(pedidoDossie.getCpf());
 					protocoloDossie.setCreation(new Date());
 					protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
 					protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
 					protocoloDossie.setStatusDossie(StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO);
+					
 					pedidoDossie.addProtocoloDossie(protocoloDossie);
 					pedidoDossieService.save(pedidoDossie, true);
 				}
@@ -120,7 +124,7 @@ public class DossieMedicoService extends PedidoDossieService {
 	// TODO manter
 	private void addNewProtocolOrder(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity) {
-
+		
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 		pedidoDossieService.save(pedidoDossie, false);
 
