@@ -64,7 +64,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
  		try {
  			
- 			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
+// 			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
  				// TODO murillo.marinho falta implementar
 // 				pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 //				pedidoDossieService.save(pedidoDossie, true);
@@ -74,9 +74,9 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 //				pedidoDossie.addProtocoloDossie(protocoloDossie);
 //				
 //				pedidoDossieService.save(pedidoDossie, true);
-				
-				return;
- 			}
+//				
+//				return;
+// 			}
  			
 			ignoreCertificates();
 
