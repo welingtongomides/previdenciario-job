@@ -69,19 +69,19 @@ public class DossieMedicoService extends PedidoDossieService {
 
 			if (isRespostaSucesso(responseEntity)) {
 
-				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+				if (StatusDossieEnum.isFinishedOrder(responseEntity.getBody().getCabecalho().getStatus())) {
 
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+					addNewProtocolOrder(pedidoDossie, responseEntity);
 
-					EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
-							responseEntity.getBody(), responseEntity.getStatusCodeValue());
-
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response,
-							"RealizouEntregaDossieMedico");
+//					EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
+//							responseEntity.getBody(), responseEntity.getStatusCodeValue());
+//
+//					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response,
+//							"RealizouEntregaDossieMedico");
 					return;
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+					addNewProtocolOrder(pedidoDossie, responseEntity);
 				}
 			}
 
@@ -118,7 +118,7 @@ public class DossieMedicoService extends PedidoDossieService {
 	}
 
 	// TODO manter
-	private void adicionarNovoProtocoloAoDossie(PedidoDossie pedidoDossie,
+	private void addNewProtocolOrder(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity) {
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
@@ -133,6 +133,7 @@ public class DossieMedicoService extends PedidoDossieService {
 		protocoloDossie.setCreation(new Date());
 		protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
 		protocoloDossie.setStatusDossie(StatusDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getStatus()));
+		
 		pedidoDossie.addProtocoloDossie(protocoloDossie);
 
 		pedidoDossieService.save(pedidoDossie, false);

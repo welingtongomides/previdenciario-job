@@ -60,47 +60,68 @@ public enum StatusDossieEnum {
 	}
 
 	// TODO manter
-	public static boolean isDossieFinalizado(String status) {
+	public static boolean isFinishedOrder(String status) {
 		switch (status) {
-		case "PROCESSADO_COM_SUCESSO": return true;
-        case "PROCESSADO_ENTREGUE": return true;
-        case "FINALIZADO": return true;
-        case "ENVIADO": return true;
-        case "FINALIZADO_BENEFICIO_NAO_ENCONTRADO" : return true;
-        case "FINALIZADO_CIDADAO_NAO_ENCONTRADO": return true;
-        default:
-            return false;
-        }
+		case "PROCESSADO_COM_SUCESSO":
+			return true;
+		case "PROCESSADO_ENTREGUE":
+			return true;
+		case "FINALIZADO":
+			return true;
+		case "ENVIADO":
+			return true;
+		case "FINALIZADO_BENEFICIO_NAO_ENCONTRADO":
+			return true;
+		case "FINALIZADO_CIDADAO_NAO_ENCONTRADO":
+			return true;
+		case "CANCELADO_POR_REQUISICAO":
+			return true;
+		case "FINALIZADO_COM_FALHA":
+			return true;
+		case "FINALIZADO_POR_FALHA":
+			return true;		
+		default:
+			return false;
+		}
 	}
 	
 	public static boolean isDossieProcessando(String status) {
 		switch (status) {
-		case "AGUARDANDO_PROCESSAMENTO": return true;
-        case "PROCESSANDO": return true;
-        default:
-            return false;
-        }
+		case "AGUARDANDO_PROCESSAMENTO":
+			return true;
+		case "PROCESSANDO":
+			return true;
+		default:
+			return false;
+		}
 	}
-	
+
 	public static boolean isNotDossieProcessando(String status) {
 		switch (status) {
-		case "AGUARDANDO_PROCESSAMENTO": return false;
-        case "PROCESSANDO": return false;
-        default:
-            return true;
-        }
+		case "AGUARDANDO_PROCESSAMENTO":
+			return false;
+		case "PROCESSANDO":
+			return false;
+		default:
+			return true;
+		}
 	}
-	
+
 	public static boolean isDossieErroOrFalha(String status) {
 		switch (status) {
-		case "PROCESSADO_COM_ERROR": return true;        
-        case "PROCESSANDO_COM_FALHA": return true;
-        case "FINALIZADO_COM_FALHA": return true;
-        case "FINALIZADO_POR_FALHA": return true;
-        case "PROCESSADO_COM_ERROR_PDPJ": return true;
-        default:
-            return false;
-        }
+		case "PROCESSADO_COM_ERROR":
+			return true;
+		case "PROCESSANDO_COM_FALHA":
+			return true;
+		case "FINALIZADO_COM_FALHA":
+			return true;
+		case "FINALIZADO_POR_FALHA":
+			return true;
+		case "PROCESSADO_COM_ERROR_PDPJ":
+			return true;
+		default:
+			return false;
+		}
 	}
 	
 	

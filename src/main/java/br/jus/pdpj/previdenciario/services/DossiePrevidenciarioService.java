@@ -28,11 +28,6 @@ import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 
-/**
- *
- * @author Murillo Pontes
- *
- */
 @Service
 public class DossiePrevidenciarioService extends PedidoDossieService {
 
@@ -90,15 +85,16 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 			if (isRespostaSucesso(responseEntity)) {
 				
-				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+				if (StatusDossieEnum.isFinishedOrder(responseEntity.getBody().getCabecalho().getStatus())) {
 
 					addProtocol(pedidoDossie, responseEntity);
 
-					EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
-							responseEntity.getBody(), responseEntity.getStatusCodeValue());
-
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response,
-							"RealizouEntregaDossiePrevidenciario");
+//					EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
+//							responseEntity.getBody(), responseEntity.getStatusCodeValue());
+//
+//					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response,
+//							"RealizouEntregaDossiePrevidenciario");
+					return;
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 					addProtocol(pedidoDossie, responseEntity);
