@@ -240,7 +240,7 @@
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
 					<configuration>
-						<mainClass>br.jus.pdpj.previdenciario.PrevidenciarioBatchApplication</mainClass>
+						<mainClass>br.jus.pdpj.previdenciario.PrevJudProcessDossieBatchApplication</mainClass>
 					</configuration>
 					<executions>
 						<execution>

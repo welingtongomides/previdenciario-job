@@ -110,7 +110,7 @@ maven-package:
     expire_in: 1h
     paths: [ "target/prevjud-batch-processdossie.jar" ]
   script:
-    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package
+    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
   rules:
     - if: '$CI_COMMIT_REF_NAME == "develop"'
     - if: '$CI_COMMIT_REF_NAME == "master"'

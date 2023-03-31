@@ -5,14 +5,15 @@ resources:
 - ../../base
 - configmaps.yaml
 
-patches:
-- target:
-    kind: CronJob
-    name: prevjud-batch-processdossie
-  patch: |-
-    apiVersion: batch/v1
-    kind: CronJob
-    metadata:
-      name: prevjud-batch-processdossie
-    spec:
-      suspend: false
+# patches:
+# - target:
+    # kind: CronJob
+    # name: prevjud-batch-processdossie
+  # patch: |-
+    # apiVersion: batch/v1
+    # kind: CronJob
+    # metadata:
+      # name: prevjud-batch-processdossie
+    # spec:
+      # suspend: false
+ 

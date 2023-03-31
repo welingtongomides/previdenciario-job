@@ -25,7 +25,7 @@ data:
       #  context-path: "/"
       #port: 8080
       tomcat:
-        connection-timeout: 30000
+        connectionTimeout: 30000
     #
     #
     ## PDPJ
@@ -50,9 +50,8 @@ data:
           max-request-size: 20MB
       aop:
         auto: false
-      config:
-        name: application.yaml
-        location: file:./config/
+      #config:
+      #  location: file:./config/application.yaml
       profiles:
         active: sso-security
       rabbitmq:
@@ -61,7 +60,7 @@ data:
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
         virtual-host: pje-stg
-        connection-timeout: 30000ms
+        connectionTimeout: 30000ms
         template:
           exchange: pdpj.exchange
       jackson:
@@ -75,10 +74,10 @@ data:
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
           poolName: Prevjud-Batch-ProcessDossie-HCP
-          connection-timeout: 30000ms
+          connectionTimeout: 30000ms
       jpa:
         generate-ddl: false
-        show-sql: true
+        show-sql: false
         hibernate:
           ddl-auto: none ### update, create, create-drop
         properties:
@@ -98,18 +97,16 @@ data:
     ## DATAPREV Config
     dataprev-config:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
-      timeout: 10000
+      timeout: 30000
       authorization:
-        url: https://hapi.dataprev.gov.br
-        token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
+        url: https://api.dataprev.gov.br
+        token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
       dossiemedico:
         url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
         url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-      pap:
-        url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
     #
     #
     ## CNJ Config

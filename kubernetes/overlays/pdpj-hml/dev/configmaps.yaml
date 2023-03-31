@@ -25,7 +25,7 @@ data:
       #  context-path: "/"
       #port: 8080
       tomcat:
-        connection-timeout: 30000
+        connectionTimeout: 30000
     #
     #
     ## PDPJ
@@ -50,18 +50,17 @@ data:
           max-request-size: 20MB
       aop:
         auto: false
-      config:
-        name: application.yaml
-        location: file:./config/
       profiles:
         active: sso-security
+      #config:
+      #  location: file:./config/application.yaml
       rabbitmq:
         host: mq.stg.pdpj.jus.br
         port: 5672
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
         virtual-host: pje-stg
-        connection-timeout: 30000ms
+        connectionTimeout: 30000ms
         template:
           exchange: pdpj.exchange
       jackson:
@@ -75,7 +74,7 @@ data:
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
           poolName: Prevjud-Batch-ProcessDossie-HCP_DEV
-          connection-timeout: 30000ms
+          connectionTimeout: 30000ms
       jpa:
         generate-ddl: false
         show-sql: false
