@@ -2,9 +2,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: previdenciario-batch-config
+  name: prevjud-batch-processdossie-config
   labels:
-    app: pdpj-previdenciario-batch
+    app: pdpj-prevjud-batch-processdossie
 data:
   application.yaml: |
     #
@@ -30,7 +30,7 @@ data:
     #
     ## PDPJ
     pdpj:
-      appName: ${APP_NAME:previdenciario-batch}
+      appName: ${APP_NAME:prevjud-batch-processdossie}
       publishRabbitMQ:
         enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
         messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
@@ -43,7 +43,7 @@ data:
           enabled: true
         initialize-schema: always
       application:
-        name: previdenciario-batch
+        name: prevjud-batch-processdossie
       servlet:
         multipart:
           max-file-size: 10MB
@@ -61,9 +61,9 @@ data:
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
         virtual-host: pje-stg
+        connection-timeout: 30000ms
         template:
           exchange: pdpj.exchange
-        connection-timeout: 30000ms
       jackson:
         time-zone: America/Sao_Paulo
         locale: pt-BR
@@ -74,7 +74,7 @@ data:
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
-          poolName: PrevidenciarioHCP_DEV
+          poolName: Prevjud-Batch-ProcessDossie-HCP
           connection-timeout: 30000ms
       jpa:
         generate-ddl: false
