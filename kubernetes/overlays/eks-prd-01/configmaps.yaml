@@ -14,9 +14,9 @@ data:
       client:
         config:
           default:
-            connectTimeout: 20000
-            readTimeout: 20000
-            loggerLevel: basic #none, basic, headers, full
+            connectTimeout: 30000
+            readTimeout: 30000
+            loggerLevel: headers #none, basic, headers, full
     #
     #
     ## Server
@@ -25,27 +25,12 @@ data:
       #  context-path: "/"
       #port: 8080
       tomcat:
-        connection-timeout: 10000
+        connection-timeout: 30000
     #
     #
     ## PDPJ
     pdpj:
       appName: ${APP_NAME:previdenciario-batch}
-      ##tarefasAgendadas:
-      ##  scheduling:
-      ##    enabled: false  ## Habilita/desabilita Tarefas Agendadas
-      ##    dossies:
-      ##      enabled: false
-      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
-      ##      publishRabbitMQ:
-      ##        enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
-      ##        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-      ##    downloadSentenca:
-      ##      enabled: false  ## Habilita/Desabilita download de sentença da intimação
-      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
-      ##    servicosativos:
-      ##      enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
-      ##      fixedRate: 72000000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos: 72000000ms = 20hs
       publishRabbitMQ:
         enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
         messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
@@ -78,7 +63,7 @@ data:
         virtual-host: pje-stg
         template:
           exchange: pdpj.exchange
-        connection-timeout: 1000ms
+        connection-timeout: 30000ms
       jackson:
         time-zone: America/Sao_Paulo
         locale: pt-BR
@@ -90,6 +75,7 @@ data:
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
           poolName: PrevidenciarioHCP_DEV
+          connection-timeout: 30000ms
       jpa:
         generate-ddl: false
         show-sql: true
@@ -114,41 +100,13 @@ data:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
       timeout: 10000
       authorization:
-        ##prd:
-        ##  url: https://api.dataprev.gov.br
-        ##  token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
-        ##hml:
-        ##  url: https://hapi.dataprev.gov.br
-        ##  token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
         url: https://hapi.dataprev.gov.br
         token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
-      ##laudomedico:
-      ##  producao: false
-      ##  #HML
-      ##  url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-      ##  #PROD
-      ##  # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-      ##  tamanhoMaximoElementos: 5
       dossiemedico:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
         url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
         url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
         url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
       pap:
         url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
@@ -156,14 +114,7 @@ data:
     #
     ## CNJ Config
     cnj-config:
-      ##cabecalhoprocessual:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/cabecalho-processual
-      ##cadastropessoas:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/pessoas-api
-      ##endereco:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/enderecos
       repositorio:
-        ##producao: false
         client-id: repositorio
         client-secret: ${CNJ_CONFIG_REPOSITORIO_CLIENT_SECRET}
         url: https://gateway.cloud.pje.jus.br/repositorio

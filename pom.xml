@@ -212,7 +212,7 @@
 		</dependencies>
 	</dependencyManagement>
 	<build>
-		<finalName>previdenciario-batch</finalName>
+		<finalName>prevjud-batch-processdossie</finalName>
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
