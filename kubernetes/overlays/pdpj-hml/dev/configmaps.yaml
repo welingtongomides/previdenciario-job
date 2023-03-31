@@ -60,7 +60,7 @@ data:
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
         virtual-host: pje-stg
-        connectionTimeout: 30000ms
+        connectionTimeout: 30000
         template:
           exchange: pdpj.exchange
       jackson:
@@ -74,7 +74,7 @@ data:
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
           poolName: Prevjud-Batch-ProcessDossie-HCP_DEV
-          connectionTimeout: 30000ms
+          connectionTimeout: 30000
       jpa:
         generate-ddl: false
         show-sql: false
