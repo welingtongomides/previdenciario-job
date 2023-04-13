@@ -141,7 +141,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return repository.findOne(spec).orElse(null);
 	}
 	
-	// TODO manter
 	private List<PedidoDossie> findBy(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies) {
 		
@@ -232,88 +231,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-	/**
-	 * @deprecated
-	 * @param page
-	 * @param size
-	 * @param dossieFiltro
-	 * @return
-	 */
-	public Page<PedidoDossie> pesquisaPaginada(int page, int size, DossieFiltro dossieFiltro) {
-
-		PedidoDossie filtro = new PedidoDossie();
-
-		ExampleMatcher matcher = ExampleMatcher.matching().withNullHandler(ExampleMatcher.NullHandler.IGNORE)
-				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
-
-		Specification<PedidoDossie> spec = getSpecFrom(dossieFiltro, Example.of(filtro, matcher));
-
-		Pageable pageable = PageRequest.of(page, size);
-
-		return repository.findAll(spec, pageable);
-
-	}
-
-	private Specification<PedidoDossie> getSpecFrom(DossieFiltro dossieFiltro, Example<PedidoDossie> example) {
-
-		return (Specification<PedidoDossie>) (root, query, builder) -> {
-			final List<Predicate> predicates = new ArrayList<>();
-
-			predicates.add(builder.equal(root.get("ativo"), true));
-
-			predicates.add(builder.equal(root.get("xPdpjCpfUsuarioOperado"), getCpfUsuarioOperador()));
-
-			if (dossieFiltro.getDataCriacaoInicial() != null) {
-				predicates.add(
-						builder.greaterThanOrEqualTo(root.get("dataCriacao"), dossieFiltro.getDataCriacaoInicial()));
-			}
-
-			if (dossieFiltro.getDataCriacaoFinal() != null) {
-				predicates.add(
-						builder.lessThanOrEqualTo(root.get("dataCriacao"), dossieFiltro.getDataCriacaoFinal()));
-			}
-
-//			if (dossieFiltro.getDataEntregaResposta() != null) {
-//				predicates.add(builder.greaterThanOrEqualTo(root.get("dataEntregaResposta"),
-//						dossieFiltro.getDataEntregaResposta()));
-//				predicates.add(builder.lessThanOrEqualTo(root.get("dataEntregaResposta"),
-//						dossieFiltro.getDataEntregaResposta()));
-//			}
-
-			if (dossieFiltro.getTipo() != null) {
-				predicates.add(builder.equal(root.get("tipo"), dossieFiltro.getTipo()));
-			}
-
-			if (dossieFiltro.getRoutingKey() != null) {
-				predicates.add(builder.equal(root.get("routingKey"), dossieFiltro.getRoutingKey()));
-			}
-
-			if (dossieFiltro.getStatusDossie() != null || dossieFiltro.getParametro() != null) {
-				
-				Join<PedidoDossie, ProtocoloDossie> pedidoProtocolo = root.join("protocolos", JoinType.INNER);
-				
-				if (dossieFiltro.getStatusDossie() != null) {
-					predicates.add(builder.equal(pedidoProtocolo.get("statusDossie"), dossieFiltro.getStatusDossie()));
-				}
-				
-				if (dossieFiltro.getParametro() != null) {
-					predicates.add(builder.equal(pedidoProtocolo.get("parametro"), dossieFiltro.getParametro()));
-				}
-				
-			}
-			
-			//Ordenando registros por id decrescente
-			List<Order> orderList = new ArrayList<Order>();
-			orderList.add(builder.desc(root.get("id")));
-			query.orderBy(orderList);
-
-			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
-
-			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
-		};
-	}
-
-	// TODO manter
 	@Transactional
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e)   {
 		
@@ -382,14 +299,12 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			pedidoDossie.getProtocoloDossieAtivo().setStatusDossie(StatusDossieEnum.PROCESSADO_ENTREGUE);
 			
 			pedidoDossie.setErrorChamada(false);
-			repository.saveAndFlush(pedidoDossie);
-			
+			repository.saveAndFlush(pedidoDossie);			
 			
 		} catch (JsonProcessingException e) {//| IllegalAccessException e
 			logger.error(e.getMessage(), e);
 		}		
-	} 
-	
+	} 	
 	
 	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type, String protocolo) {
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();

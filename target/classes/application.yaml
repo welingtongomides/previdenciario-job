@@ -1,20 +1,15 @@
-#
-#
+## Server
+server:
+  tomcat:
+    connectionTimeout: 30000
+
 ## Feign
 feign:
   client:
     config:
       default:        
         loggerLevel: headers #none, basic, headers, full
-#
-#
-## Server
-server:
-  tomcat:
-    connectionTimeout: 30000
 
-#
-#
 ## Spring
 spring:
   batch:
@@ -27,15 +22,6 @@ spring:
     auto: false
   profiles:
     active: sso-security
-#  rabbitmq:
-#    host: mq.stg.pdpj.jus.br
-#    port: 5672
-#    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
-#    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
-#    virtual-host: pje-stg
-#    template:
-#      exchange: pdpj.exchange
-#    connectionTimeout: 30000ms
   jackson:
     time-zone: America/Sao_Paulo
     locale: pt-BR
@@ -67,8 +53,7 @@ spring:
     enabled: false
   flyway:
     enabled: false
-#
-#
+
 ## DATAPREV Config
 dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
@@ -80,36 +65,24 @@ dataprev-config:
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
-##
-##
-### CNJ Config
-#cnj-config:
-#  repositorio:
-#    producao: false
-#    client-id: repositorio
-#    client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
-#    url: https://gateway.stg.cloud.pje.jus.br/repositorio
-#
-#
+
 ## Keycloak
-keycloak:
-  auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
-  realm: pje
-  resource: previdenciario
-  bearer-only: true
-  principal-attribute: preferred_username
-  cors: true
-  ssl-required: none
-  credentials:
-    secret: ${KEYCLOAK_CREDENTIALS_SECRET:b48aa6cc-fc5e-4742-882b-2468ba323dba}
-#
-#
+#keycloak:
+#  auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
+#  realm: pje
+#  resource: previdenciario
+#  bearer-only: true
+#  principal-attribute: preferred_username
+#  cors: true
+#  ssl-required: none
+#  credentials:
+#    secret: ${KEYCLOAK_CREDENTIALS_SECRET:b48aa6cc-fc5e-4742-882b-2468ba323dba}
+
 ## Discovery/Eureka
 eureka:
   client:
     enabled: false
-#
-#
+
 ## Log
 logging:
   level:

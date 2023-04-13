@@ -7,8 +7,6 @@ import java.net.URLConnection;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
-import java.util.Collection;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -57,24 +55,7 @@ public class PrevidenciarioBaseService {
 
 	@Value("${dataprev-config.authorization.token}")
 	private String tokenCredentialsDataprev;
-
-//	@Value("${cnj-config.repositorio.client-id}")
-//	private String clientIdRepositorio;
-//
-//	@Value("${cnj-config.repositorio.client-secret}")
-//	private String clientSecretRepositorio;
-
-	@Value("${keycloak.auth-server-url}")
-	private String keycloakAuthServerUrl;
-
-	@Value("${keycloak.realm}")
-	private String keycloakRealm;
-	 
-	@Value("${keycloak.resource}")
-	private String keycloakResource;
-
-	@Value("${keycloak.credentials.secret}")
-	private String keycloakCredentialsSecret;
+ 
 
 	@Autowired
 	private HttpServletRequest request;
@@ -82,33 +63,7 @@ public class PrevidenciarioBaseService {
 	@Autowired
 	private IIntegracaoDataPrevApi iIntegracaoDataPrevApi;
 
-	/**
-	 * Retorna o valor constante no cabeçaho 'X-PDPJ-CPF-USUARIO-OPERADOR' da
-	 * requisição HTTP. Esse header personalizado deve ser informado na requisição
-	 * aos serviços estruturantes para indicar em nome de qual usuário a operação
-	 * está sendo realizada. No caso de operações automatizadas, recomenda-se
-	 * informar o CPF do usuário que determinou a operação ou ainda o juiz que
-	 * proferiu a decisão causadora da ação automatizada.
-	 * 
-	 * @return
-	 */
-	public String getCpfUsuarioOperador() {
-		return Util.limpaCpfCnpj(request.getHeader(CPF_USUARIO_OPERADOR_HEADER));
-	}
-
-	/**
-	 * Retorna o valor constante no cabeçaho 'X-PDPJ-CPF-USUARIO-AUTENTICADO' da
-	 * requisição HTTP. Esse header personalizado deve ser informado na requisição
-	 * aos serviços estruturantes para indicar em nome de qual usuário a operação
-	 * está sendo realizada. No caso de operações automatizadas, recomenda-se
-	 * informar o CPF do usuário que determinou a operação ou ainda o juiz que
-	 * proferiu a decisão causadora da ação automatizada.
-	 * 
-	 * @return
-	 */
-	public String getCpfUsuarioAutenticado() {
-		return Util.limpaCpfCnpj(request.getHeader(CPF_USUARIO_AUTENTICADO_HEADER));
-	}
+	  
 
 	/**
 	 * 
@@ -410,67 +365,4 @@ public class PrevidenciarioBaseService {
 		return message;
 	}
 
-	public static boolean isNotBase64(String valida) {
-
-		String patternBase64 = "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)$";
-		Pattern r = Pattern.compile(patternBase64);
-		Matcher m = r.matcher(valida);
-
-		if (m.find()) {
-			return false;
-		} else {
-			return true;
-		}
-
-	}
-
-	public boolean hasContent(Object object) {
-
-		if (object instanceof List<?>) {
-			List<?> list = (List<?>) object;
-			return (list != null && list.size() > 0);
-		} else if (object instanceof Collection) {
-			Collection<?> list = (Collection<?>) object;
-			return (list != null && list.size() > 0);
-		} else {
-			return (object != null);
-		}
-
-	}
-
-	 
-
-
-	public String getKeycloakAuthServerUrl() {
-		return keycloakAuthServerUrl;
-	}
-
-	public void setKeycloakAuthServerUrl(String keycloakAuthServerUrl) {
-		this.keycloakAuthServerUrl = keycloakAuthServerUrl;
-	}
-
-	public String getKeycloakRealm() {
-		return keycloakRealm;
-	}
-
-	public void setKeycloakRealm(String keycloakRealm) {
-		this.keycloakRealm = keycloakRealm;
-	}
-
-	public String getKeycloakResource() {
-		return keycloakResource;
-	}
-
-	public void setKeycloakResource(String keycloakResource) {
-		this.keycloakResource = keycloakResource;
-	}
-
-	public String getKeycloakCredentialsSecret() {
-		return keycloakCredentialsSecret;
-	}
-
-	public void setKeycloakCredentialsSecret(String keycloakCredentialsSecret) {
-		this.keycloakCredentialsSecret = keycloakCredentialsSecret;
-	}
-	
 }
