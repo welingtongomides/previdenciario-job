@@ -24,6 +24,7 @@ import org.springframework.batch.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -33,6 +34,7 @@ import br.jus.pdpj.previdenciario.services.DossieMedicoService;
 import br.jus.pdpj.previdenciario.services.DossiePrevidenciarioService;
 
 @EnableBatchProcessing
+@EnableDiscoveryClient(autoRegister = false)
 @SpringBootApplication
 public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer {
 
