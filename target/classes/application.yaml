@@ -12,13 +12,7 @@ feign:
 server:
   tomcat:
     connectionTimeout: 30000
-#
-#
-## PDPJ
-pdpj:
-  publishRabbitMQ:
-    enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
-    messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
+
 #
 #
 ## Spring
@@ -28,24 +22,20 @@ spring:
       enabled: true
     initialize-schema: always
   application:
-    name: prevjud-batch-processdossie
-  servlet:
-    multipart:
-      max-file-size: 10MB
-      max-request-size: 20MB
+    name: previdenciario-job  
   aop:
     auto: false
   profiles:
     active: sso-security
-  rabbitmq:
-    host: mq.stg.pdpj.jus.br
-    port: 5672
-    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
-    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
-    virtual-host: pje-stg
-    template:
-      exchange: pdpj.exchange
-    connectionTimeout: 30000ms
+#  rabbitmq:
+#    host: mq.stg.pdpj.jus.br
+#    port: 5672
+#    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
+#    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
+#    virtual-host: pje-stg
+#    template:
+#      exchange: pdpj.exchange
+#    connectionTimeout: 30000ms
   jackson:
     time-zone: America/Sao_Paulo
     locale: pt-BR
@@ -89,18 +79,16 @@ dataprev-config:
   dossiemedico:
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
-    url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-  intimacaojudicial:
-    url: https://hapi.dataprev.gov.br/intimacao-judicial/2.2.0
-#
-#
-## CNJ Config
-cnj-config:
-  repositorio:
-    producao: false
-    client-id: repositorio
-    client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
-    url: https://gateway.stg.cloud.pje.jus.br/repositorio
+    url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
+##
+##
+### CNJ Config
+#cnj-config:
+#  repositorio:
+#    producao: false
+#    client-id: repositorio
+#    client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
+#    url: https://gateway.stg.cloud.pje.jus.br/repositorio
 #
 #
 ## Keycloak

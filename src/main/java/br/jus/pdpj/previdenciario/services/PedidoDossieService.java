@@ -13,9 +13,7 @@ import javax.validation.constraints.NotNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.Page;
@@ -46,17 +44,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private ObjectMapper mapper;
 
 	@Autowired
-	private RabbitTemplate rabbitTemplate;
-
-	@Autowired
 	private PedidoDossieRepository repository;
-	
-	@Value("${pdpj.publishRabbitMQ.enabled}")
-	private boolean publishRabbitMQ;
-    
-	@Value("${pdpj.publishRabbitMQ.messageAppName}")
-	private String messageAppName;    
-
 
 	/**
 	 * @deprecated

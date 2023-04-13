@@ -58,11 +58,11 @@ public class PrevidenciarioBaseService {
 	@Value("${dataprev-config.authorization.token}")
 	private String tokenCredentialsDataprev;
 
-	@Value("${cnj-config.repositorio.client-id}")
-	private String clientIdRepositorio;
-
-	@Value("${cnj-config.repositorio.client-secret}")
-	private String clientSecretRepositorio;
+//	@Value("${cnj-config.repositorio.client-id}")
+//	private String clientIdRepositorio;
+//
+//	@Value("${cnj-config.repositorio.client-secret}")
+//	private String clientSecretRepositorio;
 
 	@Value("${keycloak.auth-server-url}")
 	private String keycloakAuthServerUrl;
