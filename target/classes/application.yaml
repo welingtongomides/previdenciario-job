@@ -4,16 +4,14 @@
 feign:
   client:
     config:
-      default:
-        connectTimeout: 20000
-        readTimeout: 20000
-        loggerLevel: basic #none, basic, headers, full
+      default:        
+        loggerLevel: headers #none, basic, headers, full
 #
 #
 ## Server
 server:
   tomcat:
-    connection-timeout: 10000
+    connectionTimeout: 30000
 #
 #
 ## PDPJ
@@ -30,7 +28,7 @@ spring:
       enabled: true
     initialize-schema: always
   application:
-    name: previdenciario-batch
+    name: prevjud-batch-processdossie
   servlet:
     multipart:
       max-file-size: 10MB
@@ -47,7 +45,7 @@ spring:
     virtual-host: pje-stg
     template:
       exchange: pdpj.exchange
-    connection-timeout: 1000ms
+    connectionTimeout: 30000ms
   jackson:
     time-zone: America/Sao_Paulo
     locale: pt-BR
@@ -67,7 +65,7 @@ spring:
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     hikari:
-      pool-name: previdenciario_batch_HCP_LOCAL
+      poolName: Prevjud-Batch-ProcessDossie_HCP_LOCAL
   jpa:
     generate-ddl: false
     show-sql: true
@@ -86,27 +84,14 @@ dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 20000
   authorization:
-    #hml:
     url: https://hapi.dataprev.gov.br
     token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-    # prd:
-    #url: https://api.dataprev.gov.br
-    #token: RndWR1AxN3FhNkJUREUzd1J0QU9iSjhwX2dVYTo1bk9zNFF6S1JxN0FnMU15UFBQenFnZ3JGb3dh
   dossiemedico:
-    #HML
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-    #PROD
-    #url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
-    #HML
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-    #PROD
-    #url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
   intimacaojudicial:
-    #HML
-    url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
-    #PROD
-    #url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
+    url: https://hapi.dataprev.gov.br/intimacao-judicial/2.2.0
 #
 #
 ## CNJ Config
@@ -115,10 +100,7 @@ cnj-config:
     producao: false
     client-id: repositorio
     client-secret: 6bad04e2-d60e-4f99-8704-0d8801b741dc
-    #STG
     url: https://gateway.stg.cloud.pje.jus.br/repositorio
-    #PRD
-    #url: https://gateway.cloud.pje.jus.br/repositorio
 #
 #
 ## Keycloak

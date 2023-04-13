@@ -4,9 +4,7 @@
 feign:
   client:
     config:
-      default:
-        connectTimeout:30000
-        readTimeout: 30000
+      default:        
         loggerLevel: headers #none, basic, headers, full
 #
 #
@@ -42,8 +40,8 @@ spring:
   rabbitmq:
     host: mq.stg.pdpj.jus.br
     port: 5672
-    username: ${SPRING_RABBITMQ_USERNAME}
-    password: ${SPRING_RABBITMQ_PASSWORD}
+    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
+    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
     virtual-host: pje-stg
     template:
       exchange: pdpj.exchange
@@ -54,12 +52,20 @@ spring:
     serialization:
       write-dates-as-timestamps: true
   datasource:
-    url: ${SPRING_DATASOURCE_URL}
-    username: ${SPRING_DATASOURCE_USERNAME}
-    password: ${SPRING_DATASOURCE_PASSWORD}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
+    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
+    password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
+    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
+    #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
+    #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
+    #url: jdbc:postgresql://pdpj-prod.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario
+    #username: usuario_pdpj_previdenciario
+    #password: mk6rWrru6dep
+    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/previdenciario}
+    #username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     hikari:
       poolName: Prevjud-Batch-ProcessDossie_HCP_LOCAL
-      connectionTimeout: 30000ms
   jpa:
     generate-ddl: false
     show-sql: true
@@ -107,7 +113,7 @@ keycloak:
   cors: true
   ssl-required: none
   credentials:
-    secret: ${KEYCLOAK_CREDENTIALS_SECRET}
+    secret: ${KEYCLOAK_CREDENTIALS_SECRET:b48aa6cc-fc5e-4742-882b-2468ba323dba}
 #
 #
 ## Discovery/Eureka

@@ -4,29 +4,29 @@ public enum StatusDossieEnum {
 
 	AGUARDANDO_PROCESSAMENTO(1, "Aguardando Processamento"), 
 	PROCESSADO_COM_SUCESSO(2, "Processado com Sucesso"),
-	PROCESSADO_COM_ERROR(3, "Processado com Error"),	
+	PROCESSADO_COM_ERROR(3, "Processado com Error"), 
 	PROCESSADO_ENTREGUE(4, "Processado e Entregue com Sucesso"),
 	FINALIZADO(5, "Finalizado"), 
-	ENVIADO(6, "Enviado"),	
+	ENVIADO(6, "Enviado"), 
 	CANCELADO_POR_REQUISICAO(7, "Cancelado Por Requisição"),
-	
-	PROCESSANDO(8, "Processando"),
+
+	PROCESSANDO(8, "Processando"), 
 	FINALIZADO_CIDADAO_NAO_ENCONTRADO(9, "Finalizado cidadão não encontrado"),
-	
-	// SUMPRIMIR ESSES - COLOCAR NA FILA DE RETENTATIVA 
-	PROCESSANDO_COM_FALHA(10, "Processando com falha"),
+
+	// SUMPRIMIR ESSES - COLOCAR NA FILA DE RETENTATIVA
+	PROCESSANDO_COM_FALHA(10, "Processando com falha"), 
 	FINALIZADO_COM_FALHA(11, "Processado com falha"),
 	FINALIZADO_POR_FALHA(12, "Finalizado por falha"),
+
+	FINALIZADO_BENEFICIO_NAO_ENCONTRADO(13, "Finalizado benefício não encontrado"),
 	
-	
-	FINALIZADO_BENEFICIO_NAO_ENCONTRADO(13, "Finalizado benefício não encontrado"),	
-	PROCESSADO_COM_ERROR_PDPJ(14,"Processado com erro na PDPJ"),
+	PROCESSADO_COM_ERROR_PDPJ(14, "Processado com erro na PDPJ"),
 
 	ERROR_AO_RECEBER_PEDIDO_PDPJ(98, "ERROR AO RECEBER PEDIDO PDPJ"),
-	
+
 	// SUMPRIMIR ESSES - COLOCAR NA FILA DE RETENTATIVA
 	ERROR(99, "Error");
-	
+
 	private final Integer codigo;
 
 	private final String desricao;
@@ -79,12 +79,12 @@ public enum StatusDossieEnum {
 		case "FINALIZADO_COM_FALHA":
 			return true;
 		case "FINALIZADO_POR_FALHA":
-			return true;		
+			return true;
 		default:
 			return false;
 		}
 	}
-	
+
 	public static boolean isDossieProcessando(String status) {
 		switch (status) {
 		case "AGUARDANDO_PROCESSAMENTO":
@@ -123,6 +123,25 @@ public enum StatusDossieEnum {
 			return false;
 		}
 	}
-	
-	
+
+	// TODO manter
+	public static boolean isDossieFinalizado(String status) {
+		switch (status) {
+		case "PROCESSADO_COM_SUCESSO":
+			return true;
+		case "PROCESSADO_ENTREGUE":
+			return true;
+		case "FINALIZADO":
+			return true;
+		case "ENVIADO":
+			return true;
+		case "FINALIZADO_BENEFICIO_NAO_ENCONTRADO":
+			return true;
+		case "FINALIZADO_CIDADAO_NAO_ENCONTRADO":
+			return true;
+		default:
+			return false;
+		}
+	}
+
 }

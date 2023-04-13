@@ -3,7 +3,6 @@ package br.jus.pdpj.previdenciario.services;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 
 import javax.persistence.criteria.Join;
 import javax.persistence.criteria.JoinType;
@@ -12,7 +11,6 @@ import javax.persistence.criteria.Predicate;
 import javax.validation.constraints.NotNull;
 
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -31,13 +29,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import br.jus.pdpj.commons.builders.DomainEventMessageBuilder;
-import br.jus.pdpj.commons.models.dtos.amqp.DomainEventMessage;
-import br.jus.pdpj.commons.models.enums.InstanciaJusticaEnum;
-import br.jus.pdpj.commons.models.enums.NivelSigiloEnum;
-import br.jus.pdpj.commons.models.enums.TribunalEnum;
-import br.jus.pdpj.commons.models.vo.DocumentoIdentificacao;
-import br.jus.pdpj.commons.models.vo.PessoaSimples;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.models.DossieFiltro;
@@ -332,45 +323,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
 		};
-	}
-
-	// TODO manter
-	private String realizarNotificaoDossie(String urlDownload, String eventName, String documentoIdentificacao, String numeroProcesso) {
-
-		try {
-			
-			DomainEventMessage message = DomainEventMessageBuilder.instance("").withAppName(messageAppName)
-					.withAppVersion("1.0").withPayload(urlDownload).withEventName(eventName)
-					.withInstanciaTribunalAcao(TribunalEnum.CNJ, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
-					.withAutor(new PessoaSimples(UUID.randomUUID(), "previdenciario.userSystem",
-							new DocumentoIdentificacao("CPF", StringUtils.leftPad(documentoIdentificacao, 11, "0"))))
-					.withNivelSigiloEvento(NivelSigiloEnum.SIGILO_MEDIO)
-					.withNumeroUnicoProcesso(numeroProcesso).build();
-
-			System.out.println(" ################# ...PUBLISHING RABBITMQ... ################# ");
-			sendMessage(message);
-			System.out.println(" ################# ...DONE... ################# ");
-			
-			return message.getRoutingKey();
-
-		} catch (Exception e) {
-			logger.error(e.getMessage(), e);
-			return null;
-		}
-
-	}
-
-	private void sendMessage(DomainEventMessage message) {
-		try {
-			String json = this.mapper.writeValueAsString(message);
-			this.rabbitTemplate.convertAndSend(message.getRoutingKey(), json, m -> {
-				m.getMessageProperties().setContentType("application/json");
-				return m;
-			});
-		} catch (Exception e) {
-			logger.error(e.getMessage(), e);
-//              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
-		}
 	}
 
 	// TODO manter

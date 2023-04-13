@@ -38,12 +38,16 @@ public class DossieMedicoService extends PedidoDossieService {
 
 	@Autowired
 	private IDossieMedicoApi api;
-
+	
+	
 	@Transactional
 	public void process() {
 
-		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
-				c -> c.equals(StatusDossieEnum.AGUARDANDO_PROCESSAMENTO) || c.equals(StatusDossieEnum.PROCESSANDO))
+		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values())
+				.filter(c -> c.equals(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
+						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
+						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
+						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
 				.collect(Collectors.toList());
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
@@ -61,6 +65,20 @@ public class DossieMedicoService extends PedidoDossieService {
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
 		try {
+
+			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
+ 				
+ 				pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+				pedidoDossieService.save(pedidoDossie, true);
+
+				ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_POR_FALHA, TipoDossieEnum.PREVIDENCIARIO);
+				
+				pedidoDossie.addProtocoloDossie(protocoloDossie);
+				
+				pedidoDossieService.save(pedidoDossie, true);
+				
+				return;
+ 			}
 
 			ignoreCertificates();
 
@@ -121,6 +139,27 @@ public class DossieMedicoService extends PedidoDossieService {
 //		}
 	}
 
+	private boolean isNumberOfAttemptsExceeded(PedidoDossie pedidoDossie) {
+		
+		
+		
+		return true;
+	}
+	
+	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type) {
+		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
+		protocoloDossie.setTipoParametro("CPF");
+		protocoloDossie.setTipoDossie(type);
+		// protocoloDossie.setProtocolo();
+		protocoloDossie.setActive(true);
+		protocoloDossie.setParametro(pedidoDossie.getCpf());
+		protocoloDossie.setCreation(new Date());
+		protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+		protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
+		protocoloDossie.setStatusDossie(status);
+		return protocoloDossie;
+	}
+	
 	// TODO manter
 	private void addNewProtocolOrder(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity) {

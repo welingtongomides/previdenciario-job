@@ -14,7 +14,6 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import br.jus.pdpj.previdenciario.models.DadosConsultaTO;
-import br.jus.pdpj.previdenciario.utils.RelatorioUtils;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
@@ -1414,11 +1413,7 @@ public class VinculoTO extends DadosConsultaTO {
 		return vinculoPeriodoHomologado;
 	}
 
-	public Boolean possuiRemuneracoes() {
-		Boolean condicao1 = isVinculoTrabalhista() && getRelacaoTrabalhistaTO().possuiQualquerRemuneracao();
-		Boolean condicao2 = isVinculoBeneficio() && getPeriodoBeneficioTO().possuiRemuneracoes();
-		return condicao1 || condicao2;
-	}
+	
 
 	public Boolean possuiRemuneracoesOcupacoes() {
 		Boolean condicao1 = isVinculoTrabalhadorAvulso()
@@ -1447,11 +1442,7 @@ public class VinculoTO extends DadosConsultaTO {
 	public Boolean possuiContribuicoes() {
 		return isVinculoContribuicao() && getPeriodoContribuicaoConsolidadoTO().possuiContribuicoes();
 	}
-
-	public Boolean possuiQualquerRemuneracao() {
-		return possuiRemuneracoes() || possuiRemuneracoesOcupacoes() || possuiContribuicoes();
-	}
-
+	 
 	public List<RemuneracaoTO> getListaRemuneracoesTO() {
 		if (isVinculoTrabalhista()) {
 			return getRelacaoTrabalhistaTO().getListaRemuneracoesTO();
@@ -1485,22 +1476,5 @@ public class VinculoTO extends DadosConsultaTO {
 		}
 		return null;
 	}
-
-	public List<ContribuicaoImpressaoTO> getListaContribuicaoImpressaoTO() {
-	
-		// FIXME murillo.marinho erros de compilação adicionado parametro na mão
-//		return RelatorioUtils.obterListaContribuicaoImpressaoTOV2(getListaContribuicoesTO());
-		return RelatorioUtils.obterListaContribuicaoImpressaoTOV2(getListaContribuicoesTO(), Boolean.TRUE);
-	}
-
-	public List<RemuneracaoImpressaoTO> getListaRemuneracaoImpressaoTO() {
-		
-		return RelatorioUtils.obterListaRemuneracaoImpressaoTOV2(getListaRemuneracoesTO(), Boolean.TRUE);
-	}
-
-	public List<RemuneracaoOcupacaoImpressaoTO> getListaRemuneracaoOcupacaoImpressaoTO() {
-		
-		return RelatorioUtils.obterListaRemuneracaoOcupacaoImpressaoTOV2(getListaRemuneracoesOcupacoesTO(),Boolean.TRUE);
-	}
-
+	 
 }
