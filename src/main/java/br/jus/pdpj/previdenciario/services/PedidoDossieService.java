@@ -3,10 +3,11 @@ package br.jus.pdpj.previdenciario.services;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.persistence.criteria.Join;
 import javax.persistence.criteria.JoinType;
-import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.validation.constraints.NotNull;
 
@@ -16,9 +17,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.convert.QueryByExamplePredicateBuilder;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -29,11 +27,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
-import br.jus.pdpj.previdenciario.models.DossieFiltro;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
 import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
+import br.jus.pdpj.previdenciario.repositories.ProtocoloDossieRepository;
 
 @Service
 public class PedidoDossieService extends PrevidenciarioBaseService {
@@ -45,6 +43,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	@Autowired
 	private PedidoDossieRepository repository;
+	
+	@Autowired
+	private ProtocoloDossieRepository protocoloDossieRepository;
 
 	/**
 	 * @deprecated
@@ -178,6 +179,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
 		};
 	}
+	
 
 	public List<PedidoDossie> findBy(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			String protocolo, StatusDossieEnum statusDossie) {
@@ -232,41 +234,26 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	}
 
 	@Transactional
-	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e)   {
+	public void criaProtocoloError(PedidoDossie pedidoDossie, Exception e)   {
 		
-		/*
-		 * Cria novo protocolo com base no protocolo ativo e persiste na base com o status antes 
-		 * do retorno da Exception. 
-		 * */
 		ProtocoloDossie protocoloDossieNovo = new ProtocoloDossie();
+		
 		try {
 			BeanUtils.copyProperties(protocoloDossieNovo, pedidoDossie.getProtocoloDossieAtivo()); // pedidoDossie.getProtocoloDossieAtivo();
 		} catch (Exception ex) {
 			logger.error(ex.getMessage(), ex);
 		}
-		protocoloDossieNovo.setId(null);
-		 
 		
-		//String json = Util.stringToJsonString(e.getMessage());
-		String json = e.getMessage();
-
-		/*Captura atual status do dossie para persistir na base para futura consultas*/
-		StatusDossieEnum statusDossie = pedidoDossie.getProtocoloDossieAtivo().getStatusDossie();
-
-		pedidoDossie.getProtocoloDossieAtivo();
-		pedidoDossie.setJsonResponse(json);
+		protocoloDossieNovo.setId(null);		 
+		
+		pedidoDossie.setJsonResponse(e.getMessage());
 		pedidoDossie.setErrorChamada(true);
 		
-		/*
-		 * Seta protocolos ativos como inativo atualizando seu status para PROCESADO_COM_ERROR_PDPJ
-		 * */
 		pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
-			protocoloDossie.setActive(false);
-			protocoloDossie.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
+			protocoloDossie.setActive(false);			
 		});
 
-		// atualiza o novo protocolo para se reprocessado.
-		protocoloDossieNovo.setStatusDossie(statusDossie);
+		protocoloDossieNovo.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);		
 		protocoloDossieNovo.setActive(true);
 		protocoloDossieNovo.setCreation(new Date());
 		pedidoDossie.addProtocoloDossie(protocoloDossieNovo);
@@ -318,5 +305,42 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
 		protocoloDossie.setStatusDossie(status);
 		return protocoloDossie;
+	}
+	
+	public boolean isNumberOfAttemptsExceeded(PedidoDossie pedidoDossie) {
+		
+		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values())
+				.filter(c -> c.equals(
+						StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
+						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
+						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
+						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
+				.collect(Collectors.toList());
+		
+		ProtocoloDossie filtro = new ProtocoloDossie();
+
+		ExampleMatcher matcher = ExampleMatcher.matching().withNullHandler(ExampleMatcher.NullHandler.IGNORE)
+				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
+
+		Specification<ProtocoloDossie> spec = getSpecFrom(pedidoDossie, statusDossies, Example.of(filtro, matcher));
+
+		return protocoloDossieRepository.count(spec) >= 10 ? true : false;
+		
+	}
+	
+	private Specification<ProtocoloDossie> getSpecFrom(PedidoDossie pedidoDossie, @NotNull List<StatusDossieEnum> statusDossies, Example<ProtocoloDossie> example) {						
+
+		return (Specification<ProtocoloDossie>) (root, query, builder) -> {
+			final List<Predicate> predicates = new ArrayList<>();
+
+			predicates.add(builder.equal(root.get("pedidoDossie"), pedidoDossie));
+			
+			Predicate predicateForAguardandoProcessamento = builder.in(root.get("statusDossie")).value(statusDossies);			
+			predicates.add(predicateForAguardandoProcessamento);
+			
+			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
+
+			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
+		};
 	}
 }

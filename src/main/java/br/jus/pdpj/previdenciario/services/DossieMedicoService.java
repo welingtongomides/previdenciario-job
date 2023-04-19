@@ -55,7 +55,7 @@ public class DossieMedicoService extends PedidoDossieService {
 				processDossierRequest(pedidoDossie);
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
-				pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+				pedidoDossieService.criaProtocoloError(pedidoDossie, e);
 				logger.info("Erro salvo com sucesso.");
 			}
 		});
@@ -68,10 +68,11 @@ public class DossieMedicoService extends PedidoDossieService {
 
 			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
  				
+				String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo(); 
  				pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 				pedidoDossieService.save(pedidoDossie, true);
 
-				ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_POR_FALHA, TipoDossieEnum.PREVIDENCIARIO);
+				ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie, StatusDossieEnum.FINALIZADO_POR_FALHA, TipoDossieEnum.PREVIDENCIARIO, protocolo);
 				
 				pedidoDossie.addProtocoloDossie(protocoloDossie);
 				
@@ -129,21 +130,8 @@ public class DossieMedicoService extends PedidoDossieService {
 					pedidoDossieService.save(pedidoDossie, true);
 				}
 			}
-			logger.error(e.getMessage(), e);
+			throw e;
 		}
-
-//		} catch (HttpClientErrorException | HttpServerErrorException e) {
-//			logger.error(e.getMessage(), e);
-//			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
-//					e.getRawStatusCode());
-//		}
-	}
-
-	private boolean isNumberOfAttemptsExceeded(PedidoDossie pedidoDossie) {
-		
-		
-		
-		return true;
 	}
 	
 	public ProtocoloDossie createProtocol(PedidoDossie pedidoDossie, StatusDossieEnum status, TipoDossieEnum type) {
