@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: prevjud-batch-processdossie
+  name: previdenciario-job
 spec:
   schedule: "*/15 * * * *"
   suspend: true
@@ -10,7 +10,7 @@ spec:
   startingDeadlineSeconds: 300
   jobTemplate:
     metadata:
-      name: prevjud-batch-processdossie
+      name: previdenciario-job
     spec:
       activeDeadlineSeconds: 600
       backoffLimit: 1
@@ -18,13 +18,13 @@ spec:
       template:
         metadata:
           labels:
-            app: prevjud-batch-processdossie
+            app: pdpj-previdenciario-job
         spec:
           restartPolicy: Never
           containers:
-            - name: prevjud-batch-processdossie
-              image: registry.cnj.jus.br/pdpj/prevjud-batch-processdossie:latest
-              command: ["java", "-Dspring.config.location=file:/opt/prevjud/config/application.yaml", "-Duser.timezone=America/Sao_Paulo", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/opt/prevjud/prevjud-batch-processdossie.jar"]
+            - name: previdenciario-job
+              image: registry.cnj.jus.br/pdpj/previdenciario-job:latest
+              command: ["java", "-Dspring.config.location=file:/opt/prevjud/config/application.yaml", "-Duser.timezone=America/Sao_Paulo", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/opt/prevjud/previdenciario-job.jar"]
               env:
                 - name: TZ
                   value: America/Sao_Paulo
@@ -38,20 +38,20 @@ spec:
                 - secretRef:
                     name: previdenciario-dataprev-secret
               volumeMounts:
-                - name: prevjud-batch-processdossie-config
+                - name: previdenciario-job-config
                   mountPath: /opt/prevjud/config/
                   readOnly: true
               resources:
                 requests:
-                  memory: "128Mi"
+                  memory: "1024Mi"
                   cpu: "100m"
                 limits:
-                  memory: "256Mi"
+                  memory: "2048Mi"
                   cpu: "1000m"
               imagePullPolicy: Always
           volumes:
-            - name: prevjud-batch-processdossie-config
+            - name: previdenciario-job-config
               configMap:
-                name: prevjud-batch-processdossie-config
+                name: previdenciario-job-config
           imagePullSecrets:
             - name: registry-cnj
