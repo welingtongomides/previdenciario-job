@@ -8,12 +8,12 @@ resources:
 # patches:
 # - target:
     # kind: CronJob
-    # name: prevjud-batch-processdossie
+    # name: previdenciario-job
   # patch: |-
     # apiVersion: batch/v1
     # kind: CronJob
     # metadata:
-      # name: prevjud-batch-processdossie
+      # name: previdenciario-job
     # spec:
       # suspend: false
  

@@ -1,3 +1,5 @@
+#
+#
 ## Server
 server:
   tomcat:
@@ -10,6 +12,8 @@ feign:
       default:        
         loggerLevel: headers #none, basic, headers, full
 
+#
+#
 ## Spring
 spring:
   batch:
@@ -41,23 +45,25 @@ spring:
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     hikari:
-      poolName: Prevjud-Batch-ProcessDossie_HCP_LOCAL
+      poolName: Previdenciario-Job_HCP_LOCAL
   jpa:
     generate-ddl: false
     show-sql: true
     properties:
       hibernate:
-        default_schema: previdenciario
+        default_schema: dossie
         format_sql: true
   zipkin:
     enabled: false
   flyway:
     enabled: false
 
+#
+#
 ## DATAPREV Config
 dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
-  timeout: 20000
+  timeout: 30000
   authorization:
     url: https://hapi.dataprev.gov.br
     token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
@@ -66,15 +72,19 @@ dataprev-config:
   dossieprevidenciario:
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
 
-### Discovery/Eureka
+#
+#
+## Discovery/Eureka
 #eureka:
 #  client:
 #    enabled: false
 
+#
+#
 ## Log
 logging:
   level:
-    br.jus.pdpj: DEBUG
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    br.jus.pdpj: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: INFO
     com.zaxxer.hikari: INFO
