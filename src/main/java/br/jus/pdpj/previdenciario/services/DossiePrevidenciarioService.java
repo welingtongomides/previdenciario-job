@@ -59,8 +59,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 					  this.solicitar(pedidoDossie);
 				}				
-				processDossierRequest(pedidoDossie);
-				
+				processDossierRequest(pedidoDossie);				
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
 				pedidoDossieService.criaProtocoloError(pedidoDossie, e);
