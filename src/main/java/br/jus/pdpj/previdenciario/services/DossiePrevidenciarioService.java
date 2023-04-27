@@ -19,12 +19,15 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
 import br.jus.pdpj.previdenciario.client.IDossiePrevidenciarioApi;
+import br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.InputDossiePrevidenciarioDataPrev;
 import br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.RetornoDossiePrevidenciarioTO;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
+import br.jus.pdpj.previdenciario.models.ProtocoloTO;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
+import br.jus.pdpj.previdenciario.utils.HashUtils;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 
@@ -52,7 +55,12 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.PREVIDENCIARIO).forEach(pedidoDossie -> {
 			try {
+				
+				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
+					  this.solicitar(pedidoDossie);
+				}				
 				processDossierRequest(pedidoDossie);
+				
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
 				pedidoDossieService.criaProtocoloError(pedidoDossie, e);
@@ -60,6 +68,62 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 			}
 		});
 
+	}
+	
+	public void solicitar(PedidoDossie pedidoDossie)
+			throws BusinessException, JsonMappingException, JsonProcessingException {
+
+		ProtocoloDossie protocoloDossie = null;
+
+		ignoreCertificates();
+
+		try {
+
+			InputDossiePrevidenciarioDataPrev inputDataPrev = new InputDossiePrevidenciarioDataPrev();
+			inputDataPrev.setCpf(pedidoDossie.getProtocoloDossieAtivo().getParametro().toString());
+			inputDataPrev.setNomeCliente(pedidoDossie.getNomeCliente());
+
+			ResponseEntity<ProtocoloTO> responseEntity = api
+					.solicitarDossiePrevidenciarioPorCpf(this.getBearerAccessToken(), inputDataPrev);
+
+			if (isRespostaSucesso(responseEntity)) {
+				ProtocoloTO output = responseEntity.getBody();
+				protocoloDossie = new ProtocoloDossie(output);
+				protocoloDossie.setActive(true);
+				protocoloDossie.setCreation(new Date());
+				protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+				protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
+
+				pedidoDossie.addProtocoloDossie(protocoloDossie);
+				this.salvar(pedidoDossie, true);
+			}
+
+		} catch (Exception e) {
+			logger.error(e.getMessage(), e);
+
+			if (pedidoDossie != null) {
+
+				pedidoDossie.setErrorChamada(true);
+				pedidoDossie.setJsonResponse(e.getMessage());
+
+				ProtocoloDossie protocolo = new ProtocoloDossie();
+				protocolo.setActive(true);
+				protocolo.setCreation(new Date());
+				protocolo.setxPdpjCpfUsuarioOperado( pedidoDossie.getxPdpjCpfUsuarioOperado());
+				protocolo.setStatusDossie(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ);
+				protocolo.setTipoDossie(TipoDossieEnum.PREVIDENCIARIO);
+				protocolo.setParametro(pedidoDossie.getProtocoloDossieAtivo().getParametro());
+				protocolo.setTipoParametro("CPF");
+
+				String nrProtocolo = HashUtils.gerarProtocoloPDPJ();
+				protocolo.setProtocolo(nrProtocolo);
+
+				pedidoDossie.addProtocoloDossie(protocolo);
+
+				salvar(pedidoDossie, false);
+			}
+
+		}
 	}
 	
 	@Transactional

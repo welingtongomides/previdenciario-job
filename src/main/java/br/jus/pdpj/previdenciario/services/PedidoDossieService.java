@@ -59,6 +59,14 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return this.findBy(tipo, flagAtivo, null, statusDossie);
 	}
 	
+	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
+		if (flush) {
+			repository.saveAndFlush(pedidoDossie);
+			return;
+		}
+		repository.save(pedidoDossie);
+	}
+	
 	// TODO manter
 	public List<PedidoDossie> find(@NotNull Boolean flagAtivo, @NotNull List<StatusDossieEnum> statusDossies,
 			TipoDossieEnum tipo) {

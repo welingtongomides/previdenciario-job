@@ -54,7 +54,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	private String xPdpjCpfUsuarioOperado;
 
 	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
-	private String xPdpjCpfUsuarioAutenticado;
+	private String xPdpjCpfUsuarioAutenticado; 
 
 	@Column(name = "protocolo")
 	private String protocolo;
@@ -205,7 +205,9 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
 		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
 	}
-		 
+	
+	
+	
 
 	@Override
 	public int hashCode() {
