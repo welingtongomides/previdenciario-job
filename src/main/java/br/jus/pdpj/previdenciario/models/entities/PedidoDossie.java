@@ -98,7 +98,7 @@ public class PedidoDossie implements Serializable {
 //	@JoinColumn(name = "pedido_dossie_id")
 //	@JsonManagedReference
 
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY, mappedBy = "pedidoDossie")
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "pedidoDossie")
 	@JsonManagedReference
 	private List<ProtocoloDossie> protocolos;
 

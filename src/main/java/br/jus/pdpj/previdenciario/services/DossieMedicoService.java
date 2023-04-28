@@ -58,7 +58,7 @@ public class DossieMedicoService extends PedidoDossieService {
 				
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 				  this.solicitar(pedidoDossie);
-				}					
+				}
 				processDossierRequest(pedidoDossie);
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
@@ -84,6 +84,8 @@ public class DossieMedicoService extends PedidoDossieService {
 
 			if (isRespostaSucesso(responseEntity)) {
 
+				inativaProtocolosAnteriores(pedidoDossie);
+				
 				ProtocoloTO output = responseEntity.getBody();
 				ProtocoloDossie protocoloDossie = new ProtocoloDossie(output);
 				protocoloDossie.setActive(true);
@@ -92,7 +94,7 @@ public class DossieMedicoService extends PedidoDossieService {
 				// protocoloDossie.setPedidoDossie(pedidoDossie);
 				pedidoDossie.addProtocoloDossie(protocoloDossie);
 				
-				this.salvar(pedidoDossie, false);
+				this.salvar(pedidoDossie, true);
 			}
 
 		} catch (Exception e) {
@@ -110,9 +112,8 @@ public class DossieMedicoService extends PedidoDossieService {
 				protocoloDossie.setTipoDossie(TipoDossieEnum.MEDICO);
 				protocoloDossie.setParametro(pedidoDossie.getProtocoloDossieAtivo().getParametro());
 				protocoloDossie.setTipoParametro("CPF");
-				
-				String protocolo = HashUtils.gerarProtocoloPDPJ();
-				protocoloDossie.setProtocolo(protocolo);
+
+				protocoloDossie.setProtocolo(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 				// protocoloDossie.setPedidoDossie(pedidoDossie);
 				
 				pedidoDossie.addProtocoloDossie(protocoloDossie);
@@ -143,8 +144,6 @@ public class DossieMedicoService extends PedidoDossieService {
  			}
 
 			ignoreCertificates();
-
-			
 			
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
 					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());

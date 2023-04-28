@@ -86,6 +86,9 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 					.solicitarDossiePrevidenciarioPorCpf(this.getBearerAccessToken(), inputDataPrev);
 
 			if (isRespostaSucesso(responseEntity)) {
+				
+				inativaProtocolosAnteriores(pedidoDossie);
+				
 				ProtocoloTO output = responseEntity.getBody();
 				protocoloDossie = new ProtocoloDossie(output);
 				protocoloDossie.setActive(true);
@@ -114,8 +117,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				protocolo.setParametro(pedidoDossie.getProtocoloDossieAtivo().getParametro());
 				protocolo.setTipoParametro("CPF");
 
-				String nrProtocolo = HashUtils.gerarProtocoloPDPJ();
-				protocolo.setProtocolo(nrProtocolo);
+				protocolo.setProtocolo(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
 				pedidoDossie.addProtocoloDossie(protocolo);
 

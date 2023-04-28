@@ -351,4 +351,10 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
 		};
 	}
+	
+	public void inativaProtocolosAnteriores(PedidoDossie pedidoDossie) {
+		pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
+			protocoloDossie.setActive(false);
+		});
+	}
 }
