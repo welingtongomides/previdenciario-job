@@ -179,18 +179,26 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				
 				if (result != null && result.getError() && result.getCode() == HttpStatus.NOT_FOUND.value()) {
 					
+					
+					String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 					pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 					
 					pedidoDossieService.save(pedidoDossie, true);
 
-					ProtocoloDossie protocoloDossie = createProtocol(pedidoDossie,
-							StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO, TipoDossieEnum.PREVIDENCIARIO);
-
+					ProtocoloDossie protocoloDossie = new ProtocoloDossie();
+					protocoloDossie.setTipoParametro("CPF");
+					protocoloDossie.setTipoDossie(TipoDossieEnum.PREVIDENCIARIO);
+					protocoloDossie.setProtocolo(protocolo);
+					protocoloDossie.setActive(true);
+					protocoloDossie.setParametro(pedidoDossie.getCpf());
+					protocoloDossie.setCreation(new Date());
+					protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+					protocoloDossie.setxPdpjCpfUsuarioAutenticado(pedidoDossie.getxPdpjCpfUsuarioAutenticado());
+					protocoloDossie.setStatusDossie(StatusDossieEnum.FINALIZADO_CIDADAO_NAO_ENCONTRADO);
+					
 					pedidoDossie.addProtocoloDossie(protocoloDossie);
-
 					pedidoDossieService.save(pedidoDossie, true);
-
-					return;
+					
 				}				
 			}
 			throw e;
