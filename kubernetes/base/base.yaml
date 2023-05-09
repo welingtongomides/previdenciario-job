@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: previdenciario-batch
+  name: previdenciario-job
 spec:
   schedule: "*/15 * * * *"
   suspend: true
@@ -10,7 +10,7 @@ spec:
   startingDeadlineSeconds: 300
   jobTemplate:
     metadata:
-      name: previdenciario-batch
+      name: previdenciario-job
     spec:
       activeDeadlineSeconds: 600
       backoffLimit: 1
@@ -18,18 +18,16 @@ spec:
       template:
         metadata:
           labels:
-            app: previdenciario-batch
+            app: pdpj-previdenciario-job
         spec:
           restartPolicy: Never
           containers:
-            - name: previdenciario-batch
-              image: registry.cnj.jus.br/pdpj/previdenciario-batch:develop
-              command: ["java", "-jar", "/opt/previdenciario-batch/previdenciario-batch.jar"]
+            - name: previdenciario-job
+              image: registry.cnj.jus.br/pdpj/previdenciario-job:latest
+              command: ["java", "-Dspring.config.location=file:/opt/prevjud/config/application.yaml", "-Duser.timezone=America/Sao_Paulo", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/opt/prevjud/previdenciario-job.jar"]
               env:
                 - name: TZ
                   value: America/Sao_Paulo
-                - name: JAVA_OPTS
-                  value: "-Dspring.config.location=/opt/previdenciario-batch/config/ -Dspring.config.name=application.yaml -Duser.timezone=America/Sao_Paulo -Djava.security.egd=file:/dev/./urandom"
               envFrom:
                 - secretRef:
                     name: previdenciario-db-secret
@@ -40,20 +38,20 @@ spec:
                 - secretRef:
                     name: previdenciario-dataprev-secret
               volumeMounts:
-                - name: previdenciario-batch-config
-                  mountPath: /opt/previdenciario-batch/config/
+                - name: previdenciario-job-config
+                  mountPath: /opt/prevjud/config/
                   readOnly: true
               resources:
                 requests:
-                  memory: "128Mi"
+                  memory: "1024Mi"
                   cpu: "100m"
                 limits:
-                  memory: "256Mi"
+                  memory: "2048Mi"
                   cpu: "1000m"
               imagePullPolicy: Always
           volumes:
-            - name: previdenciario-batch-config
+            - name: previdenciario-job-config
               configMap:
-                name: previdenciario-batch-config
+                name: previdenciario-job-config
           imagePullSecrets:
             - name: registry-cnj

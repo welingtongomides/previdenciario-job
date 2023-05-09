@@ -5,13 +5,13 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>2.3.4.RELEASE</version>
-		<relativePath /> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
 	<groupId>br.jus.pdpj</groupId>
-	<artifactId>previdenciario-batch</artifactId>
+	<artifactId>previdenciario-job</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>previdenciario-batch</name>
-	<description>Implementação de referência para serviços de negócio da PDPJ</description>
+	<name>previdenciario-job</name>
+	<description>previdenciario-job</description>
 	<properties>
 		<java.version>11</java.version>
 		<spring-cloud.version>Hoxton.SR8</spring-cloud.version>
@@ -25,6 +25,9 @@
 		<mapstruct.version>1.3.1.Final</mapstruct.version>
 		<m2e.apt.activation>jdt_apt</m2e.apt.activation>
 		<jasperreports.version>6.17.0</jasperreports.version>
+        <commons-collections>3.2.2</commons-collections>
+        <commons-beanutils>1.9.4</commons-beanutils>
+        
 	</properties>
 	<dependencies>
 		<dependency>
@@ -34,11 +37,8 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-batch</artifactId>
-		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-ui -->
-		<!-- <dependency> <groupId>org.springdoc</groupId> <artifactId>springdoc-openapi-ui</artifactId> 
-			<version>${springdoc.version}</version> </dependency> -->
-		<dependency>
+		</dependency>		
+		<!-- dependency>
 			<groupId>com.google.zxing</groupId>
 			<artifactId>javase</artifactId>
 			<version>3.4.1</version>
@@ -52,27 +52,36 @@
 			<groupId>io.springfox</groupId>
 			<artifactId>springfox-swagger-ui</artifactId>
 			<version>${springfox-swagger2.version}</version>
-		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-openfeign -->
+		</dependency -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-openfeign</artifactId>
-			<!-- <version>${openfeign.version}</version> -->
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/joda-time/joda-time -->
 		<dependency>
 			<groupId>joda-time</groupId>
 			<artifactId>joda-time</artifactId>
 			<version>2.10.12</version>
 		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-actuator</artifactId>
+			<groupId>commons-collections</groupId>
+			<artifactId>commons-collections</artifactId>
+			<version>${commons-collections}</version>
 		</dependency>
+		<dependency>
+			<groupId>commons-beanutils</groupId>
+			<artifactId>commons-beanutils</artifactId>
+			<version>${commons-beanutils}</version>
+		</dependency>
+		<!-- <dependency> -->
+			<!-- <groupId>org.springframework.boot</groupId> -->
+			<!-- <artifactId>spring-boot-starter-actuator</artifactId> -->
+		<!-- </dependency> -->
+        <!--
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-amqp</artifactId>
-		</dependency>
+		</dependency -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -84,16 +93,7 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-		</dependency>
-		<!-- dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.h2database</groupId>
-			<artifactId>h2</artifactId>
-			<scope>runtime</scope>
-		</dependency  -->
+		</dependency>		
 		<dependency>
 			<groupId>org.keycloak</groupId>
 			<artifactId>keycloak-spring-boot-starter</artifactId>
@@ -102,7 +102,7 @@
 			<groupId>br.jus.pdpj</groupId>
 			<artifactId>pdpj-commons</artifactId>
 			<version>${pdpj-commons.version}</version>
-		</dependency>
+		</dependency >
 		<dependency>
 			<groupId>br.jus.pdpj</groupId>
 			<artifactId>pdpj-starter</artifactId>
@@ -112,10 +112,10 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aop</artifactId>
 		</dependency>
-		<dependency>
+		<!-- dependency>
 			<groupId>io.micrometer</groupId>
 			<artifactId>micrometer-registry-prometheus</artifactId>
-		</dependency>
+		</dependency>-->
 		<dependency>
 			<groupId>br.jus.pje</groupId>
 			<artifactId>pje-query-parser</artifactId>
@@ -141,11 +141,11 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-		<dependency>
+		<!-- dependency>
 			<groupId>org.springframework.amqp</groupId>
 			<artifactId>spring-rabbit-test</artifactId>
 			<scope>test</scope>
-		</dependency>
+		</dependency -->
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-test</artifactId>
@@ -172,7 +172,7 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-oauth2-client</artifactId>
 		</dependency>
-		<dependency>
+		<!-- dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
 			<version>${jasperreports.version}</version>
@@ -182,19 +182,16 @@
 			<artifactId>itext</artifactId>
 			<version>2.1.7.js2</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-core -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-core</artifactId>
 			<version>2.4.0</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-parser-html-module -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-parser-html-module</artifactId>
 			<version>2.4.0</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.tika/tika-parser-pdf-module -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-parser-pdf-module</artifactId>
@@ -204,14 +201,12 @@
 			<groupId>technology.tabula</groupId>
 			<artifactId>tabula</artifactId>
 			<version>1.0.3</version>
-		</dependency>
-                
+		</dependency -->                
         <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-validator</artifactId>
             <version>5.3.6.Final</version>
-        </dependency>
-        
+        </dependency>        
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
@@ -232,7 +227,7 @@
 		</dependencies>
 	</dependencyManagement>
 	<build>
-		<finalName>previdenciario-batch</finalName>
+		<finalName>previdenciario-job</finalName>
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
@@ -260,7 +255,7 @@
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
 					<configuration>
-						<mainClass>br.jus.pdpj.previdenciario.PrevidenciarioBatchApplication</mainClass>
+						<mainClass>br.jus.pdpj.previdenciario.PrevJudProcessDossieBatchApplication</mainClass>
 					</configuration>
 					<executions>
 						<execution>

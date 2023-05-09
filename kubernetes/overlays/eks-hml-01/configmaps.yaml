@@ -2,9 +2,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: previdenciario-batch-config
+  name: previdenciario-job-config-config
   labels:
-    app: pdpj-previdenciario-batch
+    app: pdpj-previdenciario-job-config
 data:
   application.yaml: |
     #
@@ -14,9 +14,9 @@ data:
       client:
         config:
           default:
-            connectTimeout: 20000
-            readTimeout: 20000
-            loggerLevel: basic #none, basic, headers, full
+            connectTimeout: 30000
+            readTimeout: 30000
+            loggerLevel: headers #none, basic, headers, full
     #
     #
     ## Server
@@ -25,27 +25,12 @@ data:
       #  context-path: "/"
       #port: 8080
       tomcat:
-        connection-timeout: 10000
+        connectionTimeout: 30000
     #
     #
     ## PDPJ
     pdpj:
-      appName: ${APP_NAME:previdenciario-batch}
-      ##tarefasAgendadas:
-      ##  scheduling:
-      ##    enabled: false  ## Habilita/desabilita Tarefas Agendadas
-      ##    dossies:
-      ##      enabled: false
-      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para buscar novos dossies
-      ##      publishRabbitMQ:
-      ##        enabled: false  ## Habilita/Desabilita publicação no RabbitMQ
-      ##        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-      ##    downloadSentenca:
-      ##      enabled: false  ## Habilita/Desabilita download de sentença da intimação
-      ##      fixedRate: 300000  ## Intervalo de tempo, em miliseconds, para download de sentença da intimação
-      ##    servicosativos:
-      ##      enabled: false  ## Habilita/Desabilita atualização dos serviços ativos
-      ##      fixedRate: 72000000  ## Intervalo de tempo, em miliseconds, para atualização dos serviços ativos: 72000000ms = 20hs
+      appName: ${APP_NAME:previdenciario-job}
       publishRabbitMQ:
         enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
         messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
@@ -58,27 +43,26 @@ data:
           enabled: true
         initialize-schema: always
       application:
-        name: previdenciario-batch
+        name: previdenciario-job
       servlet:
         multipart:
           max-file-size: 10MB
           max-request-size: 20MB
       aop:
         auto: false
-      # config:
-        # name: application.yaml
-        # location: file:./config/
       profiles:
         active: sso-security
+      #config:
+      #  location: file:./config/application.yaml
       rabbitmq:
         host: mq.stg.pdpj.jus.br
         port: 5672
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
         virtual-host: pje-stg
+        connectionTimeout: 30000
         template:
           exchange: pdpj.exchange
-        connection-timeout: 1000ms
       jackson:
         time-zone: America/Sao_Paulo
         locale: pt-BR
@@ -89,15 +73,16 @@ data:
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
-          poolName: PrevidenciarioHCP_DEV
+          poolName: Previdenciario-Job-HCP
+          connectionTimeout: 30000
       jpa:
         generate-ddl: false
-        show-sql: true
+        show-sql: false
         hibernate:
           ddl-auto: none ### update, create, create-drop
         properties:
           hibernate:
-            default_schema: previdenciario
+            default_schema: dossie
             format_sql: true
         org:
           hibernate:
@@ -112,58 +97,21 @@ data:
     ## DATAPREV Config
     dataprev-config:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
-      timeout: 10000
+      timeout: 30000
       authorization:
-        ##prd:
-        ##  url: https://api.dataprev.gov.br
-        ##  token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
-        ##hml:
-        ##  url: https://hapi.dataprev.gov.br
-        ##  token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
         url: https://hapi.dataprev.gov.br
         token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
-      ##laudomedico:
-      ##  producao: false
-      ##  #HML
-      ##  url: https://hapi.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-      ##  #PROD
-      ##  # url: https://api-sp.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
-      ##  tamanhoMaximoElementos: 5
       dossiemedico:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
-        ##producao: false
-        ###HML
-        ##url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
-        ###PROD
-        ###url: https://api-sp.dataprev.gov.br/intimacao-judicial/2.2.0
         url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
-      pap:
-        url: https://hapi.dataprev.gov.br/doc-previdenciario/2.0.0
     #
     #
     ## CNJ Config
     cnj-config:
-      ##cabecalhoprocessual:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/cabecalho-processual
-      ##cadastropessoas:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/pessoas-api
-      ##endereco:
-      ##  url: https://gateway.stg.cloud.pje.jus.br/enderecos
       repositorio:
-        ##producao: false
         client-id: repositorio
         client-secret: ${CNJ_CONFIG_REPOSITORIO_CLIENT_SECRET}
         url: https://gateway.stg.cloud.pje.jus.br/repositorio
@@ -191,7 +139,7 @@ data:
     ## Log
     logging:
       level:
-        br.jus.pdpj: DEBUG
-        org.hibernate.SQL: DEBUG
-        org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+        br.jus.pdpj: INFO
+        org.hibernate.SQL: INFO
+        org.hibernate.type.descriptor.sql.BasicBinder: INFO
         com.zaxxer.hikari: INFO

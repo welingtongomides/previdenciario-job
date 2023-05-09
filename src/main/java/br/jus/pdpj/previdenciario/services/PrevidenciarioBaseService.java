@@ -2,20 +2,11 @@ package br.jus.pdpj.previdenciario.services;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,16 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -47,12 +31,9 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import br.jus.pdpj.previdenciario.client.IIntegracaoDataPrevApi;
-import br.jus.pdpj.previdenciario.client.IRepositorioApi;
 import br.jus.pdpj.previdenciario.clients.inss.model.OutputDataPrevToken;
 import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.MensagemTO;
-import br.jus.pdpj.previdenciario.models.dtos.output.RetornoRelatorio;
-import br.jus.pdpj.previdenciario.models.repositorio.DownloadDTO;
 import br.jus.pdpj.previdenciario.utils.ClientUtil;
 import br.jus.pdpj.previdenciario.utils.Util;
 import feign.FeignException;
@@ -74,24 +55,7 @@ public class PrevidenciarioBaseService {
 
 	@Value("${dataprev-config.authorization.token}")
 	private String tokenCredentialsDataprev;
-
-	@Value("${cnj-config.repositorio.client-id}")
-	private String clientIdRepositorio;
-
-	@Value("${cnj-config.repositorio.client-secret}")
-	private String clientSecretRepositorio;
-
-	@Value("${keycloak.auth-server-url}")
-	private String keycloakAuthServerUrl;
-
-	@Value("${keycloak.realm}")
-	private String keycloakRealm;
-	 
-	@Value("${keycloak.resource}")
-	private String keycloakResource;
-
-	@Value("${keycloak.credentials.secret}")
-	private String keycloakCredentialsSecret;
+ 
 
 	@Autowired
 	private HttpServletRequest request;
@@ -99,36 +63,7 @@ public class PrevidenciarioBaseService {
 	@Autowired
 	private IIntegracaoDataPrevApi iIntegracaoDataPrevApi;
 
-	@Autowired
-	private IRepositorioApi apiRepositorio;
-
-	/**
-	 * Retorna o valor constante no cabeçaho 'X-PDPJ-CPF-USUARIO-OPERADOR' da
-	 * requisição HTTP. Esse header personalizado deve ser informado na requisição
-	 * aos serviços estruturantes para indicar em nome de qual usuário a operação
-	 * está sendo realizada. No caso de operações automatizadas, recomenda-se
-	 * informar o CPF do usuário que determinou a operação ou ainda o juiz que
-	 * proferiu a decisão causadora da ação automatizada.
-	 * 
-	 * @return
-	 */
-	public String getCpfUsuarioOperador() {
-		return Util.limpaCpfCnpj(request.getHeader(CPF_USUARIO_OPERADOR_HEADER));
-	}
-
-	/**
-	 * Retorna o valor constante no cabeçaho 'X-PDPJ-CPF-USUARIO-AUTENTICADO' da
-	 * requisição HTTP. Esse header personalizado deve ser informado na requisição
-	 * aos serviços estruturantes para indicar em nome de qual usuário a operação
-	 * está sendo realizada. No caso de operações automatizadas, recomenda-se
-	 * informar o CPF do usuário que determinou a operação ou ainda o juiz que
-	 * proferiu a decisão causadora da ação automatizada.
-	 * 
-	 * @return
-	 */
-	public String getCpfUsuarioAutenticado() {
-		return Util.limpaCpfCnpj(request.getHeader(CPF_USUARIO_AUTENTICADO_HEADER));
-	}
+	  
 
 	/**
 	 * 
@@ -229,14 +164,6 @@ public class PrevidenciarioBaseService {
 		OutputDataPrevToken token = iIntegracaoDataPrevApi
 				.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprev));
 		return ClientUtil.geraBearerAuthorization(token.getAccessToken());
-	}
-
-	public RetornoRelatorio getRetornoRelatorio(byte[] relatorio, String numeroProtocolo) {
-		RetornoRelatorio retornoRelatorio = new RetornoRelatorio();
-		retornoRelatorio.setDataRequisicao(new Date());
-		retornoRelatorio.setProtocoloRequisicao(numeroProtocolo);
-		retornoRelatorio.setPdfBase64(Base64.getEncoder().encodeToString(relatorio));
-		return retornoRelatorio;
 	}
 
 	@SuppressWarnings("rawtypes")
@@ -438,165 +365,4 @@ public class PrevidenciarioBaseService {
 		return message;
 	}
 
-	public static boolean isNotBase64(String valida) {
-
-		String patternBase64 = "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)$";
-		Pattern r = Pattern.compile(patternBase64);
-		Matcher m = r.matcher(valida);
-
-		if (m.find()) {
-			return false;
-		} else {
-			return true;
-		}
-
-	}
-
-	public boolean hasContent(Object object) {
-
-		if (object instanceof List<?>) {
-			List<?> list = (List<?>) object;
-			return (list != null && list.size() > 0);
-		} else if (object instanceof Collection) {
-			Collection<?> list = (Collection<?>) object;
-			return (list != null && list.size() > 0);
-		} else {
-			return (object != null);
-		}
-
-	}
-
-	/**
-	 * TODO remover parametros fixos e levar para o application.yaml
-	 * 
-	 * @return
-	 */
-	private String getTokenRepositorioPDPJ() {
-
-		RestTemplate template = new RestTemplate();
-
-		HttpHeaders headers = new HttpHeaders();
-		headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-		headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
-
-		MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
-		form.add("grant_type", "client_credentials");
-		form.add("client_id", clientIdRepositorio);
-		// STH
-		// form.add("client_secret", "6bad04e2-d60e-4f99-8704-0d8801b741dc");
-		// PRD
-		form.add("client_secret", clientSecretRepositorio);
-
-		ResponseEntity<OutputDataPrevToken> token = template.exchange(
-				keycloakAuthServerUrl + "/realms/" + keycloakRealm + "/protocol/openid-connect/token", HttpMethod.POST,
-				new HttpEntity<>(form, headers), OutputDataPrevToken.class);
-
-//		ResponseEntity<OutputDataPrevToken> token = template.exchange(
-//				"https://sso.cloud.pje.jus.br/auth/realms/pje/protocol/openid-connect/token", HttpMethod.POST,
-//				new HttpEntity<>(form, headers), OutputDataPrevToken.class);
-
-		return token.getBody().getAccessToken();
-	}
-
-	// TODO manter
-	public String armazenarDocumentoRepositorio(String documentoBase64, String contentType)
-			throws IllegalAccessException {
-
-		String hash = null;
-
-		try {
-
-			hash = getJsonSHA1(documentoBase64);
-
-			String acees_token = getTokenRepositorioPDPJ();
-
-			String urlUploald = (apiRepositorio.getUrlParaUpload("Bearer " + acees_token, hash, contentType, "000"))
-					.getBody();
-
-			// HttpHeaders headers = new HttpHeaders();
-			// HttpEntity<?> request = new HttpEntity<>(headers);
-
-			getRestTemplate().put(new URI(urlUploald), documentoBase64);
-
-			/** FIXME Remover essa implementação **/
-			// ResponseEntity<DownloadDTO> urlDownload =
-			// apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
-			// return urlDownload.getBody().getUrl();
-
-		} catch (FeignException | RestClientException | URISyntaxException e) {
-			// e.printStackTrace();
-			logger.error(e.getMessage(), e);
-		}
-		return hash;
-	}
-
-	public String recuperaUrlDocumentoRepositorio(String hash) throws IllegalAccessException {
-		try {
-			String acees_token = getTokenRepositorioPDPJ();
-			// HttpHeaders headers = new HttpHeaders();
-			// HttpEntity<?> request = new HttpEntity<>(headers);
-			ResponseEntity<DownloadDTO> urlDownload = apiRepositorio.getUrlParaDownload("Bearer " + acees_token, hash);
-			return urlDownload.getBody().getUrl();
-
-		} catch (FeignException | RestClientException e) {
-			logger.error(e.getMessage(), e);
-		}
-		return null;
-	}
-
-	private String getJsonSHA1(String sentenca) {
-		try {
-			MessageDigest digest = MessageDigest.getInstance("SHA-1");
-			byte[] bytes = digest.digest(sentenca.getBytes(StandardCharsets.UTF_8));
-			return bytesToHex(bytes);
-		} catch (NoSuchAlgorithmException e) {
-			logger.error(e.getMessage(), e);
-		}
-		return null;
-	}
-
-	private static String bytesToHex(byte[] hash) {
-		StringBuilder hexString = new StringBuilder(2 * hash.length);
-		for (int i = 0; i < hash.length; i++) {
-			String hex = Integer.toHexString(0xff & hash[i]);
-			if (hex.length() == 1) {
-				hexString.append('0');
-			}
-			hexString.append(hex);
-		}
-		return hexString.toString();
-	}
-
-	public String getKeycloakAuthServerUrl() {
-		return keycloakAuthServerUrl;
-	}
-
-	public void setKeycloakAuthServerUrl(String keycloakAuthServerUrl) {
-		this.keycloakAuthServerUrl = keycloakAuthServerUrl;
-	}
-
-	public String getKeycloakRealm() {
-		return keycloakRealm;
-	}
-
-	public void setKeycloakRealm(String keycloakRealm) {
-		this.keycloakRealm = keycloakRealm;
-	}
-
-	public String getKeycloakResource() {
-		return keycloakResource;
-	}
-
-	public void setKeycloakResource(String keycloakResource) {
-		this.keycloakResource = keycloakResource;
-	}
-
-	public String getKeycloakCredentialsSecret() {
-		return keycloakCredentialsSecret;
-	}
-
-	public void setKeycloakCredentialsSecret(String keycloakCredentialsSecret) {
-		this.keycloakCredentialsSecret = keycloakCredentialsSecret;
-	}
-	
 }

@@ -22,93 +22,93 @@ public final class Util {
 		// utilitária
 	}
 
-	/**
-	 * Elimina os pontos, traços e barras que porventuam constem do CPF ou CNPJ
-	 * informado como parâmetro.
-	 * 
-	 * @param cpfCnpj
-	 * @return A String sem caracteres não numéricos.
-	 */
-	public static String limpaCpfCnpj(String cpfCnpj) {
-		if (StringUtils.isNotBlank(cpfCnpj)) {
-			return cpfCnpj.replaceAll("\\D", "");	
-		} else {
-			return null;
-		}		
-		//return cpfCnpj.replace(".", "").replace("/", "").replace("-", "");
-	}
-	
-	/**
-	 * Método que retorna o CPF formatado.
-	 * 
-	 * @param value o valor do cpf sem a formatação
-	 * @return o cpf formatado, ou null
-	 */
-	public static String getCpfFormatado(Long value) {
-		
-		if (value != null) {
-			String sTemp = String.valueOf(value);
-			sTemp = StringUtils.leftPad(sTemp, 11, "0");
-			StringBuilder sb = new StringBuilder();
-			sb.append(sTemp.substring(0, 3));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(3, 6));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(6, 9));
-			sb.append(Constants.HIFEN);
-			sb.append(sTemp.substring(9, 11));
-			return sb.toString();
-		}
-		return null;
-	}
-	
-	/**
-	 * Método que retorna o CNPJ formatado.
-	 * 
-	 * @param value o cnpj a ser formatado
-	 * @return o CNPJ formatado
-	 */
-	public static String getCnpjFormatado(Long value) {
-		
-		if (value != null) {
-			String sTemp = String.valueOf(value);
-			sTemp = StringUtils.leftPad(sTemp, 14, "0");
-			StringBuilder sb = new StringBuilder();
-			sb.append(sTemp.substring(0, 2));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(2, 5));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(5, 8));
-			sb.append(Constants.BARRA);
-			sb.append(sTemp.substring(8, 12));
-			sb.append(Constants.HIFEN);
-			sb.append(sTemp.substring(12, 14));
-			return sb.toString();
-		}
-		return null;
-	}
-
-	/**
-	 * Método que retorna o CNPJ RAIZ formatado.
-	 * 
-	 * @param value o cnpj raiz a ser formatado
-	 * @return o CNPJ RAIZ formatado
-	 */
-	public static String getCnpjRaizFormatado(Long value) {
-		
-		if (value != null) {
-			String sTemp = String.valueOf(value);
-			sTemp = StringUtils.leftPad(sTemp, 8, "0");
-			StringBuilder sb = new StringBuilder();
-			sb.append(sTemp.substring(0, 2));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(2, 5));
-			sb.append(Constants.PONTO);
-			sb.append(sTemp.substring(5, 8));
-			return sb.toString();
-		}
-		return null;
-	}
+//	/**
+//	 * Elimina os pontos, traços e barras que porventuam constem do CPF ou CNPJ
+//	 * informado como parâmetro.
+//	 * 
+//	 * @param cpfCnpj
+//	 * @return A String sem caracteres não numéricos.
+//	 */
+//	public static String limpaCpfCnpj(String cpfCnpj) {
+//		if (StringUtils.isNotBlank(cpfCnpj)) {
+//			return cpfCnpj.replaceAll("\\D", "");	
+//		} else {
+//			return null;
+//		}		
+//		//return cpfCnpj.replace(".", "").replace("/", "").replace("-", "");
+//	}
+//	
+//	/**
+//	 * Método que retorna o CPF formatado.
+//	 * 
+//	 * @param value o valor do cpf sem a formatação
+//	 * @return o cpf formatado, ou null
+//	 */
+//	public static String getCpfFormatado(Long value) {
+//		
+//		if (value != null) {
+//			String sTemp = String.valueOf(value);
+//			sTemp = StringUtils.leftPad(sTemp, 11, "0");
+//			StringBuilder sb = new StringBuilder();
+//			sb.append(sTemp.substring(0, 3));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(3, 6));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(6, 9));
+//			sb.append(Constants.HIFEN);
+//			sb.append(sTemp.substring(9, 11));
+//			return sb.toString();
+//		}
+//		return null;
+//	}
+//	
+//	/**
+//	 * Método que retorna o CNPJ formatado.
+//	 * 
+//	 * @param value o cnpj a ser formatado
+//	 * @return o CNPJ formatado
+//	 */
+//	public static String getCnpjFormatado(Long value) {
+//		
+//		if (value != null) {
+//			String sTemp = String.valueOf(value);
+//			sTemp = StringUtils.leftPad(sTemp, 14, "0");
+//			StringBuilder sb = new StringBuilder();
+//			sb.append(sTemp.substring(0, 2));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(2, 5));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(5, 8));
+//			sb.append(Constants.BARRA);
+//			sb.append(sTemp.substring(8, 12));
+//			sb.append(Constants.HIFEN);
+//			sb.append(sTemp.substring(12, 14));
+//			return sb.toString();
+//		}
+//		return null;
+//	}
+//
+//	/**
+//	 * Método que retorna o CNPJ RAIZ formatado.
+//	 * 
+//	 * @param value o cnpj raiz a ser formatado
+//	 * @return o CNPJ RAIZ formatado
+//	 */
+//	public static String getCnpjRaizFormatado(Long value) {
+//		
+//		if (value != null) {
+//			String sTemp = String.valueOf(value);
+//			sTemp = StringUtils.leftPad(sTemp, 8, "0");
+//			StringBuilder sb = new StringBuilder();
+//			sb.append(sTemp.substring(0, 2));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(2, 5));
+//			sb.append(Constants.PONTO);
+//			sb.append(sTemp.substring(5, 8));
+//			return sb.toString();
+//		}
+//		return null;
+//	}
 	
 	
 	public static String stringToJsonString(String content) {

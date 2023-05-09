@@ -197,49 +197,7 @@ public class PeriodoBeneficioTO extends DadosConsultaTO {
 		this.codigoBeneficio = codigoBeneficio;
 	}
 
-	@Override
-	public boolean equals(java.lang.Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		PeriodoBeneficioTO periodoBeneficioTO = (PeriodoBeneficioTO) o;
-		return Objects.equals(this.nomeBeneficio, periodoBeneficioTO.nomeBeneficio)
-				&& Objects.equals(this.numeroBeneficio, periodoBeneficioTO.numeroBeneficio)
-				&& Objects.equals(this.numeroDocumento, periodoBeneficioTO.numeroDocumento)
-				&& Objects.equals(this.situacaoBeneficio, periodoBeneficioTO.situacaoBeneficio)
-				&& Objects.equals(this.especieBeneficio, periodoBeneficioTO.especieBeneficio)
-				&& Objects.equals(this.listaRemuneracoesTO, periodoBeneficioTO.listaRemuneracoesTO)
-				&& Objects.equals(this.codigoBeneficio, periodoBeneficioTO.codigoBeneficio);
-	}
-
-	public Boolean possuiRemuneracoes() {
-		return getListaRemuneracoesTO() != null && !getListaRemuneracoesTO().isEmpty();
-	}
-	
-	@Override
-	public int hashCode() {
-		return Objects.hash(nomeBeneficio, numeroBeneficio, numeroDocumento, situacaoBeneficio, especieBeneficio,
-				listaRemuneracoesTO, codigoBeneficio);
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("class PeriodoBeneficioTO {\n");
-
-		sb.append("    nomeBeneficio: ").append(toIndentedString(nomeBeneficio)).append("\n");
-		sb.append("    numeroBeneficio: ").append(toIndentedString(numeroBeneficio)).append("\n");
-		sb.append("    numeroDocumento: ").append(toIndentedString(numeroDocumento)).append("\n");
-		sb.append("    situacaoBeneficio: ").append(toIndentedString(situacaoBeneficio)).append("\n");
-		sb.append("    especieBeneficio: ").append(toIndentedString(especieBeneficio)).append("\n");
-		sb.append("    listaRemuneracoesTO: ").append(toIndentedString(listaRemuneracoesTO)).append("\n");
-		sb.append("    codigoBeneficio: ").append(toIndentedString(codigoBeneficio)).append("\n");
-		sb.append("}");
-		return sb.toString();
-	}
+	 
 
 	/**
 	 * Convert the given object to string with each line indented by 4 spaces

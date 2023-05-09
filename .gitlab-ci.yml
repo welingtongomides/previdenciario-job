@@ -1,10 +1,10 @@
 #
 ## Stages
 stages:
-  - prepare
   # - analyse
   - package
   - build
+  - prepare
   - release
   - deploy
 
@@ -52,7 +52,7 @@ stages:
   script:
     - cd "$CI_PROJECT_DIR/kubernetes/overlays/${CI_ENVIRONMENT_NAME}"
     - kustomize edit set namespace "${KUBE_NAMESPACE}"
-    - kustomize edit set image "registry.cnj.jus.br/pdpj/previdenciario-batch:${CI_COMMIT_REF_NAME}"
+    - kustomize edit set image "registry.cnj.jus.br/pdpj/previdenciario-job:${CI_COMMIT_REF_NAME}"
     - kustomize edit add annotation --force "app.gitlab.com/app:${CI_PROJECT_PATH_SLUG}" "app.gitlab.com/env:${CI_ENVIRONMENT_SLUG}" "app.gitlab.com/commit-short-sha:${CI_COMMIT_SHORT_SHA}"
     - kubectl apply --dry-run=client -k .
 
@@ -108,9 +108,9 @@ maven-package:
     paths: [ ".m2/repository" ]
   artifacts:
     expire_in: 1h
-    paths: [ "target/previdenciario-batch.jar" ]
+    paths: [ "target/previdenciario-job.jar" ]
   script:
-    - mvn -U $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
+    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
   rules:
     - if: '$CI_COMMIT_REF_NAME == "develop"'
     - if: '$CI_COMMIT_REF_NAME == "master"'
@@ -129,9 +129,8 @@ docker-publish:
   before_script:
     - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
   script:
-    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-batch:$CI_COMMIT_REF_NAME"  --tag "registry.cnj.jus.br/pdpj/previdenciario-batch:latest" -f Dockerfile "$CI_PROJECT_DIR"
-    - docker push "registry.cnj.jus.br/pdpj/previdenciario-batch:$CI_COMMIT_REF_NAME"
-    - docker push "registry.cnj.jus.br/pdpj/previdenciario-batch:latest"
+    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" -f Dockerfile "$CI_PROJECT_DIR"
+    - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
   rules:
     - if: '$CI_COMMIT_REF_NAME == "develop"'
     - if: '$CI_COMMIT_REF_NAME == "master"'
