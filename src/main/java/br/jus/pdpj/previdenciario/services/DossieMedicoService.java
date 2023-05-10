@@ -50,8 +50,8 @@ public class DossieMedicoService extends PedidoDossieService {
 				.filter(c -> c.equals(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
 						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
 						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
-						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
-				.collect(Collectors.toList());
+						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA) 
+						|| c.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)).collect(Collectors.toList());
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
 			try {
