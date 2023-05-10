@@ -55,8 +55,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				.collect(Collectors.toList());
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.PREVIDENCIARIO).forEach(pedidoDossie -> {
-			try {
-				
+			try {				
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 					  this.solicitar(pedidoDossie);
 				}				
@@ -67,7 +66,6 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				logger.info("Erro salvo com sucesso.");
 			}
 		});
-
 	}
 	
 	public void solicitar(PedidoDossie pedidoDossie)
