@@ -58,8 +58,8 @@ public class DossieMedicoService extends PedidoDossieService {
 				
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 				  this.solicitar(pedidoDossie);
-				}
-				processDossierRequest(pedidoDossie);
+				}				
+				processDossierRequest(pedidoDossie);				
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
 				pedidoDossieService.criaProtocoloError(pedidoDossie, e);
@@ -128,6 +128,11 @@ public class DossieMedicoService extends PedidoDossieService {
 
 		try {
 
+			if (isNumberOfAttemptsExceeded(pedidoDossie) && pedidoDossie.getProtocoloDossieAtivo().getStatusDossie()
+					.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)) {
+				return;
+			}
+			
 			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
  				
 				String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo(); 

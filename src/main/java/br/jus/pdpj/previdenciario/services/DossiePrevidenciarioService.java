@@ -132,6 +132,11 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 		try {
 
+			if (isNumberOfAttemptsExceeded(pedidoDossie) && pedidoDossie.getProtocoloDossieAtivo().getStatusDossie()
+					.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)) {
+				return;
+			}
+			
 			if (isNumberOfAttemptsExceeded(pedidoDossie)) {
 
 				String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo(); 
