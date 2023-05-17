@@ -50,12 +50,12 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 						StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
 						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
 						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
-						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
+						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA)
+						|| c.equals(StatusDossieEnum.FINALIZADO_POR_FALHA))
 				.collect(Collectors.toList());
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.PREVIDENCIARIO).forEach(pedidoDossie -> {
-			try {
-				
+			try {				
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 					  this.solicitar(pedidoDossie);
 				}				
@@ -66,7 +66,6 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				logger.info("Erro salvo com sucesso.");
 			}
 		});
-
 	}
 	
 	public void solicitar(PedidoDossie pedidoDossie)
@@ -133,6 +132,11 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 		try {
 
+			if (isNumberOfAttemptsExceeded(pedidoDossie) && pedidoDossie.getProtocoloDossieAtivo().getStatusDossie()
+					.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)) {
+				return;
+			}
+			
 			if (isNumberOfAttemptsExceeded(pedidoDossie)) {
 
 				String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo(); 

@@ -50,16 +50,16 @@ public class DossieMedicoService extends PedidoDossieService {
 				.filter(c -> c.equals(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
 						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
 						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
-						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
-				.collect(Collectors.toList());
+						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA) 
+						|| c.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)).collect(Collectors.toList());
 
 		pedidoDossieService.find(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
 			try {
 				
 				if(pedidoDossie.getProtocoloDossieAtivo().getStatusDossie() ==  StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ) {
 				  this.solicitar(pedidoDossie);
-				}
-				processDossierRequest(pedidoDossie);
+				}				
+				processDossierRequest(pedidoDossie);				
 			} catch (Exception e) {
 				logger.error(e.getMessage(), e);
 				pedidoDossieService.criaProtocoloError(pedidoDossie, e);
@@ -128,6 +128,11 @@ public class DossieMedicoService extends PedidoDossieService {
 
 		try {
 
+			if (isNumberOfAttemptsExceeded(pedidoDossie) && pedidoDossie.getProtocoloDossieAtivo().getStatusDossie()
+					.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)) {
+				return;
+			}
+			
 			if(isNumberOfAttemptsExceeded(pedidoDossie)) {
  				
 				String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo(); 
