@@ -67,13 +67,11 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		repository.save(pedidoDossie);
 	}
 	
-	// TODO manter
 	public List<PedidoDossie> find(@NotNull Boolean flagAtivo, @NotNull List<StatusDossieEnum> statusDossies,
 			TipoDossieEnum tipo) {
 		return this.findBy(tipo, flagAtivo, statusDossies);
 	}
 
-	// TODO manter
 	public void save(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {			
 			repository.saveAndFlush(pedidoDossie);
@@ -322,6 +320,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 						StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ)
 						|| c.equals(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ)						
 						|| c.equals(StatusDossieEnum.FINALIZADO_COM_FALHA)
+						|| c.equals(StatusDossieEnum.FINALIZADO_POR_FALHA)
 						|| c.equals(StatusDossieEnum.PROCESSANDO_COM_FALHA))
 				.collect(Collectors.toList());
 		
@@ -342,6 +341,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			final List<Predicate> predicates = new ArrayList<>();
 
 			predicates.add(builder.equal(root.get("pedidoDossie"), pedidoDossie));
+			
 			
 			Predicate predicateForAguardandoProcessamento = builder.in(root.get("statusDossie")).value(statusDossies);			
 			predicates.add(predicateForAguardandoProcessamento);

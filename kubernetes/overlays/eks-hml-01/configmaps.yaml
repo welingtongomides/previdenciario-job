@@ -21,9 +21,6 @@ data:
     #
     ## Server
     server:
-      #servlet:
-      #  context-path: "/"
-      #port: 8080
       tomcat:
         connectionTimeout: 30000
     #
@@ -31,9 +28,6 @@ data:
     ## PDPJ
     pdpj:
       appName: ${APP_NAME:previdenciario-job}
-      publishRabbitMQ:
-        enabled: true  ## Habilita/Desabilita publicação no RabbitMQ
-        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
     #
     #
     ## Spring
@@ -52,17 +46,6 @@ data:
         auto: false
       profiles:
         active: sso-security
-      #config:
-      #  location: file:./config/application.yaml
-      rabbitmq:
-        host: mq.stg.pdpj.jus.br
-        port: 5672
-        username: ${SPRING_RABBITMQ_USERNAME}
-        password: ${SPRING_RABBITMQ_PASSWORD}
-        virtual-host: pje-stg
-        connectionTimeout: 30000
-        template:
-          exchange: pdpj.exchange
       jackson:
         time-zone: America/Sao_Paulo
         locale: pt-BR
@@ -82,12 +65,8 @@ data:
           ddl-auto: none ### update, create, create-drop
         properties:
           hibernate:
-            default_schema: dossie
-            format_sql: true
-        org:
-          hibernate:
-            envers:
-              default_schema: audit
+            default_schema: previdenciario
+            format_sql: false
       zipkin:
         enabled: false
       flyway:
@@ -105,29 +84,6 @@ data:
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-      intimacaojudicial:
-        url: https://hapi.dataprev.gov.br/intimacao-judicial/4.0.1
-    #
-    #
-    ## CNJ Config
-    cnj-config:
-      repositorio:
-        client-id: repositorio
-        client-secret: ${CNJ_CONFIG_REPOSITORIO_CLIENT_SECRET}
-        url: https://gateway.stg.cloud.pje.jus.br/repositorio
-    #
-    #
-    ## Keycloak
-    keycloak:
-      auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
-      realm: pje
-      resource: previdenciario
-      bearer-only: true
-      principal-attribute: preferred_username
-      cors: true
-      ssl-required: none
-      credentials:
-        secret: ${KEYCLOAK_CREDENTIALS_SECRET}
     #
     #
     ## Discovery/Eureka
