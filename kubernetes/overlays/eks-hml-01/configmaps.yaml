@@ -2,9 +2,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: previdenciario-job-config-config
+  name: previdenciario-job-config
   labels:
-    app: pdpj-previdenciario-job-config
+    app: pdpj-previdenciario-job
 data:
   application.yaml: |
     #

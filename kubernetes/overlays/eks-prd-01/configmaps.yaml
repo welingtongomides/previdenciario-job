@@ -50,10 +50,10 @@ data:
           max-request-size: 20MB
       aop:
         auto: false
-      #config:
-      #  location: file:./config/application.yaml
       profiles:
         active: sso-security
+      #config:
+      #  location: file:./config/application.yaml
       rabbitmq:
         host: mq.stg.pdpj.jus.br
         port: 5672
