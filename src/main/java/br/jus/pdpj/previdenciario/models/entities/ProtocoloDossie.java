@@ -35,7 +35,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
 	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_"
-			+ TABLE_NAME, schema = "previdenciario", allocationSize = 1)
+			+ TABLE_NAME, schema = "_dossie", allocationSize = 1)
 	@JsonIgnore
 	@Column(name = "id")
 	private Long id;
