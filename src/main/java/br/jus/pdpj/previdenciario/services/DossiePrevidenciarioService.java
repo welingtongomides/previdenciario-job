@@ -27,7 +27,6 @@ import br.jus.pdpj.previdenciario.models.EnvelopeResponse;
 import br.jus.pdpj.previdenciario.models.ProtocoloTO;
 import br.jus.pdpj.previdenciario.models.entities.PedidoDossie;
 import br.jus.pdpj.previdenciario.models.entities.ProtocoloDossie;
-import br.jus.pdpj.previdenciario.utils.HashUtils;
 import br.jus.pdpj.starter.exceptions.BusinessException;
 import feign.FeignException;
 
@@ -110,7 +109,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				ProtocoloDossie protocolo = new ProtocoloDossie();
 				protocolo.setActive(true);
 				protocolo.setCreation(new Date());
-				protocolo.setxPdpjCpfUsuarioOperado( pedidoDossie.getxPdpjCpfUsuarioOperado());
+				protocolo.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
 				protocolo.setStatusDossie(StatusDossieEnum.ERROR_AO_RECEBER_PEDIDO_PDPJ);
 				protocolo.setTipoDossie(TipoDossieEnum.PREVIDENCIARIO);
 				protocolo.setParametro(pedidoDossie.getProtocoloDossieAtivo().getParametro());

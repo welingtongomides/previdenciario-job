@@ -29,7 +29,7 @@ import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 
 @Entity
-@Table(name = PedidoDossie.TABLE_NAME, schema = "previdenciario")
+@Table(name = PedidoDossie.TABLE_NAME, schema = "_dossie")
 public class PedidoDossie implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -48,10 +48,10 @@ public class PedidoDossie implements Serializable {
 	private String cpf;
 
 	@NotNull
-	@Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
+	@Column(name = "x_pdpj_cpf_usuario_operado", nullable = false)
 	private String xPdpjCpfUsuarioOperado;
 
-	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
+	@Column(name = "x_pdpj_cpf_usuario_autenticado", nullable = true)
 	private String xPdpjCpfUsuarioAutenticado;
 
 	@NotNull

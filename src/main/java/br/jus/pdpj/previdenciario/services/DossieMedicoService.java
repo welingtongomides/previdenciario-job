@@ -90,7 +90,7 @@ public class DossieMedicoService extends PedidoDossieService {
 				ProtocoloDossie protocoloDossie = new ProtocoloDossie(output);
 				protocoloDossie.setActive(true);
 				protocoloDossie.setCreation(new Date());
-				protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+				protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());				
 				// protocoloDossie.setPedidoDossie(pedidoDossie);
 				pedidoDossie.addProtocoloDossie(protocoloDossie);
 				

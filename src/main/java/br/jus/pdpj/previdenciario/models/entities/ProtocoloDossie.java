@@ -26,7 +26,7 @@ import br.jus.pdpj.previdenciario.models.ProtocoloTO;
 import br.jus.pdpj.starter.base.BaseEntity;
 
 @Entity
-@Table(name = ProtocoloDossie.TABLE_NAME, schema = "previdenciario")
+@Table(name = ProtocoloDossie.TABLE_NAME, schema = "_dossie")
 public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -50,11 +50,11 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	private Date creation;
 
 	@NotNull
-	@Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
+	@Column(name = "x_pdpj_cpf_usuario_operado", nullable = false)
 	private String xPdpjCpfUsuarioOperado;
 
-	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
-	private String xPdpjCpfUsuarioAutenticado; 
+	@Column(name = "x_pdpj_cpf_usuario_autenticado", nullable = true)
+	private String xPdpjCpfUsuarioAutenticado;
 
 	@Column(name = "protocolo")
 	private String protocolo;
