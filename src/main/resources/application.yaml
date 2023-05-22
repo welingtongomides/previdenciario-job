@@ -1,17 +1,17 @@
 #
 #
-## Server
-server:
-  tomcat:
-    connectionTimeout: 30000
-
 ## Feign
 feign:
   client:
     config:
       default:        
         loggerLevel: headers #none, basic, headers, full
-
+#
+#
+## Server
+server:
+  tomcat:
+    connectionTimeout: 30000
 #
 #
 ## Spring
@@ -57,7 +57,6 @@ spring:
     enabled: false
   flyway:
     enabled: false
-
 #
 #
 ## DATAPREV Config
@@ -71,14 +70,12 @@ dataprev-config:
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
-
 #
 #
 ## Discovery/Eureka
 #eureka:
 #  client:
 #    enabled: false
-
 #
 #
 ## Log
