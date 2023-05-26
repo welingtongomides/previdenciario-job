@@ -29,7 +29,7 @@ import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 
 @Entity
-@Table(name = PedidoDossie.TABLE_NAME, schema = "_dossie")
+@Table(name = PedidoDossie.TABLE_NAME, schema = "dossie")
 public class PedidoDossie implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -38,7 +38,7 @@ public class PedidoDossie implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
 	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_"
-			+ TABLE_NAME, schema = "_dossie", allocationSize = 1)
+			+ TABLE_NAME, schema = "dossie", allocationSize = 1)
 	@JsonIgnore
 	@Column(name = "id")
 	private Long id;
