@@ -26,7 +26,7 @@ import br.jus.pdpj.previdenciario.models.ProtocoloTO;
 import br.jus.pdpj.starter.base.BaseEntity;
 
 @Entity
-@Table(name = ProtocoloDossie.TABLE_NAME, schema = "dossie")
+@Table(name = ProtocoloDossie.TABLE_NAME, schema = "previdenciario")
 public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -35,7 +35,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
 	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_"
-			+ TABLE_NAME, schema = "dossie", allocationSize = 1)
+			+ TABLE_NAME, schema = "previdenciario", allocationSize = 1)
 	@JsonIgnore
 	@Column(name = "id")
 	private Long id;
@@ -50,17 +50,17 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	private Date creation;
 
 	@NotNull
-	@Column(name = "x_pdpj_cpf_usuario_operado", nullable = false)
+	@Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
 	private String xPdpjCpfUsuarioOperado;
 
-	@Column(name = "x_pdpj_cpf_usuario_autenticado", nullable = true)
+	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
 	private String xPdpjCpfUsuarioAutenticado;
 
 	@Column(name = "protocolo")
 	private String protocolo;
 
 	@Column(name = "status_dossie")
-	@Enumerated(EnumType.STRING)			
+	@Enumerated(EnumType.STRING)
 	private StatusDossieEnum statusDossie;
 
 //	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", locale = "pt-BR", timezone = "Brazil/East")
@@ -80,7 +80,7 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@JoinColumn(name = "pedido_dossie_id")
 	@JsonBackReference
 	private PedidoDossie pedidoDossie;
-	
+
 	public ProtocoloDossie() {
 		super();
 	}
@@ -205,9 +205,6 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
 		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
 	}
-	
-	
-	
 
 	@Override
 	public int hashCode() {

@@ -55,15 +55,15 @@ public class PrevidenciarioBaseService {
 
 	@Value("${dataprev-config.authorization.token}")
 	private String tokenCredentialsDataprev;
- 
+
+	@Value("${pdpj.publishRabbitMQ.messageAppName}")
+	private String appName;
 
 	@Autowired
 	private HttpServletRequest request;
 
 	@Autowired
 	private IIntegracaoDataPrevApi iIntegracaoDataPrevApi;
-
-	  
 
 	/**
 	 * 
@@ -363,6 +363,14 @@ public class PrevidenciarioBaseService {
 		}
 
 		return message;
+	}
+
+	public String getAppName() {
+		return appName;
+	}
+
+	public void setAppName(String appName) {
+		this.appName = appName;
 	}
 
 }

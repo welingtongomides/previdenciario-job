@@ -29,7 +29,7 @@ import br.jus.pdpj.previdenciario.enums.TipoDossieEnum;
 import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 
 @Entity
-@Table(name = PedidoDossie.TABLE_NAME, schema = "dossie")
+@Table(name = PedidoDossie.TABLE_NAME, schema = "previdenciario")
 public class PedidoDossie implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -37,8 +37,7 @@ public class PedidoDossie implements Serializable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
-	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_"
-			+ TABLE_NAME, schema = "dossie", allocationSize = 1)
+	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_" + TABLE_NAME, schema = "previdenciario", allocationSize = 1)
 	@JsonIgnore
 	@Column(name = "id")
 	private Long id;
@@ -48,10 +47,10 @@ public class PedidoDossie implements Serializable {
 	private String cpf;
 
 	@NotNull
-	@Column(name = "x_pdpj_cpf_usuario_operado", nullable = false)
+	@Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
 	private String xPdpjCpfUsuarioOperado;
-
-	@Column(name = "x_pdpj_cpf_usuario_autenticado", nullable = true)
+	
+	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
 	private String xPdpjCpfUsuarioAutenticado;
 
 	@NotNull
@@ -91,16 +90,15 @@ public class PedidoDossie implements Serializable {
 	@Column(name = "numero_processo")
 	private String numeroProcesso;
 
-	@Column(name = "nome_cliente")
-	private String nomeCliente;
-
+	
 //	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
 //	@JoinColumn(name = "pedido_dossie_id")
 //	@JsonManagedReference
-
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "pedidoDossie")
+	
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY,mappedBy="pedidoDossie")
 	@JsonManagedReference
 	private List<ProtocoloDossie> protocolos;
+
 
 	public PedidoDossie() {
 		super();
@@ -225,6 +223,7 @@ public class PedidoDossie implements Serializable {
 		protocolos.add(protocoloDossie);
 	}
 
+
 	public ProtocoloDossie getProtocoloDossieAtivo() {
 		if (this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true).count() == 1) {
 			return this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true)
@@ -255,20 +254,14 @@ public class PedidoDossie implements Serializable {
 				routingKey, tipo, tipoRequisicao, xPdpjCpfUsuarioOperado);
 	}
 
+	
+	
 	public String getxPdpjCpfUsuarioAutenticado() {
 		return xPdpjCpfUsuarioAutenticado;
 	}
 
 	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
 		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
-	}
-
-	public String getNomeCliente() {
-		return nomeCliente;
-	}
-
-	public void setNomeCliente(String nomeCliente) {
-		this.nomeCliente = nomeCliente;
 	}
 
 	@Override

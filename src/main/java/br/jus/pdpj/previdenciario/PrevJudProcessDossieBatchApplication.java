@@ -39,7 +39,7 @@ import br.jus.pdpj.previdenciario.services.DossiePrevidenciarioService;
 public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer {
 
 	private static final Logger logger = LoggerFactory.getLogger(PrevJudProcessDossieBatchApplication.class);
-	
+
 	@Autowired
 	private JobBuilderFactory jobBuilderFactory;
 
@@ -48,7 +48,7 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 
 	@Autowired
 	private DossieMedicoService dossieMedicoService;
-	
+
 	@Autowired
 	private DossiePrevidenciarioService dossiePrevidenciarioService;
 
@@ -61,11 +61,11 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 		ConfigurableApplicationContext ctx = SpringApplication.run(PrevJudProcessDossieBatchApplication.class, args);
 
 		JobLauncher jobLauncher = ctx.getBean(JobLauncher.class);
-		
+
 		JobParameters jobParameters = new JobParametersBuilder().toJobParameters();
 
 		jobLauncher.run(ctx.getBean("process", Job.class), jobParameters);
-		
+
 		System.exit(SpringApplication.exit(ctx));
 	}
 
@@ -73,10 +73,9 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 	public Job jobDossierRequest() {
 		return this.jobBuilderFactory.get("medicalFile")
 				.start(stepProcessMedicalFile())
-				.next(stepProcessSocialSecurity())
-				.build();
+				.next(stepProcessSocialSecurity()).build();
 	}
-		
+
 	@Bean
 	public Step stepProcessMedicalFile() {
 		return stepBuilderFactory.get("stepProcessMedicalFile").tasklet(new Tasklet() {
@@ -91,7 +90,7 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 			}
 		}).build();
 	}
-	
+
 	@Bean
 	public Step stepProcessSocialSecurity() {
 		return stepBuilderFactory.get("stepProcessSocialSecurity").tasklet(new Tasklet() {

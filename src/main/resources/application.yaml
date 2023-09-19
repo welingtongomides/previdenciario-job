@@ -12,6 +12,18 @@ feign:
 server:
   tomcat:
     connectionTimeout: 30000
+
+#
+## PDPJ
+pdpj:
+  appName: ${APP_NAME:previdenciario-local}
+  eventName:
+    prevjud-dossie-medico-v1: prevjud-dossie-medico-v1
+    prevjud-dossie-previdenciario-v1: prevjud-dossie-previdenciario-v1
+    prevjud-intimacao-judicial-v1: prevjud-intimacao-judicial-v1    
+  publishRabbitMQ:
+    messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
+  
 #
 #
 ## Spring
@@ -32,9 +44,9 @@ spring:
     serialization:
       write-dates-as-timestamps: true
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
-    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
-    password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
+    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
+    #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
+    #password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
     #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
     #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
     #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
@@ -57,6 +69,7 @@ spring:
     enabled: false
   flyway:
     enabled: false
+
 #
 #
 ## DATAPREV Config
@@ -66,9 +79,9 @@ dataprev-config:
   authorization:
     url: https://hapi.dataprev.gov.br
     token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-  dossiemedico:
+  dossiemedico:         
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-  dossieprevidenciario:
+  dossieprevidenciario:         
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
 #
 #
