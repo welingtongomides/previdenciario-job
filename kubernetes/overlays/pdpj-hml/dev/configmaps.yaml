@@ -53,6 +53,15 @@ data:
         auto: false
       profiles:
         active: sso-security
+      rabbitmq:
+        host: mq.stg.pdpj.jus.br
+        port: 5672
+        username: ${SPRING_RABBITMQ_USERNAME}
+        password: ${SPRING_RABBITMQ_PASSWORD}
+        virtual-host: pje-stg
+        template:
+          exchange: pdpj.exchange
+        connectionTimeout: 30000
       jackson:
         time-zone: America/Sao_Paulo
         locale: pt-BR
