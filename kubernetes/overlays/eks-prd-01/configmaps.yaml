@@ -43,8 +43,6 @@ data:
         initialize-schema: always
       application:
         name: previdenciario-job
-      profiles:
-        active: sso-security
       servlet:
         multipart:
           max-file-size: 50MB
