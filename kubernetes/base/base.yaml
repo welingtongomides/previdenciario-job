@@ -1,4 +1,3 @@
----
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -24,17 +23,19 @@ spec:
           containers:
             - name: previdenciario-job
               image: registry.cnj.jus.br/pdpj/previdenciario-job:latest
-              command: ["java", "-Dspring.config.location=file:/opt/prevjud/config/application.yaml", "-Duser.timezone=America/Sao_Paulo", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/opt/prevjud/previdenciario-job.jar"]
+              ###command: ["java", "-jar", "/opt/prevjud/previdenciario-job.jar"]
               env:
                 - name: TZ
                   value: America/Sao_Paulo
+                - name: JAVA_OPTS
+                  value: "-Xms512M -Xmx1536M -XX:+UseG1GC -Duser.timezone=America/Sao_Paulo -Djava.security.egd=file:/dev/./urandom"
+                - name: SPRING_CONFIG_LOCATION
+                  value: "./config/"
               envFrom:
                 - secretRef:
                     name: previdenciario-db-secret
                 - secretRef:
                     name: previdenciario-rabbitmq-secret
-                - secretRef:
-                    name: previdenciario-keycloak-secret
                 - secretRef:
                     name: previdenciario-dataprev-secret
               volumeMounts:
@@ -43,10 +44,10 @@ spec:
                   readOnly: true
               resources:
                 requests:
-                  memory: "256Mi"
+                  memory: "512Mi"
                   cpu: "100m"
                 limits:
-                  memory: "256Mi"
+                  memory: "1536Mi"
                   cpu: "1000m"
               imagePullPolicy: Always
           volumes:

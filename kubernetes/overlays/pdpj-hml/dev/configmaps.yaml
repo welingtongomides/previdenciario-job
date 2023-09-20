@@ -1,4 +1,3 @@
----
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,7 +15,7 @@ data:
           default:
             connectTimeout: 30000
             readTimeout: 30000
-            loggerLevel: headers #none, basic, headers, full
+            loggerLevel: basic #none, basic, headers, full
     #
     #
     ## Server
@@ -27,7 +26,13 @@ data:
     #
     ## PDPJ
     pdpj:
-      appName: ${APP_NAME:previdenciario-job-dev}
+      appName: previdenciario-job
+      eventName:
+        prevjud-dossie-medico-v1: prevjud-dossie-medico-v1
+        prevjud-dossie-previdenciario-v1: prevjud-dossie-previdenciario-v1
+        prevjud-intimacao-judicial-v1: prevjud-intimacao-judicial-v1
+      publishRabbitMQ:
+        messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
     #
     #
     ## Spring
@@ -37,13 +42,13 @@ data:
           enabled: true
         initialize-schema: always
       application:
-        name: previdenciario-job-dev
+        name: previdenciario-job
       profiles:
         active: sso-security
       servlet:
         multipart:
-          max-file-size: 10MB
-          max-request-size: 20MB
+          max-file-size: 50MB
+          max-request-size: 55MB
       aop:
         auto: false
       profiles:
@@ -58,7 +63,7 @@ data:
         username: ${SPRING_DATASOURCE_USERNAME}
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
-          poolName: Previdenciario-Job-HCP_DEV
+          poolName: PrevidenciarioJobHCP
           connectionTimeout: 30000
       jpa:
         generate-ddl: false
@@ -67,8 +72,8 @@ data:
           ddl-auto: none ### update, create, create-drop
         properties:
           hibernate:
-            default_schema: previdenciario
-            format_sql: false
+            default_schema: dossie
+            format_sql: true
       zipkin:
         enabled: false
       flyway:
@@ -86,12 +91,6 @@ data:
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
-    #
-    #
-    ## Discovery/Eureka
-    eureka:
-      client:
-        enabled: false
     #
     #
     ## Log
