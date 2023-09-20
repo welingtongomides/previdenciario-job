@@ -40,7 +40,7 @@ spec:
                     name: previdenciario-dataprev-secret
               volumeMounts:
                 - name: previdenciario-job-config
-                  mountPath: /opt/prevjud/config/
+                  mountPath: /opt/previdenciario/config/
                   readOnly: true
               resources:
                 requests:
