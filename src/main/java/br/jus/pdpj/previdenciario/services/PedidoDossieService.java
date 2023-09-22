@@ -303,7 +303,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			StringBuffer payLoad = new StringBuffer("{ ");
 			// payLoad.append("\"url\": \"" + urlDownload + "\", ");
 			payLoad.append("\"numeroProcesso\": \"" + pedidoDossie.getNumeroProcesso() + "\", ");
-			payLoad.append("\"numeroProtocolo\": \"" + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + " ");
+			payLoad.append("\"numeroProtocolo\": \"" + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + "\" ");
 			payLoad.append("} ");
 
 			routingKey = realizarNotificaoDossie(payLoad.toString(), eventName, pedidoDossie.getCpf(),
