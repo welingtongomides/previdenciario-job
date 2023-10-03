@@ -59,6 +59,9 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@Column(name = "protocolo")
 	private String protocolo;
 
+    @Column(name = "protocolo_dataprev")
+    private String protocoloDataprev;
+
 	@Column(name = "status_dossie")
 	@Enumerated(EnumType.STRING)
 	private StatusDossieEnum statusDossie;
@@ -142,7 +145,11 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 		this.protocolo = protocolo;
 	}
 
-	public StatusDossieEnum getStatusDossie() {
+    public String getProtocoloDataprev() { return protocoloDataprev;}
+
+    public void setProtocoloDataprev(String protocoloDataprev) { this.protocoloDataprev = protocoloDataprev;}
+
+    public StatusDossieEnum getStatusDossie() {
 		return statusDossie;
 	}
 
