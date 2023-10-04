@@ -8,6 +8,8 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.previdenciario.utils.HashUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -115,13 +117,21 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 	private void adicionarNovoProtocoloAoDossieTarefas(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity) {
 
+        String protocolo = responseEntity.getBody().getCabecalho().getProtocolo();
+
+        if (ObjectUtils.isNotEmpty(pedidoDossie.getProtocoloDossieAtivo())) {
+            protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+        } else {
+            protocolo = HashUtils.gerarProtocoloPDPJ();
+        }
+
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 		pedidoDossieService.salvar(pedidoDossie, true);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
 		protocoloDossie.setTipoDossie(TipoDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getTipoDossie()));
-		protocoloDossie.setProtocolo(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+		protocoloDossie.setProtocolo(protocolo);
         protocoloDossie.setProtocoloDataprev(responseEntity.getBody().getCabecalho().getProtocolo());
 		protocoloDossie.setActive(true);
 		protocoloDossie.setParametro(pedidoDossie.getCpf());

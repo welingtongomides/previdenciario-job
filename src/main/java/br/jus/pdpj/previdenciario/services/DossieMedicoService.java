@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.previdenciario.utils.HashUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -118,6 +119,8 @@ public class DossieMedicoService extends PedidoDossieService {
 
         if (ObjectUtils.isNotEmpty(pedidoDossie.getProtocoloDossieAtivo())) {
             protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+        } else {
+            protocolo = HashUtils.gerarProtocoloPDPJ();
         }
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
@@ -126,7 +129,7 @@ public class DossieMedicoService extends PedidoDossieService {
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
 		protocoloDossie.setTipoDossie(TipoDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getTipoDossie()));
-		protocoloDossie.setProtocolo(git);
+		protocoloDossie.setProtocolo(protocolo);
         protocoloDossie.setProtocoloDataprev(responseEntity.getBody().getCabecalho().getProtocolo());
 		protocoloDossie.setActive(true);
 		protocoloDossie.setParametro(pedidoDossie.getCpf());
