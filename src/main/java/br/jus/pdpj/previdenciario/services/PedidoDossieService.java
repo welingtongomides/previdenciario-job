@@ -14,6 +14,7 @@ import javax.validation.constraints.NotNull;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.codehaus.jettison.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -300,11 +301,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
 
-			StringBuffer payLoad = new StringBuffer("{ ");
-			// payLoad.append("\"url\": \"" + urlDownload + "\", ");
-			payLoad.append("\"numeroProcesso\": \"" + pedidoDossie.getNumeroProcesso() + "\", ");
-			payLoad.append("\"numeroProtocolo\": \"" + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + "\"");
-			payLoad.append(" }");
+            String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
 			routingKey = realizarNotificaoDossie(payLoad.toString(), eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
@@ -321,6 +318,17 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		}
 
 	}
+
+    protected static String createJsonMessage(String numeroProcesso, String protocolo) {
+        try {
+            JSONObject json = new JSONObject();
+            json.put("numeroProcesso", numeroProcesso);
+            json.put("numeroProtocolo", protocolo);
+            return json.toString(4);
+        } catch (Exception e) {
+        }
+        return null;
+    }
 
 	private String realizarNotificaoDossie(String payLoad, String eventName, String documentoIdentificacao,
 			String numeroProcesso) {
