@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -113,13 +114,19 @@ public class DossieMedicoService extends PedidoDossieService {
 	private void adicionarNovoProtocoloAoDossie(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity) {
 
+        String protocolo = responseEntity.getBody().getCabecalho().getProtocolo();
+
+        if (ObjectUtils.isNotEmpty(pedidoDossie.getProtocoloDossieAtivo())) {
+            protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+        }
+
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 		pedidoDossieService.salvar(pedidoDossie, false);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
 		protocoloDossie.setTipoDossie(TipoDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getTipoDossie()));
-		protocoloDossie.setProtocolo(pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+		protocoloDossie.setProtocolo(git);
         protocoloDossie.setProtocoloDataprev(responseEntity.getBody().getCabecalho().getProtocolo());
 		protocoloDossie.setActive(true);
 		protocoloDossie.setParametro(pedidoDossie.getCpf());
