@@ -115,13 +115,7 @@ public class DossieMedicoService extends PedidoDossieService {
 	private void adicionarNovoProtocoloAoDossie(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity) {
 
-        String protocolo = responseEntity.getBody().getCabecalho().getProtocolo();
-
-        if (ObjectUtils.isNotEmpty(pedidoDossie.getProtocoloDossieAtivo())) {
-            protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
-        } else {
-            protocolo = HashUtils.gerarProtocoloPDPJ();
-        }
+        String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 		pedidoDossieService.salvar(pedidoDossie, false);
