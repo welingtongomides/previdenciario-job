@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: previdenciario-job
+spec:
+  schedule: "*/15 * * * *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  jobTemplate:
+    metadata:
+      name: previdenciario-job
+    spec:
+      activeDeadlineSeconds: 600
+      backoffLimit: 1
+      completions: 1
+      template:
+        metadata:
+          labels:
+            app: pdpj-previdenciario-job
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: previdenciario-job
+              image: registry.cnj.jus.br/pdpj/previdenciario-job:latest
+              ###command: ["java", "-jar", "/opt/prevjud/previdenciario-job.jar"]
+              env:
+                - name: TZ
+                  value: America/Sao_Paulo
+                - name: JAVA_OPTS
+                  value: "-Xms512M -Xmx1536M -XX:+UseG1GC -Duser.timezone=America/Sao_Paulo -Djava.security.egd=file:/dev/./urandom"
+                - name: SPRING_CONFIG_LOCATION
+                  value: "./config/"
+              envFrom:
+                - secretRef:
+                    name: previdenciario-db-secret
+                - secretRef:
+                    name: previdenciario-rabbitmq-secret
+                - secretRef:
+                    name: previdenciario-dataprev-secret
+              volumeMounts:
+                - name: previdenciario-job-config
+                  mountPath: /opt/previdenciario/config/
+                  readOnly: true
+              resources:
+                requests:
+                  memory: "512Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "1536Mi"
+                  cpu: "1000m"
+              imagePullPolicy: Always
+          volumes:
+            - name: previdenciario-job-config
+              configMap:
+                name: previdenciario-job-config
+          imagePullSecrets:
+            - name: registry-cnj

@@ -1,0 +1,215 @@
+#
+## Stages
+stages:
+  # - analyse
+  - package
+  - build
+  - prepare
+  - release
+  - deploy
+
+#
+## Stage: analyse
+# sonarqube-check:
+# stage: analyse
+# image: maven:3-jdk-11
+# allow_failure: true
+# variables:
+#   GIT_DEPTH: "0"
+#   MAVEN_CLI_OPTS: "--settings .m2/settings.xml --batch-mode "
+#   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+#   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+#   SONAR_BRANCH_NAME: ""
+# script:
+#   - mvn ${SONAR_BRANCH_NAME} --define sonar.qualitygate.wait=true --define sonar.projectKey=$SONAR_PROJECT_KEY $MAVEN_CLI_OPTS $MAVEN_OPTS verify sonar:sonar
+# cache:
+#   key: "${CI_PROJECT_ID}-sonarqube-deps-${CI_COMMIT_REF_SLUG}"
+#   paths:
+#     - .sonar/cache
+# rules:
+#   - if: '$CI_COMMIT_BRANCH == "develop"'
+
+#
+## Stage: package
+mvn-build:
+  stage: package
+  interruptible: true
+  image:
+    name: maven:3-jdk-11
+    entrypoint: [ "" ]
+  variables:
+    MAVEN_CLI_OPTS: "--settings .m2/settings.xml --batch-mode"
+    MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository -DskipTests"
+  cache:
+    key: "${CI_PROJECT_ID}-maven-deps"
+    paths: [ ".m2/repository" ]
+  artifacts:
+    expire_in: 1h
+    paths: [ "target/previdenciario-job.jar" ]
+  script:
+    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+    - if: $CI_COMMIT_TAG
+
+#
+## Stage: build
+docker-build:
+  stage: build
+  image: docker:20.10
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
+  script:
+    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" -f Dockerfile "$CI_PROJECT_DIR"
+    - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+    - if: $CI_COMMIT_TAG
+
+#
+## Environments
+.env-pdpj-dev:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  environment:
+    name: pdpj-hml/dev
+    deployment_tier: testing
+    kubernetes:
+      namespace: negociais-dev
+
+.env-pdpj-hml:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  environment:
+    name: eks-hml-01
+    deployment_tier: staging
+    kubernetes:
+      namespace: negociais
+
+.env-pdpj-prd:
+  rules:
+    - if: $CI_COMMIT_TAG
+  environment:
+    name: eks-prd-01
+    deployment_tier: production
+    kubernetes:
+      namespace: negociais
+
+#
+## Stage: prepare
+.prepare-job-template:
+  stage: prepare
+  image:
+    name: registry.cnj.jus.br/segsa/k8s-utils:latest
+    entrypoint: [ "" ]
+  dependencies: []
+  artifacts:
+    paths: [ "kubernetes/" ]
+  environment:
+    action: prepare
+  script:
+    - cd "$CI_PROJECT_DIR/kubernetes/overlays/${CI_ENVIRONMENT_NAME}"
+    - kustomize edit set namespace "${KUBE_NAMESPACE}"
+    - kustomize edit set image "registry.cnj.jus.br/pdpj/previdenciario-job:${CI_COMMIT_REF_NAME}"
+    - kustomize edit add annotation --force "app.gitlab.com/app:${CI_PROJECT_PATH_SLUG}" "app.gitlab.com/env:${CI_ENVIRONMENT_SLUG}" "app.gitlab.com/commit-short-sha:${CI_COMMIT_SHORT_SHA}"
+    - kubectl apply --dry-run=client -k .
+
+prepare-pdpj-dev:
+  extends:
+    - .prepare-job-template
+    - .env-pdpj-dev
+
+prepare-pdpj-hml:
+  extends:
+    - .prepare-job-template
+    - .env-pdpj-hml
+
+prepare-pdpj-prd:
+  extends:
+    - .prepare-job-template
+    - .env-pdpj-prd
+
+#
+## Stage: release
+release-job:
+  stage: release
+  image:
+    name: registry.gitlab.com/gitlab-org/release-cli:latest
+    entrypoint: [ "" ]
+  dependencies: []
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - release-cli create --tag-name "${CI_COMMIT_TAG}" --description "${CI_COMMIT_MESSAGE}"
+  rules:
+    - if: $CI_COMMIT_TAG
+
+#
+## Stage: deploy
+.deploy-job-template:
+  stage: deploy
+  image:
+    name: registry.cnj.jus.br/segsa/k8s-utils:latest
+    entrypoint: [ "" ]
+  variables:
+    GIT_STRATEGY: none
+  retry:
+    max: 2
+    when: stuck_or_timeout_failure
+  script:
+    - cd "$CI_PROJECT_DIR/kubernetes/overlays/$CI_ENVIRONMENT_NAME"
+    - kubectl apply -k . || (kubectl delete --ignore-not-found --wait -k . && kubectl apply -k .)
+
+deploy-app-dev:
+  extends:
+    - .deploy-job-template
+    - .env-pdpj-dev
+  dependencies: [ "prepare-pdpj-dev" ]
+
+deploy-app-hml:
+  extends:
+    - .deploy-job-template
+    - .env-pdpj-hml
+  dependencies: [ "prepare-pdpj-hml" ]
+
+deploy-app-prd:
+  extends:
+    - .deploy-job-template
+    - .env-pdpj-prd
+  dependencies: [ "prepare-pdpj-prd" ]
+
+#
+## Stop/Remove aplicacao
+.stop-job-template:
+  extends:
+    - .deploy-job-template
+  when: manual
+  allow_failure: true
+  environment:
+    action: stop
+  script:
+    - kubectl delete --ignore-not-found --wait -k "$CI_PROJECT_DIR/kubernetes/overlays/$CI_ENVIRONMENT_NAME"
+
+remove-app-dev:
+  extends:
+    - .stop-job-template
+    - .env-pdpj-dev
+  dependencies: [ "prepare-pdpj-dev" ]
+
+remove-app-hml:
+  extends:
+    - .stop-job-template
+    - .env-pdpj-hml
+  dependencies: [ "prepare-pdpj-hml" ]
+
+remove-app-prd:
+  extends:
+    - .stop-job-template
+    - .env-pdpj-prd
+  dependencies: [ "prepare-pdpj-prd" ]
