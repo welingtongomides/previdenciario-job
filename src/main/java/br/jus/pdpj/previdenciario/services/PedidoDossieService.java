@@ -303,7 +303,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
             String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
-			routingKey = realizarNotificaoDossie(payLoad.toString(), eventName, pedidoDossie.getCpf(),
+			routingKey = realizarNotificaoDossie(payLoad, eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
