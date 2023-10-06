@@ -349,7 +349,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	protected static Map<String, Object> createPayload(String numeroProcesso, String protocolo) {
 		try {
-			var payload = Map.of(
+			var payload = Map.<String, Object>of(
 			"numeroProcesso", numeroProcesso,
 			"numeroProtocolo", protocolo
 			);
