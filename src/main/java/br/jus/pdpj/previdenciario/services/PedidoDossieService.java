@@ -15,8 +15,11 @@ import javax.validation.constraints.NotNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.codehaus.jettison.json.JSONObject;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.time.OffsetDateTime;
+
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
@@ -301,7 +304,17 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
 
-            String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+
+
+
+			logger.info("Payload MessagemRabbitMQ: numeroProcesso '{}'", pedidoDossie.getNumeroProcesso());
+			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'", pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			logger.info("Payload MessagemRabbitMQ: eventName: '{}'", eventName);
+			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
+			logger.info("Payload MessagemRabbitMQ: payload: {} - DateTime: {}", payLoad, OffsetDateTime.now());
+
+
 
 			routingKey = realizarNotificaoDossie(payLoad, eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
