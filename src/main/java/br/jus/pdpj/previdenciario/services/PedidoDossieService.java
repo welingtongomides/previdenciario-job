@@ -304,19 +304,23 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
 
-			String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			//String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
-
+			StringBuffer payLoad = new StringBuffer("{ ");
+			payLoad.append('"' + "numeroProcesso" + '"' + ": " + '"' + pedidoDossie.getNumeroProcesso() + '"' + ", ");
+			payLoad.append('"' + "numeroProtocolo" + '"' + ": " + '"' + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + '"' + " ");
+			payLoad.append(" }");
 
 			logger.info("Payload MessagemRabbitMQ: numeroProcesso '{}'", pedidoDossie.getNumeroProcesso());
 			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'", pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 			logger.info("Payload MessagemRabbitMQ: eventName: '{}'", eventName);
 			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
-			logger.info("Payload MessagemRabbitMQ: payload: {} - DateTime: {}", payLoad, OffsetDateTime.now());
+			logger.info("Payload MessagemRabbitMQ: payload: {} - DateTime: {}", payLoad.toString(), OffsetDateTime.now());
 
 
 
-			routingKey = realizarNotificaoDossie(payLoad, eventName, pedidoDossie.getCpf(),
+//			routingKey = realizarNotificaoDossie(payLoad, eventName, pedidoDossie.getCpf(),
+			routingKey = realizarNotificaoDossie(payLoad.toString(), eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
