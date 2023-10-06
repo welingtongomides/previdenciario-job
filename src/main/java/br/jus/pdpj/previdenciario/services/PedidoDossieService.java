@@ -304,7 +304,8 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
 
-			String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			// String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			var payLoad = createPayload(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
 
 
@@ -312,7 +313,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'", pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 			logger.info("Payload MessagemRabbitMQ: eventName: '{}'", eventName);
 			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
-			logger.info("Payload MessagemRabbitMQ: payload: {}", payLoad);
+			logger.info("Payload MessagemRabbitMQ: payload: {}", mapper.writeValueAsString(payLoad));
 
 
 
@@ -332,6 +333,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
+/*
     protected static String createJsonMessage(String numeroProcesso, String protocolo) {
         try {
             JSONObject json = new JSONObject();
@@ -342,13 +344,29 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
         }
         return null;
     }
+*/
 
-	private String realizarNotificaoDossie(String payLoad, String eventName, String documentoIdentificacao,
+	protected static Map<String, Object> createPayload(String numeroProcesso, String protocolo) {
+		try {
+			var payload = Map.of(
+			"numeroProcesso", numeroProcesso,
+			"numeroProtocolo", protocolo
+			);
+
+			return payload;
+		} catch (Exception ignore)	 {
+			return Map.of();
+		}
+	}
+
+	private String realizarNotificaoDossie(Map<String, Object> payLoad, String eventName, String documentoIdentificacao,
+	// private String realizarNotificaoDossie(String payLoad, String eventName, String documentoIdentificacao,
 			String numeroProcesso) {
 
 		try {
 
-			DomainEventMessage message = DomainEventMessageBuilder.instance("").withAppName(getAppName())
+			DomainEventMessage message = DomainEventMessageBuilder.instance("")
+					.withAppName(getAppName())
 					.withEventName(eventName).withAppVersion("1.0").withPayload(payLoad)
 					.withInstanciaTribunalAcao(TribunalEnum.CNJ, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
 					.withAutor(new PessoaSimples(UUID.randomUUID(), "previdenciario.userSystem",
