@@ -20,6 +20,8 @@ import org.springframework.web.client.HttpServerErrorException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
+import br.jus.pdpj.commons.models.enums.TribunalEnum;
+import br.jus.pdpj.commons.utils.NumeroProcessoUtil;
 import br.jus.pdpj.previdenciario.client.IDossieMedicoApi;
 import br.jus.pdpj.previdenciario.client.input.dossiemedico.RetornoDossieMedicoTO;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
@@ -53,12 +55,12 @@ public class DossieMedicoService extends PedidoDossieService {
 
 		recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
 			try {
-				taferasAgendadasMedico(pedidoDossie);
+				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
 				e.printStackTrace();
 				pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
-		});
+		});		
 	}
 
 	public void taferasAgendadasMedico(@NotNull PedidoDossie pedidoDossie)
@@ -69,7 +71,7 @@ public class DossieMedicoService extends PedidoDossieService {
 			ignoreCertificates();
 
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
-					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev());
 
 			if (isRespostaSucesso(responseEntity)) {
 
@@ -80,7 +82,9 @@ public class DossieMedicoService extends PedidoDossieService {
 					EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
 							responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, eventName);
+					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());					
+										
+					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
 					return;
 
@@ -94,7 +98,6 @@ public class DossieMedicoService extends PedidoDossieService {
 
 		} catch (FeignServerException e) {
 			e.printStackTrace();
-
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
 			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",

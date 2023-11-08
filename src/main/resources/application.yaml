@@ -18,11 +18,11 @@ server:
 pdpj:
   appName: ${APP_NAME:previdenciario-local}
   eventName:
-    prevjud-dossie-medico-v1: prevjud-dossie-medico-v1
-    prevjud-dossie-previdenciario-v1: prevjud-dossie-previdenciario-v1
-    prevjud-intimacao-judicial-v1: prevjud-intimacao-judicial-v1    
+    prevjud-dossie-medico-v1: prevjud-dossie-medico-v1.queue
+    prevjud-dossie-previdenciario-v1: prevjud-dossie-previdenciario-v1.queue
+    prevjud-intimacao-judicial-v1: prevjud-intimacao-judicial-v1.queue
   publishRabbitMQ:
-    messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
+    messageAppName: previdenciario  ## Nome exato do serviço no Notificações
   
 #
 #
@@ -43,16 +43,25 @@ spring:
     locale: pt-BR
     serialization:
       write-dates-as-timestamps: true
+  rabbitmq:
+    host: mq.stg.cnj.cloud
+    port: 5672
+    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
+    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
+    virtual-host: pdpj-stg
+    template:
+      exchange: prevjud.exchange
+    connection-timeout: 1000ms
   datasource:
-    #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
-    #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
-    #password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
+    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
+    password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
     #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
     #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
     #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
     #url: jdbc:postgresql://pdpj-prod.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario
-    #username: usuario_pdpj_previdenciario
-    #password: mk6rWrru6dep
+    #username: murillo.marinho
+    #password: XYZ
     #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/previdenciario}
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
@@ -79,9 +88,11 @@ dataprev-config:
   authorization:
     url: https://hapi.dataprev.gov.br
     token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
-  dossiemedico:         
+  dossiemedico:
+  # HML    
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
-  dossieprevidenciario:         
+  dossieprevidenciario:
+   # HML            
     url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
 #
 #

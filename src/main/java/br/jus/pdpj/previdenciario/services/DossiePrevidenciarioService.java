@@ -20,6 +20,8 @@ import org.springframework.web.client.HttpServerErrorException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 
+import br.jus.pdpj.commons.models.enums.TribunalEnum;
+import br.jus.pdpj.commons.utils.NumeroProcessoUtil;
 import br.jus.pdpj.previdenciario.client.IDossiePrevidenciarioApi;
 import br.jus.pdpj.previdenciario.client.input.dossieprevidenciario.RetornoDossiePrevidenciarioTO;
 import br.jus.pdpj.previdenciario.enums.StatusDossieEnum;
@@ -43,7 +45,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 	@Value("${pdpj.eventName.prevjud-dossie-previdenciario-v1}")
 	private String eventName;
-
+	
 	@Transactional
 	public void process() {
 
@@ -72,7 +74,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 			ignoreCertificates();
 
 			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
-					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev());
 
 			if (isRespostaSucesso(responseEntity)) {
 
@@ -84,7 +86,9 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 					EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
 							responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, eventName);
+					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
+					
+					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 

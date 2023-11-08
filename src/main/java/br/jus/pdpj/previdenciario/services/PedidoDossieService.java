@@ -111,7 +111,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			predicates.add(predicateForAguardandoProcessamento);
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
-
+			
 			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
 		};
 	}
@@ -287,7 +287,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	}
 
 	@Transactional
-	public void publicarMessagemRabbitMQAtualizaStatusPedido(PedidoDossie pedidoDossie, EnvelopeResponse<?> dossie,
+	public void publicarMessagemRabbitMQAtualizaStatusPedido(PedidoDossie pedidoDossie, EnvelopeResponse<?> dossie, TribunalEnum tribunal,
 			String eventName) {
 
 		String routingKey = null;
@@ -298,15 +298,12 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			String json = mapper.writeValueAsString(dossie.getBody());
 			pedidoDossie.setJsonResponse(json);
 
-			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
-
 			StringBuffer payLoad = new StringBuffer("{ ");
-			// payLoad.append("\"url\": \"" + urlDownload + "\", ");
 			payLoad.append("\"numeroProcesso\": \"" + pedidoDossie.getNumeroProcesso() + "\", ");
 			payLoad.append("\"numeroProtocolo\": \"" + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + " ");
 			payLoad.append("} ");
 
-			routingKey = realizarNotificaoDossie(payLoad.toString(), eventName, pedidoDossie.getCpf(),
+			routingKey = realizarNotificaoDossie(payLoad.toString(), tribunal, eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
@@ -322,14 +319,17 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-	private String realizarNotificaoDossie(String payLoad, String eventName, String documentoIdentificacao,
+	private String realizarNotificaoDossie(String payLoad, TribunalEnum tribunal, String eventName, String documentoIdentificacao,
 			String numeroProcesso) {
 
 		try {
 
-			DomainEventMessage message = DomainEventMessageBuilder.instance("").withAppName(getAppName())
-					.withEventName(eventName).withAppVersion("1.0").withPayload(payLoad)
-					.withInstanciaTribunalAcao(TribunalEnum.CNJ, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
+			DomainEventMessage message = DomainEventMessageBuilder.instance("")
+					.withAppName(getAppName())
+					.withEventName(eventName)
+					.withAppVersion("1.0")
+					.withPayload(payLoad)
+					.withInstanciaTribunalAcao(tribunal, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
 					.withAutor(new PessoaSimples(UUID.randomUUID(), "previdenciario.userSystem",
 							new DocumentoIdentificacao("CPF", StringUtils.leftPad(documentoIdentificacao, 11, "0"))))
 					.withNivelSigiloEvento(NivelSigiloEnum.SIGILO_MEDIO).withNumeroUnicoProcesso(numeroProcesso)

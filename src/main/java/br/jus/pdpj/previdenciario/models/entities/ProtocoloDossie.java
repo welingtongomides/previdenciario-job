@@ -3,18 +3,7 @@ package br.jus.pdpj.previdenciario.models.entities;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
+import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -59,6 +48,9 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	@Column(name = "protocolo")
 	private String protocolo;
 
+	@Column(name = "protocolo_dataprev")
+	private String protocoloDataprev;
+
 	@Column(name = "status_dossie")
 	@Enumerated(EnumType.STRING)
 	private StatusDossieEnum statusDossie;
@@ -86,8 +78,6 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 	}
 
 	public ProtocoloDossie(ProtocoloTO protocoloTO) {
-		this.protocolo = protocoloTO.getProtocolo();
-		// this.dataSolicitacao = protocoloTO.getDataSolicitacao();
 		this.tipoDossie = TipoDossieEnum.valueOf(protocoloTO.getTipoDossie());
 		this.statusDossie = StatusDossieEnum.valueOf(protocoloTO.getStatusDossie());
 		this.parametro = protocoloTO.getParametro();
@@ -204,6 +194,14 @@ public class ProtocoloDossie extends BaseEntity<Long> implements Serializable {
 
 	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
 		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
+	}
+
+	public String getProtocoloDataprev() {
+		return protocoloDataprev;
+	}
+
+	public void setProtocoloDataprev(String protocoloDataprev) {
+		this.protocoloDataprev = protocoloDataprev;
 	}
 
 	@Override
