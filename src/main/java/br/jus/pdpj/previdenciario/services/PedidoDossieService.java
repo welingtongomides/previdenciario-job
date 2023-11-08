@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -14,8 +15,12 @@ import javax.validation.constraints.NotNull;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.codehaus.jettison.json.JSONObject;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.time.OffsetDateTime;
+
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
@@ -111,7 +116,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			predicates.add(predicateForAguardandoProcessamento);
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
-			
+
 			return builder.and(predicates.toArray(new Predicate[predicates.size()]));
 		};
 	}
@@ -287,8 +292,8 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	}
 
 	@Transactional
-	public void publicarMessagemRabbitMQAtualizaStatusPedido(PedidoDossie pedidoDossie, EnvelopeResponse<?> dossie, TribunalEnum tribunal,
-			String eventName) {
+	public void publicarMessagemRabbitMQAtualizaStatusPedido(PedidoDossie pedidoDossie, EnvelopeResponse<?> dossie,
+			TribunalEnum tribunal, String eventName) {
 
 		String routingKey = null;
 
@@ -298,12 +303,17 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			String json = mapper.writeValueAsString(dossie.getBody());
 			pedidoDossie.setJsonResponse(json);
 
-			StringBuffer payLoad = new StringBuffer("{ ");
-			payLoad.append("\"numeroProcesso\": \"" + pedidoDossie.getNumeroProcesso() + "\", ");
-			payLoad.append("\"numeroProtocolo\": \"" + pedidoDossie.getProtocoloDossieAtivo().getProtocolo() + " ");
-			payLoad.append("} ");
+			var payLoad = createPayload(pedidoDossie.getNumeroProcesso(),
+					pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
-			routingKey = realizarNotificaoDossie(payLoad.toString(), tribunal, eventName, pedidoDossie.getCpf(),
+			logger.info("Payload MessagemRabbitMQ: numeroProcesso '{}'", pedidoDossie.getNumeroProcesso());
+			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'",
+					pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			logger.info("Payload MessagemRabbitMQ: eventName: '{}'", eventName);
+			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
+			logger.info("Payload MessagemRabbitMQ: payload: {}", mapper.writeValueAsString(payLoad));
+
+			routingKey = realizarNotificaoDossie(payLoad, tribunal, eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
@@ -319,7 +329,21 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-	private String realizarNotificaoDossie(String payLoad, TribunalEnum tribunal, String eventName, String documentoIdentificacao,
+	 
+
+	protected static Map<String, Object> createPayload(String numeroProcesso, String protocolo) {
+		try {
+			var payload = Map.<String, Object>of("numeroProcesso", numeroProcesso, "numeroProtocolo", protocolo);
+
+			return payload;
+		} catch (Exception ignore) {
+			return Map.of();
+		}
+	}
+
+	private String realizarNotificaoDossie(Map<String, Object> payLoad, TribunalEnum tribunal, String eventName, String documentoIdentificacao,
+			// private String realizarNotificaoDossie(String payLoad, String eventName,
+			// String documentoIdentificacao,
 			String numeroProcesso) {
 
 		try {
@@ -355,7 +379,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			});
 		} catch (Exception e) {
 			e.printStackTrace();
-//              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
+//		              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
 		}
 	}
 

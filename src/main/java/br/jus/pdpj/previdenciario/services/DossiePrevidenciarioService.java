@@ -8,6 +8,9 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.previdenciario.utils.HashUtils;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,8 +76,15 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 			ignoreCertificates();
 
+            String protocoloAtivoDataprev =  pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev();
+            String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+
+            if (StringUtils.isNotBlank(protocoloAtivoDataprev)) {
+                protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev();
+            }
+
 			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
-					this.getBearerAccessToken(), pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev());
+					this.getBearerAccessToken(), protocolo);
 
 			if (isRespostaSucesso(responseEntity)) {
 
@@ -111,13 +121,16 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 	private void adicionarNovoProtocoloAoDossieTarefas(PedidoDossie pedidoDossie,
 			ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity) {
 
+        String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
 		pedidoDossieService.salvar(pedidoDossie, true);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
 		protocoloDossie.setTipoDossie(TipoDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getTipoDossie()));
-		protocoloDossie.setProtocolo(responseEntity.getBody().getCabecalho().getProtocolo());
+		protocoloDossie.setProtocolo(protocolo);
+        protocoloDossie.setProtocoloDataprev(responseEntity.getBody().getCabecalho().getProtocolo());
 		protocoloDossie.setActive(true);
 		protocoloDossie.setParametro(pedidoDossie.getCpf());
 		protocoloDossie.setCreation(new Date());

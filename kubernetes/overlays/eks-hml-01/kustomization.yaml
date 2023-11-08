@@ -6,10 +6,7 @@ resources:
 - configmaps.yaml
 
 # patches:
-# - target:
-    # kind: CronJob
-    # name: previdenciario-job
-  # patch: |-
+# - patch: |-
     # apiVersion: batch/v1
     # kind: CronJob
     # metadata:
