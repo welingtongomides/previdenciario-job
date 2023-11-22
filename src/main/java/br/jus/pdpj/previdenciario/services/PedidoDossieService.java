@@ -293,7 +293,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	@Transactional
 	public void publicarMessagemRabbitMQAtualizaStatusPedido(PedidoDossie pedidoDossie, EnvelopeResponse<?> dossie,
-			String eventName) {
+			TribunalEnum tribunal, String eventName) {
 
 		String routingKey = null;
 
@@ -303,22 +303,17 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			String json = mapper.writeValueAsString(dossie.getBody());
 			pedidoDossie.setJsonResponse(json);
 
-			// String urlDownload = armazenarDocumentoRepositorio(json, "application/json");
-
-			// String payLoad = createJsonMessage(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
-			var payLoad = createPayload(pedidoDossie.getNumeroProcesso(), pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
-
-
+			var payLoad = createPayload(pedidoDossie.getNumeroProcesso(),
+					pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 
 			logger.info("Payload MessagemRabbitMQ: numeroProcesso '{}'", pedidoDossie.getNumeroProcesso());
-			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'", pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
+			logger.info("Payload MessagemRabbitMQ: numeroProtocolo: '{}'",
+					pedidoDossie.getProtocoloDossieAtivo().getProtocolo());
 			logger.info("Payload MessagemRabbitMQ: eventName: '{}'", eventName);
 			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
 			logger.info("Payload MessagemRabbitMQ: payload: {}", mapper.writeValueAsString(payLoad));
 
-
-
-			routingKey = realizarNotificaoDossie(payLoad, eventName, pedidoDossie.getCpf(),
+			routingKey = realizarNotificaoDossie(payLoad, tribunal, eventName, pedidoDossie.getCpf(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
@@ -334,42 +329,31 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-/*
-    protected static String createJsonMessage(String numeroProcesso, String protocolo) {
-        try {
-            JSONObject json = new JSONObject();
-            json.put("numeroProcesso", numeroProcesso);
-            json.put("numeroProtocolo", protocolo);
-            return json.toString(4);
-        } catch (Exception e) {
-        }
-        return null;
-    }
-*/
+	 
 
 	protected static Map<String, Object> createPayload(String numeroProcesso, String protocolo) {
 		try {
-			var payload = Map.<String, Object>of(
-			"numeroProcesso", numeroProcesso,
-			"numeroProtocolo", protocolo
-			);
+			var payload = Map.<String, Object>of("numeroProcesso", numeroProcesso, "numeroProtocolo", protocolo);
 
 			return payload;
-		} catch (Exception ignore)	 {
+		} catch (Exception ignore) {
 			return Map.of();
 		}
 	}
 
-	private String realizarNotificaoDossie(Map<String, Object> payLoad, String eventName, String documentoIdentificacao,
-	// private String realizarNotificaoDossie(String payLoad, String eventName, String documentoIdentificacao,
+	private String realizarNotificaoDossie(Map<String, Object> payLoad, TribunalEnum tribunal, String eventName, String documentoIdentificacao,
+			// private String realizarNotificaoDossie(String payLoad, String eventName,
+			// String documentoIdentificacao,
 			String numeroProcesso) {
 
 		try {
 
 			DomainEventMessage message = DomainEventMessageBuilder.instance("")
 					.withAppName(getAppName())
-					.withEventName(eventName).withAppVersion("1.0").withPayload(payLoad)
-					.withInstanciaTribunalAcao(TribunalEnum.CNJ, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
+					.withEventName(eventName)
+					.withAppVersion("1.0")
+					.withPayload(payLoad)
+					.withInstanciaTribunalAcao(tribunal, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
 					.withAutor(new PessoaSimples(UUID.randomUUID(), "previdenciario.userSystem",
 							new DocumentoIdentificacao("CPF", StringUtils.leftPad(documentoIdentificacao, 11, "0"))))
 					.withNivelSigiloEvento(NivelSigiloEnum.SIGILO_MEDIO).withNumeroUnicoProcesso(numeroProcesso)
@@ -395,7 +379,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			});
 		} catch (Exception e) {
 			e.printStackTrace();
-//              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
+//		              throw new ErroInternoException("Erro ao tentar converter a mensagem em uma String em formato JSON. Mensagem do erro: "+e.getMessage(), e);
 		}
 	}
 

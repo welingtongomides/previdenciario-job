@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import javax.persistence.CascadeType;
@@ -90,7 +91,17 @@ public class PedidoDossie implements Serializable {
 	@Column(name = "numero_processo")
 	private String numeroProcesso;
 
-	
+	@Column(name = "client_id")
+	@JsonIgnore
+	private String clientId;
+
+	public String getClientId() {
+		return clientId;
+	}
+
+	public void setClientId(String clientId) {
+		this.clientId = clientId;
+	}
 //	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
 //	@JoinColumn(name = "pedido_dossie_id")
 //	@JsonManagedReference
@@ -225,11 +236,31 @@ public class PedidoDossie implements Serializable {
 
 
 	public ProtocoloDossie getProtocoloDossieAtivo() {
-		if (this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true).count() == 1) {
+
+		long totalProtocolos = this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true).count();
+
+		if (totalProtocolos == 1) {
 			return this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true)
 					.collect(Collectors.toList()).get(0);
+
+		} else if (totalProtocolos > 1) {
+
+			return setActiveForLastProtocoloAndReturn(this.getProtocolos());
+
 		}
 		return null;
+	}
+
+	private ProtocoloDossie setActiveForLastProtocoloAndReturn(List<ProtocoloDossie> protocolos) {
+
+		protocolos.stream().forEach(pd -> pd.setActive(false));
+
+		Optional<ProtocoloDossie> protocoloDossieOptional =
+				this.getProtocolos().stream().reduce(  (p1 ,p2 ) -> p1.getId() > p2.getId() ? p1 : p2);
+
+		protocoloDossieOptional.get().setActive(true);
+
+		return protocoloDossieOptional.get();
 	}
 
 	public String getRoutingKey() {

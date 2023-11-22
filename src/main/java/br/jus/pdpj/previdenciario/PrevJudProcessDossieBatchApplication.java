@@ -75,7 +75,7 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 				.start(stepProcessMedicalFile())
 				.next(stepProcessSocialSecurity()).build();
 	}
-
+	
 	@Bean
 	public Step stepProcessMedicalFile() {
 		return stepBuilderFactory.get("stepProcessMedicalFile").tasklet(new Tasklet() {
