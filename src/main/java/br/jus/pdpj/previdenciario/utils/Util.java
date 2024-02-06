@@ -144,9 +144,8 @@ public final class Util {
 				}
 
 			} catch (JSONException e) {
-				e.printStackTrace();
+				//e.printStackTrace();
 			}
-
 		}
 		return message;
 	}

@@ -58,6 +58,7 @@ public class DossieMedicoService extends PedidoDossieService {
 
 		recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
 			try {
+				//System.out.println(pedidoDossie.getId());
 				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -107,7 +108,7 @@ public class DossieMedicoService extends PedidoDossieService {
 			}
 
 		} catch (FeignServerException e) {
-			e.printStackTrace();
+			e.printStackTrace();			
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
 			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",

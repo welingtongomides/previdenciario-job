@@ -1,10 +1,11 @@
 package br.jus.pdpj.previdenciario.services;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -15,12 +16,8 @@ import javax.validation.constraints.NotNull;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.codehaus.jettison.json.JSONObject;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.time.OffsetDateTime;
-
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
@@ -180,37 +177,32 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	@Transactional
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
 
-		String json = Util.stringToJsonString(e.getMessage());
+		try {
+			
+			ProtocoloDossie novoProtocolo = new ProtocoloDossie();
+			BeanUtils.copyProperties(novoProtocolo, pedidoDossie.getProtocoloDossieAtivo());
+			System.out.println(novoProtocolo.getId());
+			novoProtocolo.setId(null);
+			novoProtocolo.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
 
-		/*
-		 * Captura atual status do dossie para persistir na base para futura consultas
-		 */
-		StatusDossieEnum statusDossie = pedidoDossie.getProtocoloDossieAtivo().getStatusDossie();
+			// INVALIDA protocolo ativo
+			pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+			repository.save(pedidoDossie);
 
-		pedidoDossie.getProtocoloDossieAtivo();
-		pedidoDossie.setJsonResponse(json);
-		pedidoDossie.setErrorChamada(true);
+			pedidoDossie.setJsonResponse(Util.stringToJsonString(e.getMessage()));
+			pedidoDossie.setErrorChamada(true);
 
-		/*
-		 * Seta protocolos ativos como inativo atualizando seu status para
-		 * PROCESADO_COM_ERROR_PDPJ
-		 */
-		pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
-			protocoloDossie.setActive(false);
-			protocoloDossie.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
-		});
+			novoProtocolo.setActive(true);
+			novoProtocolo.setCreation(new Date());
+			
+			pedidoDossie.addProtocoloDossie(novoProtocolo);
 
-		/*
-		 * Cria novo protocolo com base no protocolo ativo e persiste na base com o
-		 * status antes do retorno da Exception.
-		 */
-		ProtocoloDossie protocoloDossie = pedidoDossie.getProtocoloDossieAtivo();
-		protocoloDossie.setStatusDossie(statusDossie);
-		protocoloDossie.setActive(true);
-		protocoloDossie.setCreation(new Date());
-		pedidoDossie.addProtocoloDossie(protocoloDossie);
-
-		repository.save(pedidoDossie);
+			this.save(pedidoDossie, true);
+			
+		} catch (IllegalAccessException | InvocationTargetException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 
 	}
 
@@ -328,8 +320,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		}
 
 	}
-
-	 
 
 	protected static Map<String, Object> createPayload(String numeroProcesso, String protocolo) {
 		try {
