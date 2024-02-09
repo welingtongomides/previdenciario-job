@@ -41,9 +41,6 @@ public class DossieMedicoService extends PedidoDossieService {
 	private static final Logger logger = LoggerFactory.getLogger(DossieMedicoService.class);
 
 	@Autowired
-	private PedidoDossieService pedidoDossieService;
-
-	@Autowired
 	private IDossieMedicoApi api;
 
 	@Value("${pdpj.eventName.prevjud-dossie-medico-v1}")
@@ -62,7 +59,7 @@ public class DossieMedicoService extends PedidoDossieService {
 				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
 				e.printStackTrace();
-				pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+				salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
 		});		
 	}
@@ -95,7 +92,7 @@ public class DossieMedicoService extends PedidoDossieService {
 
 					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());					
 										
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+					publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
 					return;
 
@@ -122,7 +119,7 @@ public class DossieMedicoService extends PedidoDossieService {
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-		pedidoDossieService.salvar(pedidoDossie, false);
+		salvar(pedidoDossie, false);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
@@ -136,7 +133,7 @@ public class DossieMedicoService extends PedidoDossieService {
 		protocoloDossie.setStatusDossie(StatusDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getStatus()));
 		pedidoDossie.addProtocoloDossie(protocoloDossie);
 
-		pedidoDossieService.salvar(pedidoDossie, false);
+		salvar(pedidoDossie, true);
 
 	}
 
