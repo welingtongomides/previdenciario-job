@@ -8,8 +8,6 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
-import br.jus.pdpj.previdenciario.utils.HashUtils;
-import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,9 +39,6 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 	private static final Logger logger = LoggerFactory.getLogger(DossiePrevidenciarioService.class);
 
 	@Autowired
-	private PedidoDossieService pedidoDossieService;
-
-	@Autowired
 	private IDossiePrevidenciarioApi api;
 
 	@Value("${pdpj.eventName.prevjud-dossie-previdenciario-v1}")
@@ -62,7 +57,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 				taferasAgendadasPrevidenciario(pedidoDossie);
 			} catch (Exception e) {
 				e.printStackTrace();
-				pedidoDossieService.salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+				salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
 
 		});
@@ -98,7 +93,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
 					
-					pedidoDossieService.publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+					publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 
@@ -124,7 +119,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-		pedidoDossieService.salvar(pedidoDossie, true);
+		salvar(pedidoDossie, false);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
@@ -139,7 +134,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 		protocoloDossie.setStatusDossie(StatusDossieEnum.valueOf(responseEntity.getBody().getCabecalho().getStatus()));
 		pedidoDossie.addProtocoloDossie(protocoloDossie);
 
-		pedidoDossieService.salvar(pedidoDossie, true);
+		salvar(pedidoDossie, true);
 
 	}
 
