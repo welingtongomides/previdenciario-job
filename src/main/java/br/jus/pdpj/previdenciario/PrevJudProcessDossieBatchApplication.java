@@ -73,7 +73,7 @@ public class PrevJudProcessDossieBatchApplication extends DefaultBatchConfigurer
 	public Job jobDossierRequest() {
 		return this.jobBuilderFactory.get("medicalFile")
 				.start(stepProcessMedicalFile())
-				// .next(stepProcessSocialSecurity())
+				.next(stepProcessSocialSecurity())
 				.build();
 	}
 	
