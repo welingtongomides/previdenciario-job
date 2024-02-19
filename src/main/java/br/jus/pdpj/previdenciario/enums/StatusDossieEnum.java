@@ -25,7 +25,8 @@ public enum StatusDossieEnum {
 	PROCESSADO_BENEFICIO_NAO_ENCONTRADO(15, "Processado benefício não encontrado"),
 	PROCESSADO_CREDITO_NAO_ENCONTRADO(16, "Processado crédito não encontrado"),
 	ERROR_AO_RECEBER_PEDIDO_PDPJ(17, "Erro ao receber pedido pelo PDPJ"),
-
+	
+	PROCESSAMENTO_COM_FALHA_NA_DATAPREV_ENVIE_UMA_NOVA_REQUISICAO(18, "Processamento com falha na DataPrev, envie uma nova Requisição."),
 
 	// SUMPRIMIR ESSES - COLOCAR NA FILA DE RETENTATIVA
 	ERROR(99, "Error");
