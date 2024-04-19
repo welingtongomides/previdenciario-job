@@ -53,9 +53,11 @@ public class DossieMedicoService extends PedidoDossieService {
 				c -> c.equals(StatusDossieEnum.AGUARDANDO_PROCESSAMENTO) || c.equals(StatusDossieEnum.PROCESSANDO))
 				.collect(Collectors.toList());
 
-		recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO).forEach(pedidoDossie -> {
+        List<PedidoDossie> listaDossies = recuperarPedidosDossie(Boolean.TRUE, statusDossies, TipoDossieEnum.MEDICO);
+
+		listaDossies.forEach(pedidoDossie -> {
 			try {
-				//System.out.println(pedidoDossie.getId());
+                logger.info("JOB para pedidos AGUARDANDO_PROCESSAMENTO ou PROCESSANDO com total de {} ", listaDossies!=null?listaDossies.size():0);
 				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -67,16 +69,20 @@ public class DossieMedicoService extends PedidoDossieService {
 	public void taferasAgendadasMedico(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
+        String protocolo = null;
+
 		try {
 
 			ignoreCertificates();
 
             String protocoloAtivoDataprev =  pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev();
-            String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+            protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
             if (StringUtils.isNotBlank(protocoloAtivoDataprev)) {
                 protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev();
             }
+
+            logger.info("Iniciando consulta do protocolo {} ", protocolo);
 
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
 					this.getBearerAccessToken(), protocolo);
@@ -84,6 +90,8 @@ public class DossieMedicoService extends PedidoDossieService {
 			if (isRespostaSucesso(responseEntity)) {
 
 				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+
+                    logger.info("A consulta do protocolo {} retornou {} e será finalizado", protocolo, responseEntity.getBody().getCabecalho().getStatus());
 
 					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
 
@@ -98,17 +106,22 @@ public class DossieMedicoService extends PedidoDossieService {
 
 				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 
+                    logger.info("A consulta do protocolo {} retornou {}", protocolo, responseEntity.getBody().getCabecalho().getStatus());
+
 					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
 
-				}
+				} else {
+                    logger.info("A consulta do protocolo {} não houve alteração no seu status {} e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
+                }
 
 			}
 
 		} catch (FeignServerException e) {
+            logger.info("Ocorreu um problema com a consulta do protocolo {}.", protocolo);
 			e.printStackTrace();			
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
-			throw new BusinessException(e.getResponseBodyAsString() + " Detail MSG [ " + e.getMessage() + " ]",
+			throw new BusinessException(e.getResponseBodyAsString() + " Protocolo[]"+protocolo+" Detail MSG [ " + e.getMessage() + " ]",
 					e.getRawStatusCode());
 		}
 	}

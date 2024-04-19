@@ -110,7 +110,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 					adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
 
 				} else {
-                    logger.info("A consulta do protocolo {} não houve alteração no seu status e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
+                    logger.info("A consulta do protocolo {} não houve alteração no seu status {} e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
                 }
 
 			}
@@ -122,7 +122,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 		} catch (HttpClientErrorException | HttpServerErrorException e) {
 			e.printStackTrace();
-			throw new BusinessException(e.getResponseBodyAsString() + " Protocolo[]"+protocolo+"Detail MSG [ " + e.getMessage() + " ]",
+			throw new BusinessException(e.getResponseBodyAsString() + " Protocolo[]"+protocolo+" Detail MSG [ " + e.getMessage() + " ]",
 					e.getRawStatusCode());
 		}
 	}
