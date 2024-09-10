@@ -2,6 +2,7 @@ package br.jus.pdpj.previdenciario.enums;
 
 public enum StatusDossieEnum {
 
+	PEDIDO_RECEPCIONADO(0, "Pedido Recepcionado"),
 	AGUARDANDO_PROCESSAMENTO(1, "Aguardando Processamento"), 
 	PROCESSADO_COM_SUCESSO(2, "Processado com Sucesso"),
 	PROCESSADO_COM_ERROR(3, "Processado com Error"), 
@@ -27,6 +28,7 @@ public enum StatusDossieEnum {
 	ERROR_AO_RECEBER_PEDIDO_PDPJ(17, "Erro ao receber pedido pelo PDPJ"),
 	
 	PROCESSAMENTO_COM_FALHA_NA_DATAPREV_ENVIE_UMA_NOVA_REQUISICAO(18, "Processamento com falha na DataPrev, envie uma nova Requisição."),
+	PROCESSADO_LAUDOS_SABI_NAO_ENCONTRADO(19, "Processado Laudos SABI não encontrado"),
 
 	// SUMPRIMIR ESSES - COLOCAR NA FILA DE RETENTATIVA
 	ERROR(99, "Error");
