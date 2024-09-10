@@ -8,18 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
+import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -33,294 +22,318 @@ import br.jus.pdpj.previdenciario.enums.TipoRequisicaoEnum;
 @Table(name = PedidoDossie.TABLE_NAME, schema = "previdenciario")
 public class PedidoDossie implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	public static final String TABLE_NAME = "pedido_dossie";
+    private static final long serialVersionUID = 1L;
+    public static final String TABLE_NAME = "pedido_dossie";
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
-	@SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_" + TABLE_NAME, schema = "previdenciario", allocationSize = 1)
-	@JsonIgnore
-	@Column(name = "id")
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "gen_" + TABLE_NAME)
+    @SequenceGenerator(name = "gen_" + TABLE_NAME, sequenceName = "sq_" + TABLE_NAME, schema = "previdenciario", allocationSize = 1)
+    @JsonIgnore
+    @Column(name = "id")
+    private Long id;
 
-	@NotNull
-	@Column(name = "cpf", nullable = false)
-	private String cpf;
+    @NotNull
+    @Column(name = "cpf", nullable = false)
+    private String cpf;
 
-	@NotNull
-	@Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
-	private String xPdpjCpfUsuarioOperado;
-	
-	@Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
-	private String xPdpjCpfUsuarioAutenticado;
+    @NotNull
+    @Column(name = "xPdpjCpfUsuarioOperado", nullable = false)
+    private String xPdpjCpfUsuarioOperado;
 
-	@NotNull
-	@Column(name = "data_criacao", nullable = false)
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
-	private Date dataCriacao;
+    @Column(name = "xPdpjCpfUsuarioAutenticado", nullable = true)
+    private String xPdpjCpfUsuarioAutenticado;
 
-	@NotNull
-	@Column(name = "ativo")
-	@JsonIgnore
-	private Boolean ativo;
+    @NotNull
+    @Column(name = "data_criacao", nullable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+    private Date dataCriacao;
 
-	@Column(name = "tipo")
-	@Enumerated(EnumType.STRING)
-	private TipoDossieEnum tipo;
+    @NotNull
+    @Column(name = "ativo")
+    @JsonIgnore
+    private Boolean ativo;
 
-	@NotNull
-	@Column(name = "tipo_requisicao")
-	@Enumerated(EnumType.STRING)
-	private TipoRequisicaoEnum tipoRequisicao;
+    @Column(name = "tipo")
+    @Enumerated(EnumType.STRING)
+    private TipoDossieEnum tipo;
 
-	@Column(name = "json_reponse")
-	private String jsonResponse;
+    @NotNull
+    @Column(name = "tipo_requisicao")
+    @Enumerated(EnumType.STRING)
+    private TipoRequisicaoEnum tipoRequisicao;
 
-	@Column(name = "erro_chamada")
-	@JsonIgnore
-	private Boolean errorChamada;
+    @Transient
+    private String jsonResponse;
 
-	@Column(name = "data_entrega")
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
-	private Date dataEntregaResposta;
+    @Column(name = "erro_chamada")
+    @JsonIgnore
+    private Boolean errorChamada;
 
-	@Column(name = "routing_key")
-	private String routingKey;
+    @Column(name = "data_entrega")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+    private Date dataEntregaResposta;
 
-	@NotNull
-	@Column(name = "numero_processo")
-	private String numeroProcesso;
+    @Column(name = "routing_key")
+    private String routingKey;
 
-	@Column(name = "client_id")
-	@JsonIgnore
-	private String clientId;
+    @NotNull
+    @Column(name = "numero_processo")
+    private String numeroProcesso;
 
-	public String getClientId() {
-		return clientId;
-	}
+    @Column(name = "client_id")
+    @JsonIgnore
+    private String clientId;
 
-	public void setClientId(String clientId) {
-		this.clientId = clientId;
-	}
+    @Column(name = "real_ip")
+    @JsonIgnore
+    private String realIp;
+
+    @Column(name = "nivel_pep")
+    @JsonIgnore
+    private String nivelPep;
+
+    public String getRealIp() {
+        return realIp;
+    }
+
+    public void setRealIp(String realIp) {
+        this.realIp = realIp;
+    }
+
+    public String getNivelPep() {
+        return nivelPep;
+    }
+
+    public void setNivelPep(String nivelPep) {
+        this.nivelPep = nivelPep;
+    }
+
+    public String getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(String clientId) {
+        this.clientId = clientId;
+    }
 //	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
 //	@JoinColumn(name = "pedido_dossie_id")
 //	@JsonManagedReference
-	
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY,mappedBy="pedidoDossie")
-	@JsonManagedReference
-	private List<ProtocoloDossie> protocolos;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY,mappedBy="pedidoDossie")
+    @JsonManagedReference
+    private List<ProtocoloDossie> protocolos;
 
 
-	public PedidoDossie() {
-		super();
-	}
+    public PedidoDossie() {
+        super();
+    }
 
-	public PedidoDossie(Long id, @NotNull String cpf, @NotNull String xPdpjCpfUsuarioOperado, @NotNull Date dataCriacao,
-			@NotNull Boolean ativo, TipoDossieEnum tipo, @NotNull TipoRequisicaoEnum tipoRequisicao,
-			String jsonResponse, Boolean errorChamada, Date dataEntregaResposta, List<ProtocoloDossie> protocolos,
-			String routingKey, @NotNull String numeroProcesso) {
-		super();
-		this.id = id;
-		this.cpf = cpf;
-		this.xPdpjCpfUsuarioOperado = xPdpjCpfUsuarioOperado;
-		this.dataCriacao = dataCriacao;
-		this.ativo = ativo;
-		this.tipo = tipo;
-		this.tipoRequisicao = tipoRequisicao;
-		this.jsonResponse = jsonResponse;
-		this.errorChamada = errorChamada;
-		this.dataEntregaResposta = dataEntregaResposta;
-		this.protocolos = protocolos;
-		this.routingKey = routingKey;
-		this.numeroProcesso = numeroProcesso;
-	}
+    public PedidoDossie(Long id, @NotNull String cpf, @NotNull String xPdpjCpfUsuarioOperado, @NotNull Date dataCriacao,
+                        @NotNull Boolean ativo, TipoDossieEnum tipo, @NotNull TipoRequisicaoEnum tipoRequisicao,
+                        String jsonResponse, Boolean errorChamada, Date dataEntregaResposta, List<ProtocoloDossie> protocolos,
+                        String routingKey, @NotNull String numeroProcesso) {
+        super();
+        this.id = id;
+        this.cpf = cpf;
+        this.xPdpjCpfUsuarioOperado = xPdpjCpfUsuarioOperado;
+        this.dataCriacao = dataCriacao;
+        this.ativo = ativo;
+        this.tipo = tipo;
+        this.tipoRequisicao = tipoRequisicao;
+        this.jsonResponse = jsonResponse;
+        this.errorChamada = errorChamada;
+        this.dataEntregaResposta = dataEntregaResposta;
+        this.protocolos = protocolos;
+        this.routingKey = routingKey;
+        this.numeroProcesso = numeroProcesso;
+    }
 
-	public Long getId() {
-		return id;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getCpf() {
-		return cpf;
-	}
+    public String getCpf() {
+        return cpf;
+    }
 
-	public void setCpf(String cpf) {
-		this.cpf = cpf;
-	}
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
 
-	public String getxPdpjCpfUsuarioOperado() {
-		return xPdpjCpfUsuarioOperado;
-	}
+    public String getxPdpjCpfUsuarioOperado() {
+        return xPdpjCpfUsuarioOperado;
+    }
 
-	public void setxPdpjCpfUsuarioOperado(String xPdpjCpfUsuarioOperado) {
-		this.xPdpjCpfUsuarioOperado = xPdpjCpfUsuarioOperado;
-	}
+    public void setxPdpjCpfUsuarioOperado(String xPdpjCpfUsuarioOperado) {
+        this.xPdpjCpfUsuarioOperado = xPdpjCpfUsuarioOperado;
+    }
 
-	public Date getDataCriacao() {
-		return dataCriacao;
-	}
+    public Date getDataCriacao() {
+        return dataCriacao;
+    }
 
-	public void setDataCriacao(Date dataCriacao) {
-		this.dataCriacao = dataCriacao;
-	}
+    public void setDataCriacao(Date dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
 
-	public Boolean getAtivo() {
-		return ativo;
-	}
+    public Boolean getAtivo() {
+        return ativo;
+    }
 
-	public void setAtivo(Boolean ativo) {
-		this.ativo = ativo;
-	}
+    public void setAtivo(Boolean ativo) {
+        this.ativo = ativo;
+    }
 
-	public Boolean getErrorChamada() {
-		return errorChamada;
-	}
+    public Boolean getErrorChamada() {
+        return errorChamada;
+    }
 
-	public void setErrorChamada(Boolean errorChamada) {
-		this.errorChamada = errorChamada;
-	}
+    public void setErrorChamada(Boolean errorChamada) {
+        this.errorChamada = errorChamada;
+    }
 
-	public TipoDossieEnum getTipo() {
-		return tipo;
-	}
+    public TipoDossieEnum getTipo() {
+        return tipo;
+    }
 
-	public void setTipo(TipoDossieEnum tipo) {
-		this.tipo = tipo;
-	}
+    public void setTipo(TipoDossieEnum tipo) {
+        this.tipo = tipo;
+    }
 
-	public TipoRequisicaoEnum getTipoRequisicao() {
-		return tipoRequisicao;
-	}
+    public TipoRequisicaoEnum getTipoRequisicao() {
+        return tipoRequisicao;
+    }
 
-	public void setTipoRequisicao(TipoRequisicaoEnum tipoRequisicao) {
-		this.tipoRequisicao = tipoRequisicao;
-	}
+    public void setTipoRequisicao(TipoRequisicaoEnum tipoRequisicao) {
+        this.tipoRequisicao = tipoRequisicao;
+    }
 
-	public String getJsonResponse() {
-		return jsonResponse;
-	}
+    public String getJsonResponse() {
+        return jsonResponse;
+    }
 
-	public void setJsonResponse(String jsonResponse) {
-		this.jsonResponse = jsonResponse;
-	}
+    public void setJsonResponse(String jsonResponse) {
+        this.jsonResponse = jsonResponse;
+    }
 
-	public Date getDataEntregaResposta() {
-		return dataEntregaResposta;
-	}
+    public Date getDataEntregaResposta() {
+        return dataEntregaResposta;
+    }
 
-	public void setDataEntregaResposta(Date dataEntregaResposta) {
-		this.dataEntregaResposta = dataEntregaResposta;
-	}
+    public void setDataEntregaResposta(Date dataEntregaResposta) {
+        this.dataEntregaResposta = dataEntregaResposta;
+    }
 
-	public List<ProtocoloDossie> getProtocolos() {
-		if (protocolos == null) {
-			protocolos = new ArrayList<ProtocoloDossie>();
-		}
-		return protocolos;
-	}
+    public List<ProtocoloDossie> getProtocolos() {
+        if (protocolos == null) {
+            protocolos = new ArrayList<ProtocoloDossie>();
+        }
+        return protocolos;
+    }
 
-	public void setProtocolos(List<ProtocoloDossie> protocolos) {
-		this.protocolos = protocolos;
-	}
+    public void setProtocolos(List<ProtocoloDossie> protocolos) {
+        this.protocolos = protocolos;
+    }
 
-	public void addProtocoloDossie(ProtocoloDossie protocoloDossie) {
-		if (protocolos == null) {
-			protocolos = new ArrayList<ProtocoloDossie>();
-		}
-		protocoloDossie.setPedidoDossie(this);
-		protocolos.add(protocoloDossie);
-	}
+    public void addProtocoloDossie(ProtocoloDossie protocoloDossie) {
+        if (protocolos == null) {
+            protocolos = new ArrayList<ProtocoloDossie>();
+        }
+        protocoloDossie.setPedidoDossie(this);
+        protocolos.add(protocoloDossie);
+    }
 
 
-	public ProtocoloDossie getProtocoloDossieAtivo() {
+    public ProtocoloDossie getProtocoloDossieAtivo() {
 
-		long totalProtocolos = this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true).count();
+        long totalProtocolos = this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true).count();
 
-		if (totalProtocolos == 1) {
-			return this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true)
-					.collect(Collectors.toList()).get(0);
+        if (totalProtocolos == 1) {
+            return this.getProtocolos().stream().distinct().filter(pd -> pd.getActive() == true)
+                .collect(Collectors.toList()).get(0);
 
-		} else if (totalProtocolos > 1) {
+        } else if (totalProtocolos > 1) {
 
-			return setActiveForLastProtocoloAndReturn(this.getProtocolos());
+            return setActiveForLastProtocoloAndReturn(this.getProtocolos());
 
-		}
-		return null;
-	}
+        }
+        return null;
+    }
 
-	private ProtocoloDossie setActiveForLastProtocoloAndReturn(List<ProtocoloDossie> protocolos) {
+    private ProtocoloDossie setActiveForLastProtocoloAndReturn(List<ProtocoloDossie> protocolos) {
 
-		protocolos.stream().forEach(pd -> pd.setActive(false));
+        protocolos.stream().forEach(pd -> pd.setActive(false));
 
-		Optional<ProtocoloDossie> protocoloDossieOptional =
-				this.getProtocolos().stream().reduce(  (p1 ,p2 ) -> p1.getId() > p2.getId() ? p1 : p2);
+        Optional<ProtocoloDossie> protocoloDossieOptional =
+            this.getProtocolos().stream().reduce(  (p1 ,p2 ) -> p1.getId() > p2.getId() ? p1 : p2);
 
-		protocoloDossieOptional.get().setActive(true);
+        protocoloDossieOptional.get().setActive(true);
 
-		return protocoloDossieOptional.get();
-	}
+        return protocoloDossieOptional.get();
+    }
 
-	public String getRoutingKey() {
-		return routingKey;
-	}
+    public String getRoutingKey() {
+        return routingKey;
+    }
 
-	public void setRoutingKey(String routingKey) {
-		this.routingKey = routingKey;
-	}
+    public void setRoutingKey(String routingKey) {
+        this.routingKey = routingKey;
+    }
 
-	public String getNumeroProcesso() {
-		return numeroProcesso;
-	}
+    public String getNumeroProcesso() {
+        return numeroProcesso;
+    }
 
-	public void setNumeroProcesso(String numeroProcesso) {
-		this.numeroProcesso = numeroProcesso;
-	}
+    public void setNumeroProcesso(String numeroProcesso) {
+        this.numeroProcesso = numeroProcesso;
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(ativo, cpf, dataCriacao, dataEntregaResposta, errorChamada, id, jsonResponse, protocolos,
-				routingKey, tipo, tipoRequisicao, xPdpjCpfUsuarioOperado);
-	}
+    @Override
+    public int hashCode() {
+        return Objects.hash(ativo, cpf, dataCriacao, dataEntregaResposta, errorChamada, id, jsonResponse, protocolos,
+            routingKey, tipo, tipoRequisicao, xPdpjCpfUsuarioOperado);
+    }
 
-	
-	
-	public String getxPdpjCpfUsuarioAutenticado() {
-		return xPdpjCpfUsuarioAutenticado;
-	}
 
-	public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
-		this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
-	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		PedidoDossie other = (PedidoDossie) obj;
-		return Objects.equals(ativo, other.ativo) && Objects.equals(cpf, other.cpf)
-				&& Objects.equals(dataCriacao, other.dataCriacao)
-				&& Objects.equals(dataEntregaResposta, other.dataEntregaResposta)
-				&& Objects.equals(errorChamada, other.errorChamada) && Objects.equals(id, other.id)
-				&& Objects.equals(jsonResponse, other.jsonResponse) && Objects.equals(protocolos, other.protocolos)
-				&& Objects.equals(routingKey, other.routingKey) && tipo == other.tipo
-				&& tipoRequisicao == other.tipoRequisicao
-				&& Objects.equals(xPdpjCpfUsuarioOperado, other.xPdpjCpfUsuarioOperado);
-	}
+    public String getxPdpjCpfUsuarioAutenticado() {
+        return xPdpjCpfUsuarioAutenticado;
+    }
 
-	@Override
-	public String toString() {
-		return "PedidoDossie [id=" + id + ", cpf=" + cpf + ", xPdpjCpfUsuarioOperado=" + xPdpjCpfUsuarioOperado
-				+ ", dataCriacao=" + dataCriacao + ", ativo=" + ativo + ", tipo=" + tipo + ", tipoRequisicao="
-				+ tipoRequisicao + ", jsonResponse=" + jsonResponse + ", errorChamada=" + errorChamada
-				+ ", dataEntregaResposta=" + dataEntregaResposta + ", routingKey=" + routingKey + ", protocolos="
-				+ protocolos + "]";
-	}
+    public void setxPdpjCpfUsuarioAutenticado(String xPdpjCpfUsuarioAutenticado) {
+        this.xPdpjCpfUsuarioAutenticado = xPdpjCpfUsuarioAutenticado;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        PedidoDossie other = (PedidoDossie) obj;
+        return Objects.equals(ativo, other.ativo) && Objects.equals(cpf, other.cpf)
+            && Objects.equals(dataCriacao, other.dataCriacao)
+            && Objects.equals(dataEntregaResposta, other.dataEntregaResposta)
+            && Objects.equals(errorChamada, other.errorChamada) && Objects.equals(id, other.id)
+            && Objects.equals(jsonResponse, other.jsonResponse) && Objects.equals(protocolos, other.protocolos)
+            && Objects.equals(routingKey, other.routingKey) && tipo == other.tipo
+            && tipoRequisicao == other.tipoRequisicao
+            && Objects.equals(xPdpjCpfUsuarioOperado, other.xPdpjCpfUsuarioOperado);
+    }
+
+    @Override
+    public String toString() {
+        return "PedidoDossie [id=" + id + ", cpf=" + cpf + ", xPdpjCpfUsuarioOperado=" + xPdpjCpfUsuarioOperado
+            + ", dataCriacao=" + dataCriacao + ", ativo=" + ativo + ", tipo=" + tipo + ", tipoRequisicao="
+            + tipoRequisicao + ", jsonResponse=" + jsonResponse + ", errorChamada=" + errorChamada
+            + ", dataEntregaResposta=" + dataEntregaResposta + ", routingKey=" + routingKey + ", protocolos="
+            + protocolos + "]";
+    }
 
 }
