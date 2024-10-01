@@ -43,7 +43,8 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 	@Value("${pdpj.eventName.prevjud-dossie-previdenciario-v1}")
 	private String eventName;
-	
+
+
 	@Transactional
 	public void process() {
 
@@ -141,7 +142,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-		salvar(pedidoDossie, false);
+		salvar(pedidoDossie, true);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
