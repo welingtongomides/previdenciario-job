@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
 import br.jus.pdpj.previdenciario.utils.HashUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -46,7 +47,11 @@ public class DossieMedicoService extends PedidoDossieService {
 	@Value("${pdpj.eventName.prevjud-dossie-medico-v1}")
 	private String eventName;
 
-	@Transactional
+    @Autowired
+    private PedidoDossieRepository repository;
+
+
+    @Transactional
 	public void process() {
 
 		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
