@@ -119,7 +119,7 @@ public class DossieMedicoService extends PedidoDossieService {
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
 		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-		salvar(pedidoDossie, false);
+		salvar(pedidoDossie, true);
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());
