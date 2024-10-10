@@ -26,6 +26,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.convert.QueryByExamplePredicateBuilder;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -175,7 +176,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-	@Transactional
+    @org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
 
 		try {
@@ -188,7 +189,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 			// INVALIDA protocolo ativo
 			pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-			repository.save(pedidoDossie);
+			repository.saveAndFlush(pedidoDossie);
 
 			pedidoDossie.setJsonResponse(Util.stringToJsonString(e.getMessage()));
 			pedidoDossie.setErrorChamada(true);
