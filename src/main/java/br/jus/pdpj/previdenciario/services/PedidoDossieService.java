@@ -208,7 +208,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-    @Transactional
+    @org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {
 			repository.saveAndFlush(pedidoDossie);
