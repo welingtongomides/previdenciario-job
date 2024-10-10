@@ -82,28 +82,34 @@ public class DossieMedicoService extends PedidoDossieService {
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
 					this.getBearerAccessToken(), protocolo);
 
-			if (isRespostaSucesso(responseEntity)) {
+            if (isRespostaSucesso(responseEntity)) {
 
-				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+                if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
 
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+                    logger.info("A consulta do protocolo {} retornou {} e será finalizado", protocolo, responseEntity.getBody().getCabecalho().getStatus());
 
-					EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
-							responseEntity.getBody(), responseEntity.getStatusCodeValue());
+                    adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
 
-					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());					
-										
-					publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+                    EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
+                        responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
-					return;
+                    String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
 
-				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
+                    publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+                    return;
 
-				}
+                } else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 
-			}
+                    logger.info("A consulta do protocolo {} retornou {}", protocolo, responseEntity.getBody().getCabecalho().getStatus());
+
+                    adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+
+                } else {
+                    logger.info("A consulta do protocolo {} não houve alteração no seu status {} e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
+                }
+
+            }
 
 		} catch (FeignServerException e) {
 			e.printStackTrace();			
