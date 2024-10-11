@@ -23,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.convert.QueryByExamplePredicateBuilder;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -99,8 +100,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
 
 		Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
+        PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "createdAt"));
 
-		return repository.findAll(spec, PageRequest.of(0, 500)).getContent();
+        return repository.findAll(spec, pageRequest).getContent();
 	}
 
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
