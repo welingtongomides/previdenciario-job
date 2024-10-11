@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
 import br.jus.pdpj.previdenciario.utils.HashUtils;
@@ -18,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -48,6 +48,7 @@ public class DossieMedicoService extends PedidoDossieService {
 	private String eventName;
 
 
+    @Transactional
 	public void process() {
 
 		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
@@ -59,12 +60,12 @@ public class DossieMedicoService extends PedidoDossieService {
 				//System.out.println(pedidoDossie.getId());
 				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
-				e.printStackTrace();
+                logger.info("Erro no processamento {}", e.getMessage());
 				salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
 		});		
 	}
-    @org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void taferasAgendadasMedico(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 

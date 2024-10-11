@@ -82,6 +82,14 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return repository.findOne(spec).orElse(null);
 	}
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    private void inativarProtocolosAnteriores(PedidoDossie pedidoDossie) {
+        pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
+            protocoloDossie.setActive(false);
+        });
+        repository.saveAndFlush(pedidoDossie);
+    }
+
 	private List<PedidoDossie> pesquisarPedidosDossiePor(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies) {
 
@@ -176,20 +184,18 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-    @org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
 
 		try {
 			
 			ProtocoloDossie novoProtocolo = new ProtocoloDossie();
 			BeanUtils.copyProperties(novoProtocolo, pedidoDossie.getProtocoloDossieAtivo());
-			System.out.println(novoProtocolo.getId());
+
 			novoProtocolo.setId(null);
 			novoProtocolo.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
 
-			// INVALIDA protocolo ativo
-			pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-			repository.saveAndFlush(pedidoDossie);
+            inativarProtocolosAnteriores(pedidoDossie);
 
 			pedidoDossie.setJsonResponse(Util.stringToJsonString(e.getMessage()));
 			pedidoDossie.setErrorChamada(true);
@@ -199,7 +205,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			
 			pedidoDossie.addProtocoloDossie(novoProtocolo);
 
-			this.save(pedidoDossie, true);
+			this.save(pedidoDossie, false);
 			
 		} catch (IllegalAccessException | InvocationTargetException e1) {
 			// TODO Auto-generated catch block
@@ -208,7 +214,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-    @org.springframework.transaction.annotation.Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {
 			repository.saveAndFlush(pedidoDossie);
@@ -222,6 +228,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return this.findBy(tipo, flagAtivo, statusDossies);
 	}
 
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void save(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {
 			repository.saveAndFlush(pedidoDossie);
