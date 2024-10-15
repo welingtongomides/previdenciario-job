@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
 import br.jus.pdpj.previdenciario.utils.HashUtils;
@@ -17,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -46,7 +47,8 @@ public class DossieMedicoService extends PedidoDossieService {
 	@Value("${pdpj.eventName.prevjud-dossie-medico-v1}")
 	private String eventName;
 
-	@Transactional
+
+    @Transactional
 	public void process() {
 
 		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
@@ -60,12 +62,12 @@ public class DossieMedicoService extends PedidoDossieService {
                 logger.info("JOB para pedidos AGUARDANDO_PROCESSAMENTO ou PROCESSANDO com total de {} ", listaDossies!=null?listaDossies.size():0);
 				taferasAgendadasMedico(pedidoDossie);				
 			} catch (Exception e) {
-				e.printStackTrace();
+                logger.info("Erro no processamento {}", e.getMessage());
 				salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
 		});		
 	}
-
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void taferasAgendadasMedico(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
@@ -87,34 +89,34 @@ public class DossieMedicoService extends PedidoDossieService {
 			ResponseEntity<RetornoDossieMedicoTO> responseEntity = api.obterConsultaDiferidaPorProtocolo(
 					this.getBearerAccessToken(), protocolo);
 
-			if (isRespostaSucesso(responseEntity)) {
+            if (isRespostaSucesso(responseEntity)) {
 
-				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+                if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
 
                     logger.info("A consulta do protocolo {} retornou {} e será finalizado", protocolo, responseEntity.getBody().getCabecalho().getStatus());
 
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+                    adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
 
-					EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
-							responseEntity.getBody(), responseEntity.getStatusCodeValue());
+                    EnvelopeResponse<RetornoDossieMedicoTO> response = new EnvelopeResponse<RetornoDossieMedicoTO>(
+                        responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
-					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());					
-										
-					publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+                    String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
 
-					return;
+                    publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
 
-				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
+                    return;
+
+                } else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 
                     logger.info("A consulta do protocolo {} retornou {}", protocolo, responseEntity.getBody().getCabecalho().getStatus());
 
-					adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
+                    adicionarNovoProtocoloAoDossie(pedidoDossie, responseEntity);
 
-				} else {
+                } else {
                     logger.info("A consulta do protocolo {} não houve alteração no seu status {} e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
                 }
 
-			}
+            }
 
 		} catch (FeignServerException e) {
             logger.info("Ocorreu um problema com a consulta do protocolo {}.", protocolo);

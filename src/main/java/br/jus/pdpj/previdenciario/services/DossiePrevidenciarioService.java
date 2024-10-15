@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.transaction.Transactional;
 import javax.validation.constraints.NotNull;
 
 import org.apache.commons.lang3.StringUtils;
@@ -15,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -45,7 +46,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 	private String eventName;
 
 
-	@Transactional
+    @Transactional
 	public void process() {
 
 		List<StatusDossieEnum> statusDossies = Stream.of(StatusDossieEnum.values()).filter(
@@ -60,14 +61,17 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 			try {
 				taferasAgendadasPrevidenciario(pedidoDossie);
 			} catch (Exception e) {
-				e.printStackTrace();
-				salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
+                logger.info("Erro no processamento {}", e.getMessage());
+
+                salvarErrorAoRealizarUmPedidoDossie(pedidoDossie, e);
 			}
 
 		});
 
 	}
 
+
+   @Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void taferasAgendadasPrevidenciario(@NotNull PedidoDossie pedidoDossie)
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
@@ -97,32 +101,32 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
             }
 
 
-			if (isRespostaSucesso(responseEntity)) {
+            if (isRespostaSucesso(responseEntity)) {
 
-				// realiza a publicação da msg
-				if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
+                // realiza a publicação da msg
+                if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
 
                     logger.info("A consulta do protocolo {} retornou {} e será finalizado", protocolo, responseEntity.getBody().getCabecalho().getStatus());
 
-					adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
+                    adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
 
-					EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
-							responseEntity.getBody(), responseEntity.getStatusCodeValue());
+                    EnvelopeResponse<RetornoDossiePrevidenciarioTO> response = new EnvelopeResponse<RetornoDossiePrevidenciarioTO>(
+                        responseEntity.getBody(), responseEntity.getStatusCodeValue());
 
-					String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
-					
-					publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+                    String jtr = NumeroProcessoUtil.getJtr(pedidoDossie.getNumeroProcesso());
 
-				} else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
+                    publicarMessagemRabbitMQAtualizaStatusPedido(pedidoDossie, response, TribunalEnum.findByJTR(jtr), eventName);
+
+                } else if (StatusDossieEnum.isDossieErroOrFalha(responseEntity.getBody().getCabecalho().getStatus())) {
 
                     logger.info("A consulta do protocolo {} retornou {}", protocolo, responseEntity.getBody().getCabecalho().getStatus());
-					adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
+                    adicionarNovoProtocoloAoDossieTarefas(pedidoDossie, responseEntity);
 
-				} else {
+                } else {
                     logger.info("A consulta do protocolo {} não houve alteração no seu status {} e será mantido para proxima consulta.", protocolo, responseEntity.getBody().getCabecalho().getStatus());
                 }
 
-			}
+            }
 
 		} catch (FeignServerException e) {
 

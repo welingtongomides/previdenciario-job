@@ -23,9 +23,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.convert.QueryByExamplePredicateBuilder;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -81,6 +83,14 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return repository.findOne(spec).orElse(null);
 	}
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    private void inativarProtocolosAnteriores(PedidoDossie pedidoDossie) {
+        pedidoDossie.getProtocolos().stream().filter(pd -> pd.getActive() == true).forEach(protocoloDossie -> {
+            protocoloDossie.setActive(false);
+        });
+        repository.saveAndFlush(pedidoDossie);
+    }
+
 	private List<PedidoDossie> pesquisarPedidosDossiePor(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies) {
 
@@ -90,8 +100,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
 
 		Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
+        PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "id"));
 
-		return repository.findAll(spec, PageRequest.of(0, 500)).getContent();
+        return repository.findAll(spec, pageRequest).getContent();
 	}
 
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
@@ -175,20 +186,18 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
-	@Transactional
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
 
 		try {
 			
 			ProtocoloDossie novoProtocolo = new ProtocoloDossie();
 			BeanUtils.copyProperties(novoProtocolo, pedidoDossie.getProtocoloDossieAtivo());
-			System.out.println(novoProtocolo.getId());
+
 			novoProtocolo.setId(null);
 			novoProtocolo.setStatusDossie(StatusDossieEnum.PROCESSADO_COM_ERROR_PDPJ);
 
-			// INVALIDA protocolo ativo
-			pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-			repository.save(pedidoDossie);
+            inativarProtocolosAnteriores(pedidoDossie);
 
 			pedidoDossie.setJsonResponse(Util.stringToJsonString(e.getMessage()));
 			pedidoDossie.setErrorChamada(true);
@@ -198,7 +207,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			
 			pedidoDossie.addProtocoloDossie(novoProtocolo);
 
-			this.save(pedidoDossie, true);
+			this.save(pedidoDossie, false);
 			
 		} catch (IllegalAccessException | InvocationTargetException e1) {
 			// TODO Auto-generated catch block
@@ -207,7 +216,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 
 	}
 
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void salvar(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {
 			repository.saveAndFlush(pedidoDossie);
@@ -221,6 +230,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		return this.findBy(tipo, flagAtivo, statusDossies);
 	}
 
+    @Transactional(propagation = Propagation.REQUIRED)
 	public void save(@NotNull PedidoDossie pedidoDossie, boolean flush) {
 		if (flush) {
 			repository.saveAndFlush(pedidoDossie);
