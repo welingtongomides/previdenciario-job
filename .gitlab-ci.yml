@@ -102,17 +102,17 @@ mvn-build:
 docker-build-dev:
   extends:
     - .docker-build
-    - .env-dev
+    - .env-pdpj-dev
 
 docker-build-hml:
   extends:
     - .docker-build
-    - .env-hml
+    - .env-pdpj-hml
 
 docker-build-prd:
   extends:
     - .docker-build
-    - .env-prd
+    - .env-pdpj-prd
 
 
 
