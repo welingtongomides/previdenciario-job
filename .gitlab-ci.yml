@@ -47,30 +47,13 @@ mvn-build:
     expire_in: 1h
     paths: [ "target/previdenciario-job.jar" ]
   script:
-    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
+    #- mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
+    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
     - if: '$CI_COMMIT_BRANCH == "master"'
     - if: $CI_COMMIT_TAG
 
-#
-## Stage: build
-docker-build:
-  stage: build
-  image: docker:20.10
-  services:
-    - docker:dind
-  variables:
-    DOCKER_TLS_CERTDIR: "/certs"
-  before_script:
-    - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
-  script:
-    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" -f Dockerfile "$CI_PROJECT_DIR"
-    - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-    - if: '$CI_COMMIT_BRANCH == "master"'
-    - if: $CI_COMMIT_TAG
 
 #
 ## Environments
@@ -102,8 +85,40 @@ docker-build:
       namespace: negociais
 
 #
+## Stage: build
+.docker-build:
+  stage: build
+  image: docker:20.10
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
+  script:
+    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" -f Dockerfile "$CI_PROJECT_DIR"
+    - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
+  
+docker-build-dev:
+  extends:
+    - .docker-build
+    - .env-dev
+
+docker-build-hml:
+  extends:
+    - .docker-build
+    - .env-hml
+
+docker-build-prd:
+  extends:
+    - .docker-build
+    - .env-prd
+
+
+
+#
 ## Stage: prepare
-.prepare-job-template:
+.prepare-template:
   stage: prepare
   image:
     name: registry.cnj.jus.br/segsa/k8s-utils:latest
@@ -122,22 +137,22 @@ docker-build:
 
 prepare-pdpj-dev:
   extends:
-    - .prepare-job-template
+    - .prepare-template
     - .env-pdpj-dev
 
 prepare-pdpj-hml:
   extends:
-    - .prepare-job-template
+    - .prepare-template
     - .env-pdpj-hml
 
 prepare-pdpj-prd:
   extends:
-    - .prepare-job-template
+    - .prepare-template
     - .env-pdpj-prd
 
 #
 ## Stage: release
-release-job:
+release-prd:
   stage: release
   image:
     name: registry.gitlab.com/gitlab-org/release-cli:latest
@@ -152,7 +167,7 @@ release-job:
 
 #
 ## Stage: deploy
-.deploy-job-template:
+.deploy-template:
   stage: deploy
   image:
     name: registry.cnj.jus.br/segsa/k8s-utils:latest
@@ -168,27 +183,27 @@ release-job:
 
 deploy-app-dev:
   extends:
-    - .deploy-job-template
+    - .deploy-template
     - .env-pdpj-dev
   dependencies: [ "prepare-pdpj-dev" ]
 
 deploy-app-hml:
   extends:
-    - .deploy-job-template
+    - .deploy-template
     - .env-pdpj-hml
   dependencies: [ "prepare-pdpj-hml" ]
 
 deploy-app-prd:
   extends:
-    - .deploy-job-template
+    - .deploy-template
     - .env-pdpj-prd
   dependencies: [ "prepare-pdpj-prd" ]
 
 #
 ## Stop/Remove aplicacao
-.stop-job-template:
+.stop-template:
   extends:
-    - .deploy-job-template
+    - .deploy-template
   when: manual
   allow_failure: true
   environment:
@@ -198,18 +213,18 @@ deploy-app-prd:
 
 remove-app-dev:
   extends:
-    - .stop-job-template
+    - .stop-template
     - .env-pdpj-dev
   dependencies: [ "prepare-pdpj-dev" ]
 
 remove-app-hml:
   extends:
-    - .stop-job-template
+    - .stop-template
     - .env-pdpj-hml
   dependencies: [ "prepare-pdpj-hml" ]
 
 remove-app-prd:
   extends:
-    - .stop-job-template
+    - .stop-template
     - .env-pdpj-prd
   dependencies: [ "prepare-pdpj-prd" ]
