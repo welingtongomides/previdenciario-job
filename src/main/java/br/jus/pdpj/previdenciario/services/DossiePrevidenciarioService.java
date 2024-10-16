@@ -90,15 +90,15 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
             logger.info("Iniciando consulta do protocolo {} ", protocolo);
             ResponseEntity<RetornoDossiePrevidenciarioTO> responseEntity;
-            logger.info(" pedidoDossie.getNivelPep() == null - {}", pedidoDossie.getNivelPep() == null);
-            if(pedidoDossie.getNivelPep() == null){
+//            logger.info(" pedidoDossie.getNivelPep() == null - {}", pedidoDossie.getNivelPep() == null);
+//            if(pedidoDossie.getNivelPep() == null){
                 responseEntity = api
                     .obterConsultaDiferidaPorProtocolo(this.getBearerAccessToken(), protocolo);
-            }else{
-                responseEntity = api
-                    .obterConsultaDiferidaPorProtocolo(this.getBearerAccessToken(), pedidoDossie.getNivelPep(),"PrevJud","DossiePrevidenciario",
-                        pedidoDossie.getxPdpjCpfUsuarioOperado(), pedidoDossie.getRealIp(), protocolo);
-            }
+//            }else{
+//                responseEntity = api
+//                    .obterConsultaDiferidaPorProtocolo(this.getBearerAccessToken(), pedidoDossie.getNivelPep(),"PrevJud","DossiePrevidenciario",
+//                        pedidoDossie.getxPdpjCpfUsuarioOperado(), pedidoDossie.getRealIp(), protocolo);
+//            }
 
 
             if (isRespostaSucesso(responseEntity)) {
