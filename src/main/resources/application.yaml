@@ -98,8 +98,8 @@ dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 30000
   authorization:
-    url: https://hapi.dataprev.gov.br
-    token: dFM5WGJiMXJMVnhDUG1fWGNnT0gwcE9zNUtJYTpmY2lIcmQzd25Ja0tFZmRwMThEWlRJaWRBOFVh
+    url: https://hisrj.dataprev.gov.br/oauth2
+    token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
   dossiemedico:
   # HML    
     url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
