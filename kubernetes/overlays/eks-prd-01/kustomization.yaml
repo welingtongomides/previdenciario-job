@@ -25,7 +25,7 @@ patches:
           spec:
             containers:
               - name: previdenciario-job
-                image: registry.cnj.jus.br/pdpj/negocio/previdenciario-job:latest
+                image: registry.cnj.jus.br/pdpj/previdenciario-job:latest
                 imagePullPolicy: Always
                 env:
                   - name: OTEL_SERVICE_NAME
