@@ -96,12 +96,25 @@ data:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
       timeout: 30000
       authorization:
-        url: https://hapi.dataprev.gov.br
+        url: https://hisrj.dataprev.gov.br/oauth2/
         token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
       dossiemedico:
         url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    #
+    ## Keycloak
+    keycloak:
+      auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
+      realm: pje
+      resource: ${KEYCLOAK_RESOURCE}
+      bearer-only: true
+      principal-attribute: preferred_username
+      cors: true
+      ssl-required: none
+      credentials:
+        provider: secret
+        secret: ${KEYCLOAK_CREDENTIALS_SECRET}
     #
     ## Discovery/Eureka
     eureka:
