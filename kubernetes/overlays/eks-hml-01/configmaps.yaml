@@ -53,7 +53,7 @@ data:
         port: 5672
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
-        virtual-host: pje-stg
+        virtual-host: pdpj-stg
         template:
           exchange: pdpj.exchange
         connectionTimeout: 30000

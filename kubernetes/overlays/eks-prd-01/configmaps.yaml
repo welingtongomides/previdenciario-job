@@ -7,7 +7,6 @@ metadata:
 data:
   application.yaml: |
     #
-    #
     ## Feign
     feign:
       client:
@@ -20,6 +19,9 @@ data:
     #
     ## Server
     server:
+      servlet:
+        context-path: "/"
+      port: 8080
       tomcat:
         connectionTimeout: 30000
     #
@@ -37,10 +39,6 @@ data:
     #
     ## Spring
     spring:
-      batch:
-        job:
-          enabled: true
-        initialize-schema: always
       application:
         name: previdenciario-job
       servlet:
@@ -71,7 +69,9 @@ data:
         password: ${SPRING_DATASOURCE_PASSWORD}
         hikari:
           poolName: PrevidenciarioJobHCP
-          connectionTimeout: 30000
+          maximum-pool-size: 5
+          idle-timeout: 10000 # Tempo máximo em milissegundos que uma conexão pode ficar ociosa
+          minimum-idle: 3 # Número mínimo de conexões em estado "idle" 
       jpa:
         generate-ddl: false
         show-sql: false
@@ -81,6 +81,10 @@ data:
           hibernate:
             default_schema: dossie
             format_sql: true
+        org:
+          hibernate:
+            envers:
+              default_schema: audit 
       zipkin:
         enabled: false
       flyway:
@@ -98,6 +102,41 @@ data:
         url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
         url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    #
+    ## Keycloak
+    keycloak:
+      auth-server-url: https://sso.cloud.pje.jus.br/auth
+      realm: pje
+      resource: ${KEYCLOAK_RESOURCE}
+      bearer-only: true
+      principal-attribute: preferred_username
+      cors: true
+      ssl-required: none
+      credentials:
+        provider: secret
+        secret: ${KEYCLOAK_CREDENTIALS_SECRET}
+    #
+    ## Discovery/Eureka
+    eureka:
+      client:
+        enabled: false
+    #
+    ## Actuator
+    management:
+      server:
+        port: ${server.port}
+      endpoints:
+        web:
+          exposure:
+            include: "prometheus,health,info"
+      endpoint:
+        health:
+          probes:
+            add-additional-paths: true
+          show-details: always
+      metrics:
+        tags:
+          application: ${spring.application.name}
     #
     #
     ## Log
