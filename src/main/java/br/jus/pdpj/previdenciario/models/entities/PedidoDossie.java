@@ -84,11 +84,11 @@ public class PedidoDossie implements Serializable {
     @JsonIgnore
     private String clientId;
 
-    @Column(name = "real_ip")
+    //@Column(name = "real_ip")
     @JsonIgnore
     private String realIp;
 
-    @Column(name = "nivel_pep")
+    //@Column(name = "nivel_pep")
     @JsonIgnore
     private String nivelPep;
 
