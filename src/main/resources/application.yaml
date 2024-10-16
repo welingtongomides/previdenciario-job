@@ -47,16 +47,16 @@ spring:
   rabbitmq:
     host: mq.stg.cnj.cloud
     port: 5672
-    username: ${SPRING_RABBITMQ_USERNAME:previdenciario}
-    password: ${SPRING_RABBITMQ_PASSWORD:HwB6^LgHSayj013D}
+    username: ${SPRING_RABBITMQ_USERNAME}
+    password: ${SPRING_RABBITMQ_PASSWORD}
     virtual-host: pdpj-stg
     template:
       exchange: prevjud.exchange
     connection-timeout: 1000ms
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_dsv}
-    username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_dsv}
-    password: ${SPRING_DATASOURCE_PASSWORD:lT2lwHcUL}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     #url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://pdpj-hml.ctcsx6sb8kvu.sa-east-1.rds.amazonaws.com:5432/pdpj_previdenciario_qa}
     #username: ${SPRING_DATASOURCE_USERNAME:usuario_pdpj_previdenciario_qa}
     #password: ${SPRING_DATASOURCE_PASSWORD:Nhugh32Hz}
@@ -67,7 +67,11 @@ spring:
     #username: ${SPRING_DATASOURCE_USERNAME:postgres}
     #password: ${SPRING_DATASOURCE_PASSWORD:postgres}
     hikari:
-      poolName: Previdenciario-Job_HCP_LOCAL
+      poolName: PrevidenciarioJobHCP
+      connectionTimeout: 30000
+      maximum-pool-size: 5
+      idle-timeout: 10000 # Tempo máximo em milissegundos que uma conexão pode ficar ociosa
+      minimum-idle: 3 # Número mínimo de conexões em estado "idle" 
   jpa:
     generate-ddl: false
     show-sql: true
