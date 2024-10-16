@@ -12,7 +12,6 @@ feign:
 server:
   tomcat:
     connectionTimeout: 30000
-
 #
 ## PDPJ
 pdpj:
@@ -26,7 +25,6 @@ pdpj:
     prevjud-intimacao-judicial-v1: IntimacaoCumprida
   publishRabbitMQ:
     messageAppName: Previdenciario  ## Nome exato do serviço no Notificações
-
 #
 #
 ## Spring
@@ -81,7 +79,18 @@ spring:
     enabled: false
   flyway:
     enabled: false
-
+#
+## Keycloak
+keycloak:
+  auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
+  realm: pje
+  resource: ${KEYCLOAK_RESOURCE}
+  bearer-only: true
+  principal-attribute: preferred_username
+  cors: true
+  ssl-required: none
+  credentials:
+    secret: ${KEYCLOAK_CREDENTIALS_SECRET}
 #
 #
 ## DATAPREV Config
