@@ -114,6 +114,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
         LocalDate ontem = LocalDate.now().minusDays(1);
+        Date dataOntem = java.sql.Date.valueOf(ontem);
 
         return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
@@ -128,7 +129,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 					.value(statusDossies);
 			Predicate predicateForProtocolo = builder.equal(pedidoProtocolo.get("active"), flagAtivo);
 
-            Predicate predicateOntem = builder.lessThanOrEqualTo(pedidoProtocolo.get("creation"), ontem);
+            Predicate predicateOntem = builder.lessThanOrEqualTo(pedidoProtocolo.get("creation"), dataOntem);
 
 			predicates.add(predicateForProtocolo);
 			predicates.add(predicateForAguardandoProcessamento);
