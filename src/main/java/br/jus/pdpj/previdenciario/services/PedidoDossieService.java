@@ -100,11 +100,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		ExampleMatcher matcher = ExampleMatcher.matching().withNullHandler(ExampleMatcher.NullHandler.IGNORE)
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
 
-        LocalDate ontem = LocalDate.now().minusDays(1);
 
 
-        Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher))
-            .and((root, query, criteriaBuilder) -> criteriaBuilder.lessThanOrEqualTo(root.get("dataSolicitacao"), ontem));
+        Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
 
 
         PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "id"));
@@ -115,7 +113,9 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
-		return (Specification<PedidoDossie>) (root, query, builder) -> {
+        LocalDate ontem = LocalDate.now().minusDays(1);
+
+        return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
 
 			predicates.add(builder.equal(root.get("ativo"), flagAtivo));
@@ -128,8 +128,11 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 					.value(statusDossies);
 			Predicate predicateForProtocolo = builder.equal(pedidoProtocolo.get("active"), flagAtivo);
 
+            Predicate predicateOntem = builder.lessThanOrEqualTo(pedidoProtocolo.get("creation"), ontem);
+
 			predicates.add(predicateForProtocolo);
 			predicates.add(predicateForAguardandoProcessamento);
+            predicates.add(predicateOntem);
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
 
