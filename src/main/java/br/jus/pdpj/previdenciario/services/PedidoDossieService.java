@@ -1,6 +1,7 @@
 package br.jus.pdpj.previdenciario.services;
 
 import java.lang.reflect.InvocationTargetException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -99,7 +100,13 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		ExampleMatcher matcher = ExampleMatcher.matching().withNullHandler(ExampleMatcher.NullHandler.IGNORE)
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
 
-		Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
+        LocalDate ontem = LocalDate.now().minusDays(1);
+
+
+        Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher))
+            .and((root, query, criteriaBuilder) -> criteriaBuilder.lessThanOrEqualTo(root.get("dataSolicitacao"), ontem));
+
+
         PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "id"));
 
         return repository.findAll(spec, pageRequest).getContent();
