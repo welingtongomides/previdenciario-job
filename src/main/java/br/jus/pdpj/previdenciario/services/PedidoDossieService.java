@@ -105,7 +105,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
         Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
 
 
-        PageRequest pageRequest = PageRequest.of(0, 1500, Sort.by(Sort.Direction.DESC, "id"));
+        PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "id"));
 
         return repository.findAll(spec, pageRequest).getContent();
 	}
@@ -113,8 +113,13 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
-        LocalDate ontem = LocalDate.now().minusDays(1);
-        Date dataOntem = java.sql.Date.valueOf(ontem);
+        LocalDate inicio =LocalDate.of(2024, 9, 12);
+        LocalDate fim =LocalDate.of(2024, 9, 25);
+
+
+        Date dataInicio = java.sql.Date.valueOf(inicio);
+
+        Date dataFim = java.sql.Date.valueOf(fim);
 
         return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
@@ -129,11 +134,15 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 					.value(statusDossies);
 			Predicate predicateForProtocolo = builder.equal(pedidoProtocolo.get("active"), flagAtivo);
 
-            Predicate predicateOntem = builder.lessThanOrEqualTo(pedidoProtocolo.get("creation"), dataOntem);
+
+            Predicate predicateForaDoIntervalo = builder.or(
+                builder.lessThan(pedidoProtocolo.get("creation"), dataInicio),
+                builder.greaterThan(pedidoProtocolo.get("creation"), dataFim)
+            );
 
 			predicates.add(predicateForProtocolo);
 			predicates.add(predicateForAguardandoProcessamento);
-            predicates.add(predicateOntem);
+            predicates.add(predicateForaDoIntervalo);
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
 
