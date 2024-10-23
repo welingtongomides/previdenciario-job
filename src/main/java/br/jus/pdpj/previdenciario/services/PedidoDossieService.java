@@ -105,7 +105,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
         Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
 
 
-        PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.ASC, "id"));
+        PageRequest pageRequest = PageRequest.of(0, 1500, Sort.by(Sort.Direction.ASC, "id"));
 
         return repository.findAll(spec, pageRequest).getContent();
 	}
