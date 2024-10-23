@@ -114,7 +114,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
         LocalDate inicio =LocalDate.of(2024, 9, 12);
-        LocalDate fim =LocalDate.of(2024, 9, 26);
+        LocalDate fim =LocalDate.of(2024, 10, 1);
 
 
         Date dataInicio = java.sql.Date.valueOf(inicio);
