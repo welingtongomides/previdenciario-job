@@ -105,7 +105,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
         Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
 
 
-        PageRequest pageRequest = PageRequest.of(0, 1500, Sort.by(Sort.Direction.ASC, "id"));
+        PageRequest pageRequest = PageRequest.of(0, 2500, Sort.by(Sort.Direction.ASC, "id"));
 
         return repository.findAll(spec, pageRequest).getContent();
 	}
@@ -114,7 +114,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
         LocalDate inicio =LocalDate.of(2024, 9, 12);
-        LocalDate fim =LocalDate.of(2024, 9, 29);
+        LocalDate fim =LocalDate.of(2024, 9, 28);
 
 
         Date dataInicio = java.sql.Date.valueOf(inicio);
