@@ -113,13 +113,6 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
-        LocalDate inicio =LocalDate.of(2024, 9, 12);
-        LocalDate fim =LocalDate.of(2024, 9, 28);
-
-
-        Date dataInicio = java.sql.Date.valueOf(inicio);
-
-        Date dataFim = java.sql.Date.valueOf(fim);
 
         return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
@@ -135,14 +128,10 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			Predicate predicateForProtocolo = builder.equal(pedidoProtocolo.get("active"), flagAtivo);
 
 
-            Predicate predicateForaDoIntervalo = builder.or(
-                builder.lessThan(pedidoProtocolo.get("creation"), dataInicio),
-                builder.greaterThan(pedidoProtocolo.get("creation"), dataFim)
-            );
 
 			predicates.add(predicateForProtocolo);
 			predicates.add(predicateForAguardandoProcessamento);
-            predicates.add(predicateForaDoIntervalo);
+
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
 

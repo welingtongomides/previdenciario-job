@@ -7,8 +7,12 @@ import java.net.URLConnection;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
+import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
@@ -372,5 +376,13 @@ public class PrevidenciarioBaseService {
 	public void setAppName(String appName) {
 		this.appName = appName;
 	}
+
+
+    public boolean isCreationMoreThanTenDaysOld( Date creationDate) {
+        LocalDate creationLocalDate = creationDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate currentDate = LocalDate.now();
+        LocalDate tenDaysAgo = currentDate.minusDays(10);
+        return creationLocalDate.isBefore(tenDaysAgo);
+    }
 
 }

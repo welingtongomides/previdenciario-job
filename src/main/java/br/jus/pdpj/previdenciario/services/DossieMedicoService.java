@@ -72,6 +72,33 @@ public class DossieMedicoService extends PedidoDossieService {
 			throws BusinessException, JsonMappingException, JsonProcessingException {
 
         String protocolo = null;
+        if(isCreationMoreThanTenDaysOld(pedidoDossie.getProtocoloDossieAtivo().getCreation())){
+            logger.info("Protocolo parado a mais de 10 dias, invalidando o registro {}", protocolo);
+
+            protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
+
+            String parametro = pedidoDossie.getProtocoloDossieAtivo().getParametro();
+
+
+           String protocoloDataprev = pedidoDossie.getProtocoloDossieAtivo().getProtocoloDataprev();
+
+            pedidoDossie.getProtocoloDossieAtivo().setActive(false);
+            salvar(pedidoDossie, true);
+
+            ProtocoloDossie protocoloDossie = new ProtocoloDossie();
+            protocoloDossie.setTipoParametro(parametro);
+            protocoloDossie.setTipoDossie(TipoDossieEnum.MEDICO);
+            protocoloDossie.setProtocolo(protocolo);
+            protocoloDossie.setProtocoloDataprev(protocoloDataprev);
+            protocoloDossie.setActive(true);
+            protocoloDossie.setParametro(pedidoDossie.getCpf());
+            protocoloDossie.setCreation(new Date());
+            protocoloDossie.setxPdpjCpfUsuarioOperado(pedidoDossie.getxPdpjCpfUsuarioOperado());
+            protocoloDossie.setStatusDossie(StatusDossieEnum.PROCESSAMENTO_COM_FALHA_NA_DATAPREV_ENVIE_UMA_NOVA_REQUISICAO);
+            pedidoDossie.addProtocoloDossie(protocoloDossie);
+
+            salvar(pedidoDossie, true);
+        }
 
 		try {
 
