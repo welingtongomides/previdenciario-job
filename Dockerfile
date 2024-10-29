@@ -6,8 +6,10 @@ COPY target/previdenciario-job.jar /opt/previdenciario/previdenciario-job.jar
 
 #
 ## Update repo
-RUN rm -f /etc/localtime \
- && ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+RUN echo https://alpinelinux.c3sl.ufpr.br/v3.18/main > /etc/apk/repositories \
+  && echo https://alpinelinux.c3sl.ufpr.br/v3.18/community >> /etc/apk/repositories \
+  && apk add tzdata \
+  && cp -f /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
 
 #
 ## Workdir
@@ -18,8 +20,6 @@ WORKDIR /opt/previdenciario
 EXPOSE 8080
 
 #
-## Command
-CMD echo "JAVA_OPTS=$JAVA_OPTS"; \
- echo ""; \
- java $JAVA_OPTS -jar /opt/previdenciario/previdenciario-job.jar;
+## ENTRYPOINT / Command
+ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -jar /opt/previdenciario/previdenciario-job.jar" ]
 
