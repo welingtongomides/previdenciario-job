@@ -118,8 +118,7 @@ data:
         # HML
         url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0
       intimacaojudicial:
-        producao: false  
-        #ambiente para capturar token
+        producao: false 
         # HML
         url: https://hapirj.dataprev.gov.br/intimacao-judicial/4.0.1
     #
