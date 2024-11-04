@@ -92,17 +92,31 @@ dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 30000
   authorization:
-      url: https://hisrj.dataprev.gov.br/oauth2/token
-      consumerKey: ${DATAPREV_CONSUMER_KEY}
-      consumerSecret: ${DATAPREV_CONSUMER_SECRET}
-      username: ${DATAPREV_USERNAME}
-      password: ${DATAPREV_PASSWORD}
+    url: https://hisrj.dataprev.gov.br/oauth2/token
+    consumerKey: ${DATAPREV_CONSUMER_KEY}
+    consumerSecret: ${DATAPREV_CONSUMER_SECRET}
+    username: ${DATAPREV_USERNAME}
+    password: ${DATAPREV_PASSWORD}
+  laudomedico:
+    producao: false
+    # HML
+    url: https://hapirj.dataprev.gov.br/laudomedico/3.0.0/laudoMedico/cpf/
+    tamanhoMaximoElementos: 5
   dossiemedico:
-  # HML    
+    producao: false  
+    # HML
     url: https://hapirj.dataprev.gov.br/dossiemedico/2.0.0
+    # PROD       
+    #url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
-   # HML            
-    url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0  
+    producao: false  
+    # HML
+    url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    intimacaojudicial:
+    producao: false  
+    #ambiente para capturar token
+    # HML
+    url: https://hapirj.dataprev.gov.br/intimacao-judicial/4.0.1  
 
 #
 #
