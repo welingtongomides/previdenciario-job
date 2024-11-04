@@ -42,6 +42,8 @@ spec:
                 name: previdenciario-rabbitmq-secret
             - secretRef:
                 name: previdenciario-dataprev-secret
+            - secretRef:
+                name: prevjud-dataprev-secret
           ports:
             - containerPort: 8080
               name: http
