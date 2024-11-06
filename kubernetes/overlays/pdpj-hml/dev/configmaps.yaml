@@ -3,7 +3,7 @@ kind: ConfigMap
 metadata:
   name: previdenciario-job-config
   labels:
-    app: pdpj-previdenciario-job
+    app: previdenciario-job
 data:
   application.yaml: |
     #
@@ -90,6 +90,11 @@ data:
         enabled: false
       flyway:
         enabled: false
+      cache:
+        type: redis
+      redis:
+        host: redis.comum-homologacao
+        port: 6379
     #
     #
     ## DATAPREV Config
