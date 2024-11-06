@@ -8,11 +8,11 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: prevjud-intimacao-judicial-job
+      app: previdenciario-job
   template:
     metadata:
       labels:
-        app: prevjud-intimacao-judicial-job
+        app: previdenciario-job
     spec:
       affinity:
         podAntiAffinity:
@@ -21,7 +21,7 @@ spec:
               podAffinityTerm:
                 labelSelector:
                   matchLabels:
-                    app: prevjud-intimacao-judicial-job
+                    app: previdenciario-job
                 topologyKey: kubernetes.io/hostname
       containers:
         - name: previdenciario-job
