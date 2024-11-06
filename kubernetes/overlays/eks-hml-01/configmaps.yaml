@@ -99,9 +99,9 @@ data:
         url: https://hisrj.dataprev.gov.br/oauth2
         token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
       dossiemedico:
-        url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+        url: https://hapirj.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0
     #
     ## Keycloak
     keycloak:
