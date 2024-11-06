@@ -9,10 +9,7 @@ COPY fonts/font-extensions.tar.gz /opt/fonts/
 ## Update repo
 RUN echo https://alpinelinux.c3sl.ufpr.br/v3.18/main > /etc/apk/repositories \
   && echo https://alpinelinux.c3sl.ufpr.br/v3.18/community >> /etc/apk/repositories \
-  && apk add fontconfig tzdata \
-  && cp -f /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime \
-  && tar -vxzf /opt/fonts/font-extensions.tar.gz -C / \
-  && fc-cache -v -r
+  && apk add tzdata \
 
 #
 ## Workdir
