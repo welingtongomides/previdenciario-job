@@ -9,6 +9,7 @@ COPY target/previdenciario-job.jar /opt/previdenciario/previdenciario-job.jar
 RUN echo https://alpinelinux.c3sl.ufpr.br/v3.18/main > /etc/apk/repositories \
   && echo https://alpinelinux.c3sl.ufpr.br/v3.18/community >> /etc/apk/repositories \
   && apk add tzdata \
+  && cp -f /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
 
 #
 ## Workdir
