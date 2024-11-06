@@ -3,7 +3,6 @@ FROM eclipse-temurin:11-jre-alpine
 #
 ## Copy aplicacao
 COPY target/previdenciario-job.jar /opt/previdenciario/previdenciario-job.jar
-COPY fonts/font-extensions.tar.gz /opt/fonts/
 
 #
 ## Update repo
