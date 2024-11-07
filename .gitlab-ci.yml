@@ -2,7 +2,7 @@
 ## Stages
 stages:
   # - analyse
-  - package
+  # - package
   - build
   - prepare
   - release
@@ -31,28 +31,28 @@ stages:
 
 #
 ## Stage: package
-mvn-build:
-  stage: package
-  interruptible: true
-  image:
-    name: maven:3-jdk-11
-    entrypoint: [ "" ]
-  variables:
-    MAVEN_CLI_OPTS: "--settings .m2/settings.xml --batch-mode"
-    MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository -DskipTests"
-  cache:
-    key: "${CI_PROJECT_ID}-maven-deps"
-    paths: [ ".m2/repository" ]
-  artifacts:
-    expire_in: 1h
-    paths: [ "target/previdenciario-job.jar" ]
-  script:
-    #- mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
-    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-    - if: '$CI_COMMIT_BRANCH == "master"'
-    - if: $CI_COMMIT_TAG
+#mvn-build:
+#  stage: package
+#  interruptible: true
+#  image:
+#    name: maven:3-jdk-11
+#    entrypoint: [ "" ]
+#  variables:
+#    MAVEN_CLI_OPTS: "--settings .m2/settings.xml --batch-mode"
+#    MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository -DskipTests"
+#  cache:
+#    key: "${CI_PROJECT_ID}-maven-deps"
+#    paths: [ ".m2/repository" ]
+#  artifacts:
+#    expire_in: 1h
+#    paths: [ "target/previdenciario-job.jar" ]
+#  script:
+#    - mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package spring-boot:repackage
+#    #- mvn $MAVEN_CLI_OPTS $MAVEN_OPTS clean package
+#  rules:
+#    - if: '$CI_COMMIT_BRANCH == "develop"'
+#    - if: '$CI_COMMIT_BRANCH == "master"'
+#    - if: $CI_COMMIT_TAG
 
 
 #
@@ -87,17 +87,17 @@ mvn-build:
 #
 ## Stage: build
 .docker-build:
-  stage: build
-  image: docker:20.10
-  services:
-    - docker:dind
-  variables:
-    DOCKER_TLS_CERTDIR: "/certs"
-  before_script:
-    - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
-  script:
-    - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" -f Dockerfile "$CI_PROJECT_DIR"
-    - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
+    stage: build
+    image: docker:20.10
+    services:
+        - docker:dind
+    variables:
+        DOCKER_TLS_CERTDIR: "/certs"
+    before_script:
+        - docker login -u "$NEXUS_USERNAME" -p "$NEXUS_PASSWORD" registry.cnj.jus.br
+    script:
+        - docker build --no-cache --pull --tag "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME" --build-arg NEXUS_USERNAME="$NEXUS_USERNAME" --build-arg NEXUS_PASSWORD="$NEXUS_PASSWORD" -f Dockerfile "$CI_PROJECT_DIR"
+        - docker push "registry.cnj.jus.br/pdpj/previdenciario-job:$CI_COMMIT_REF_NAME"
   
 docker-build-dev:
   extends:
