@@ -1,25 +1,18 @@
+FROM maven:3-jdk-11 as build
+ARG NEXUS_USERNAME
+ARG NEXUS_PASSWORD
+WORKDIR /app
+COPY . .
+
+RUN mvn --settings .m2/settings.xml clean package spring-boot:repackage -DskipTests
+
+# Segunda fase: criação da imagem final
 FROM eclipse-temurin:11-jre-alpine
+COPY --from=build /app/target/previdenciario-job.jar /opt/previdenciario/previdenciario-job.jar
 
-#
-## Copy aplicacao
-COPY target/previdenciario-job.jar /opt/previdenciario/previdenciario-job.jar
+# Configuração do fuso horário
+ENV TZ="America/Sao_Paulo"
 
-#
-## Update repo
-RUN echo https://alpinelinux.c3sl.ufpr.br/v3.18/main > /etc/apk/repositories \
-  && echo https://alpinelinux.c3sl.ufpr.br/v3.18/community >> /etc/apk/repositories \
-  && apk add tzdata \
-  && cp -f /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
-
-#
-## Workdir
 WORKDIR /opt/previdenciario
-
-#
-## Expose
 EXPOSE 8080
-
-#
-## ENTRYPOINT / Command
-ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -jar /opt/previdenciario/previdenciario-job.jar" ]
-
+ENTRYPOINT [ "java", "-jar", "/opt/previdenciario/previdenciario-job.jar" ]
