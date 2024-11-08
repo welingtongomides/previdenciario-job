@@ -53,7 +53,7 @@ data:
         port: 5672
         username: ${SPRING_RABBITMQ_USERNAME}
         password: ${SPRING_RABBITMQ_PASSWORD}
-        virtual-host: pje-stg
+        virtual-host: pdpj-stg
         template:
           exchange: pdpj.exchange
         connectionTimeout: 30000
@@ -96,12 +96,28 @@ data:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
       timeout: 30000
       authorization:
-        url: https://hapi.dataprev.gov.br
-        token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+        url: https://hisrj.dataprev.gov.br/oauth2/token
+        consumerKey: ${DATAPREV_CONSUMER_KEY}
+        consumerSecret: ${DATAPREV_CONSUMER_SECRET}
+        username: ${DATAPREV_USERNAME}
+        password: ${DATAPREV_PASSWORD}
       dossiemedico:
-        url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+        url: https://hapirj.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0
+    #
+    ## Keycloak
+    keycloak:
+      auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
+      realm: pje
+      resource: ${KEYCLOAK_RESOURCE}
+      bearer-only: true
+      principal-attribute: preferred_username
+      cors: true
+      ssl-required: none
+      credentials:
+        provider: secret
+        secret: ${KEYCLOAK_CREDENTIALS_SECRET}
     #
     ## Discovery/Eureka
     eureka:
