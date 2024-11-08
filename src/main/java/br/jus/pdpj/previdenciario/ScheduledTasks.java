@@ -25,7 +25,7 @@ public class ScheduledTasks {
 
     // Primeira tarefa agendada
     @Scheduled(cron = "0 0/15 * * * ?") // Executa a cada 15 minutos
-    @SchedulerLock(name = "dossie-medico-job", lockAtMostFor = "4M", lockAtLeastFor = "1M")
+    @SchedulerLock(name = "dossie-medico-job-local", lockAtMostFor = "4M", lockAtLeastFor = "1M")
     public void executarDossieMedico() {
         LocalDateTime startTime = LocalDateTime.now();
         log.info("Iniciando DossieMedicoService no node " + getNodeName() + " às " + startTime);
@@ -44,7 +44,7 @@ public class ScheduledTasks {
 
     // Segunda tarefa agendada
     @Scheduled(cron = "0 0/15 * * * ?") // Executa a cada 15 minutos
-    @SchedulerLock(name = "dossie-previdenciario-job", lockAtMostFor = "4M", lockAtLeastFor = "1M")
+    @SchedulerLock(name = "dossie-previdenciario-job-local", lockAtMostFor = "4M", lockAtLeastFor = "1M")
     public void executarDossiePrevidenciario() {
         LocalDateTime startTime = LocalDateTime.now();
         log.info("Iniciando DossiePrevidenciarioService no node " + getNodeName() + " às " + startTime);
