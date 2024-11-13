@@ -7,12 +7,14 @@ import java.util.stream.Stream;
 
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.previdenciario.repositories.PedidoDossieRepository;
 import br.jus.pdpj.previdenciario.utils.HashUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -46,6 +48,11 @@ public class DossieMedicoService extends PedidoDossieService {
 
 	@Value("${pdpj.eventName.prevjud-dossie-medico-v1}")
 	private String eventName;
+    @Autowired
+    private PedidoDossieRepository pedidoDossieRepository;
+    @Qualifier("pedidoDossieService")
+    @Autowired
+    private PedidoDossieService pedidoDossieService;
 
 
     @Transactional
@@ -160,8 +167,8 @@ public class DossieMedicoService extends PedidoDossieService {
 
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
-		pedidoDossie.getProtocoloDossieAtivo().setActive(false);
-		salvar(pedidoDossie, true);
+        pedidoDossieService.atualizarStatusAtivo(pedidoDossie.getProtocoloDossieAtivo().getId());
+		pedidoDossieService.atualizarStatusAtivo(pedidoDossie.getProtocoloDossieAtivo().getId());
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
 		protocoloDossie.setTipoParametro(responseEntity.getBody().getCabecalho().getTipoParametro());

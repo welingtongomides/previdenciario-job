@@ -6,8 +6,9 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
+import java.time.Duration;
 import java.util.Base64;
-import java.util.Date;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.time.LocalDate;
@@ -25,9 +26,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.util.Base64Utils;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -42,6 +46,8 @@ import br.jus.pdpj.previdenciario.utils.ClientUtil;
 import br.jus.pdpj.previdenciario.utils.Util;
 import feign.FeignException;
 import feign.FeignException.FeignServerException;
+
+import static br.jus.pdpj.previdenciario.utils.ClientUtil.geraBearerAuthorization;
 
 public class PrevidenciarioBaseService {
 
@@ -69,7 +75,30 @@ public class PrevidenciarioBaseService {
 	@Autowired
 	private IIntegracaoDataPrevApi iIntegracaoDataPrevApi;
 
-	/**
+    @Autowired
+    private RestTemplateBuilder restTemplate;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
+
+    @Value("${dataprev-config.authorization.consumerKey}")
+    private String consumerKey;
+
+    @Value("${dataprev-config.authorization.consumerSecret}")
+    private String consumerSecret;
+
+    @Value("${dataprev-config.authorization.username}")
+    private String username;
+
+    @Value("${dataprev-config.authorization.password}")
+    private String password;
+
+
+    private static final String TOKEN_KEY = "auth_token_dataprev";
+    private static final long DURATION_MINUTES = 60;
+
+
+    /**
 	 * 
 	 * Retorna o RestTemplate configurado com o timeout Default da aplicação.
 	 * 
@@ -163,12 +192,7 @@ public class PrevidenciarioBaseService {
 		}
 	}
 
-	// TODO manter
-	public String getBearerAccessToken() {
-		OutputDataPrevToken token = iIntegracaoDataPrevApi
-				.obterTokenClientCredentials(ClientUtil.geraBasicAuthorizationHeader(tokenCredentialsDataprev));
-		return ClientUtil.geraBearerAuthorization(token.getAccessToken());
-	}
+
 
 	@SuppressWarnings("rawtypes")
 	public EnvelopeResponse extrairMensagemFeignException(final FeignException e)
@@ -378,11 +402,62 @@ public class PrevidenciarioBaseService {
 	}
 
 
+    public String getBearerAccessToken() {
+
+        String token = redisTemplate.opsForValue().get(TOKEN_KEY);
+
+        if (token == null || isTokenExpired()) {
+            logger.info("O token atual espirou!");
+            token = requestNewToken();
+            redisTemplate.opsForValue().set(TOKEN_KEY, token, DURATION_MINUTES, TimeUnit.MINUTES);
+        }
+        logger.info("Token retornado com sucesso: {}",token);
+
+
+        return token;
+    }
+
+    private String requestNewToken() {
+
+        ignoreCertificates();
+
+        try {
+
+            logger.info("Iniciando solicitação de novo token para o cliente: ");
+
+
+            String authHeader = "Basic " + Base64Utils.encodeToString((consumerKey + ":" + consumerSecret).getBytes());
+            String grantType = "password";
+
+            OutputDataPrevToken token = iIntegracaoDataPrevApi.obterTokenClientCredentials(authHeader, grantType, username, password);
+            //Armazena o token no redis
+            redisTemplate.opsForValue().set("AccessToken", token.getAccessToken().trim(),
+                Duration.ofMinutes(DURATION_MINUTES));
+
+            logger.info("Novo token solicitado com sucesso!");
+            return geraBearerAuthorization(token.getAccessToken());
+
+        } catch (Exception e) {
+            logger.info("Não foi possível obter um token para o clientid ");
+            logger.info("Foi retornado uma mensagem "+e.getMessage());
+            return null;
+        }
+
+    }
+
+    private boolean isTokenExpired() {
+        Long expiration = redisTemplate.getExpire(TOKEN_KEY, TimeUnit.SECONDS);
+
+        return expiration == null || expiration <= 0;
+    }
+
+
     public boolean isCreationMoreThanTenDaysOld( Date creationDate) {
         LocalDate creationLocalDate = creationDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         LocalDate currentDate = LocalDate.now();
         LocalDate tenDaysAgo = currentDate.minusDays(10);
         return creationLocalDate.isBefore(tenDaysAgo);
     }
+
 
 }

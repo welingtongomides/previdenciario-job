@@ -89,6 +89,11 @@ data:
         enabled: false
       flyway:
         enabled: false
+      cache:
+        type: redis
+      redis:
+        host: redis.comum-homologacao
+        port: 6379
     #
     #
     ## DATAPREV Config
@@ -96,8 +101,11 @@ data:
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
       timeout: 30000
       authorization:
-        url: https://hisrj.dataprev.gov.br/oauth2
-        token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+        url: https://hisrj.dataprev.gov.br/oauth2/token
+        consumerKey: ${DATAPREV_CONSUMER_KEY}
+        consumerSecret: ${DATAPREV_CONSUMER_SECRET}
+        username: ${DATAPREV_USERNAME}
+        password: ${DATAPREV_PASSWORD}
       dossiemedico:
         url: https://hapirj.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:

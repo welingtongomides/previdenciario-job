@@ -44,6 +44,8 @@ spec:
                 name: previdenciario-dataprev-secret
             - secretRef:
                 name: previdenciario-keycloak-secret
+            - secretRef:
+                name: prevjud-dataprev-secret
           ports:
             - containerPort: 8080
               name: http

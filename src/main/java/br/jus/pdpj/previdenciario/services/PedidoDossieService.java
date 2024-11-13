@@ -195,6 +195,13 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		};
 	}
 
+    @Transactional
+    public void atualizarStatusAtivo(Long id) {
+        protocoloDossieRepository.updateActiveStatusById(false, id);
+    }
+
+
+
     @Transactional(propagation = Propagation.REQUIRED)
 	public void salvarErrorAoRealizarUmPedidoDossie(PedidoDossie pedidoDossie, Exception e) {
 

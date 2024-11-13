@@ -83,18 +83,10 @@ spring:
     enabled: false
   flyway:
     enabled: false
-#
-## Keycloak
-keycloak:
-  auth-server-url: https://sso.stg.cloud.pje.jus.br/auth
-  realm: pje
-  resource: ${KEYCLOAK_RESOURCE}
-  bearer-only: true
-  principal-attribute: preferred_username
-  cors: true
-  ssl-required: none
-  credentials:
-    secret: ${KEYCLOAK_CREDENTIALS_SECRET}
+  redis:
+      host: localhost
+      port: 6379
+
 #
 #
 ## DATAPREV Config
@@ -102,15 +94,19 @@ dataprev-config:
   ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
   timeout: 30000
   authorization:
-    url: https://hisrj.dataprev.gov.br/oauth2
-    token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+    url: https://hisrj.dataprev.gov.br/oauth2/token
+    consumerKey: ${DATAPREV_CONSUMER_KEY}
+    consumerSecret: ${DATAPREV_CONSUMER_SECRET}
+    username: ${DATAPREV_USERNAME}
+    password: ${DATAPREV_PASSWORD}
   dossiemedico:
-  # HML    
-    url: https://hapi.dataprev.gov.br/dossiemedico/2.0.0
+    producao: false
+    # HML
+    url: https://hapirj.dataprev.gov.br/dossiemedico/2.0.0
   dossieprevidenciario:
-   # HML            
-    url: https://hapi.dataprev.gov.br/dossiePrevidenciario/1.0.0  
-
+    producao: false
+    # HML
+    url: https://hapirj.dataprev.gov.br/dossiePrevidenciario/1.0.0
 #
 #
 ## Log
