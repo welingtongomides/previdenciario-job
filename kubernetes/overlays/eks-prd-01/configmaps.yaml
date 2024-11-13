@@ -86,18 +86,22 @@ data:
       flyway:
         enabled: false
     #
-    #
     ## DATAPREV Config
-    dataprev-config:
+    dataprev-config:  
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
-      timeout: 30000
+      timeout: 20000
       authorization:
-        url: https://api.dataprev.gov.br
-        token: ${DATAPREV_CONFIG_AUTHORIZATION_TOKEN}
+        url: https://pisrj.dataprev.gov.br/oauth2/token
+        consumerKey: ${DATAPREV_CONSUMER_KEY}
+        consumerSecret: ${DATAPREV_CONSUMER_SECRET}
+        username: ${DATAPREV_USERNAME}
+        password: ${DATAPREV_PASSWORD}
       dossiemedico:
-        url: https://api-sp.dataprev.gov.br/dossiemedico/2.0.0
+        producao: true
+        url: https://papisp.dataprev.gov.br/dossiemedico/2.0.0
       dossieprevidenciario:
-        url: https://api-sp.dataprev.gov.br/dossiePrevidenciario/1.0.0
+        producao: true
+        url: https://papisp.dataprev.gov.br/dossiePrevidenciario/1.0.0
     #
     #
     ## Log
