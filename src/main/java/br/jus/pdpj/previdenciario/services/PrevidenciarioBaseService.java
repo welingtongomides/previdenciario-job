@@ -452,4 +452,12 @@ public class PrevidenciarioBaseService {
     }
 
 
+    public boolean isCreationMoreThanTenDaysOld( Date creationDate) {
+        LocalDate creationLocalDate = creationDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate currentDate = LocalDate.now();
+        LocalDate tenDaysAgo = currentDate.minusDays(10);
+        return creationLocalDate.isBefore(tenDaysAgo);
+    }
+
+
 }
