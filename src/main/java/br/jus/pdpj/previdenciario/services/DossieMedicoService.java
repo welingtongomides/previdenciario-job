@@ -53,6 +53,9 @@ public class DossieMedicoService extends PedidoDossieService {
     @Qualifier("pedidoDossieService")
     @Autowired
     private PedidoDossieService pedidoDossieService;
+    @Qualifier("pedidoDossieService")
+    @Autowired
+    private PedidoDossieService pedidoDossieService;
 
 
     @Transactional
@@ -167,6 +170,7 @@ public class DossieMedicoService extends PedidoDossieService {
 
         String protocolo = pedidoDossie.getProtocoloDossieAtivo().getProtocolo();
 
+        pedidoDossieService.atualizarStatusAtivo(pedidoDossie.getProtocoloDossieAtivo().getId());
 		pedidoDossieService.atualizarStatusAtivo(pedidoDossie.getProtocoloDossieAtivo().getId());
 
 		ProtocoloDossie protocoloDossie = new ProtocoloDossie();
