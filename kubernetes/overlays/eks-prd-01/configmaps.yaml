@@ -89,6 +89,11 @@ data:
         enabled: false
       flyway:
         enabled: false
+      cache:
+        type: redis
+      redis:
+        host: redis.comum
+        port: 6379
     #
     ## DATAPREV Config
     dataprev-config:  
