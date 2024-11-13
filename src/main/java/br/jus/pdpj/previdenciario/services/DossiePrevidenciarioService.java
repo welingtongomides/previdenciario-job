@@ -49,9 +49,6 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
     @Qualifier("pedidoDossieService")
     @Autowired
     private PedidoDossieService pedidoDossieService;
-    @Qualifier("pedidoDossieService")
-    @Autowired
-    private PedidoDossieService pedidoDossieService;
 
 
     @Transactional
