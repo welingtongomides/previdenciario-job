@@ -1,6 +1,7 @@
 package br.jus.pdpj.previdenciario.services;
 
 import java.lang.reflect.InvocationTargetException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -99,8 +100,12 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 		ExampleMatcher matcher = ExampleMatcher.matching().withNullHandler(ExampleMatcher.NullHandler.IGNORE)
 				.withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING).withIgnoreCase().withIgnoreNullValues();
 
-		Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
-        PageRequest pageRequest = PageRequest.of(0, 500, Sort.by(Sort.Direction.DESC, "id"));
+
+
+        Specification<PedidoDossie> spec = getSpecFrom(tipo, flagAtivo, statusDossies, Example.of(filtro, matcher));
+
+
+        PageRequest pageRequest = PageRequest.of(0, 2500, Sort.by(Sort.Direction.ASC, "id"));
 
         return repository.findAll(spec, pageRequest).getContent();
 	}
@@ -108,7 +113,8 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 	private Specification<PedidoDossie> getSpecFrom(@NotNull TipoDossieEnum tipo, @NotNull Boolean flagAtivo,
 			@NotNull List<StatusDossieEnum> statusDossies, Example<PedidoDossie> example) {
 
-		return (Specification<PedidoDossie>) (root, query, builder) -> {
+
+        return (Specification<PedidoDossie>) (root, query, builder) -> {
 			final List<Predicate> predicates = new ArrayList<>();
 
 			predicates.add(builder.equal(root.get("ativo"), flagAtivo));
@@ -121,8 +127,11 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 					.value(statusDossies);
 			Predicate predicateForProtocolo = builder.equal(pedidoProtocolo.get("active"), flagAtivo);
 
+
+
 			predicates.add(predicateForProtocolo);
 			predicates.add(predicateForAguardandoProcessamento);
+
 
 			predicates.add(QueryByExamplePredicateBuilder.getPredicate(root, builder, example));
 

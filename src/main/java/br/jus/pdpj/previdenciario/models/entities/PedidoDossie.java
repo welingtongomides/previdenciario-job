@@ -84,29 +84,29 @@ public class PedidoDossie implements Serializable {
     @JsonIgnore
     private String clientId;
 
-    @Column(name = "real_ip")
-    @JsonIgnore
-    private String realIp;
-
-    @Column(name = "nivel_pep")
-    @JsonIgnore
-    private String nivelPep;
-
-    public String getRealIp() {
-        return realIp;
-    }
-
-    public void setRealIp(String realIp) {
-        this.realIp = realIp;
-    }
-
-    public String getNivelPep() {
-        return nivelPep;
-    }
-
-    public void setNivelPep(String nivelPep) {
-        this.nivelPep = nivelPep;
-    }
+//    @Column(name = "real_ip")
+//    @JsonIgnore
+//    private String realIp;
+//
+//    @Column(name = "nivel_pep")
+//    @JsonIgnore
+//    private String nivelPep;
+//
+//    public String getRealIp() {
+//        return realIp;
+//    }
+//
+//    public void setRealIp(String realIp) {
+//        this.realIp = realIp;
+//    }
+//
+//    public String getNivelPep() {
+//        return nivelPep;
+//    }
+//
+//    public void setNivelPep(String nivelPep) {
+//        this.nivelPep = nivelPep;
+//    }
 
     public String getClientId() {
         return clientId;
