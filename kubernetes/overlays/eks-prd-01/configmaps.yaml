@@ -89,7 +89,7 @@ data:
     ## DATAPREV Config
     dataprev-config:  
       ignore-certificates: ${DATAPREV__IGNORECERTIFICATES:true}
-      timeout: 20000
+      timeout: 30000
       authorization:
         url: https://pisrj.dataprev.gov.br/oauth2/token
         consumerKey: ${DATAPREV_CONSUMER_KEY}
