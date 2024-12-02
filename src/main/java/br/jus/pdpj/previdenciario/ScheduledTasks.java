@@ -24,7 +24,7 @@ public class ScheduledTasks {
     private static final Logger log = LoggerFactory.getLogger(ScheduledTasks.class);
 
     // Primeira tarefa agendada
-    @Scheduled(cron = "0 0/15 * * * ?") // Executa a cada 15 minutos
+    @Scheduled(cron = "0 0/3 * * * ?") // Executa a cada 3 minutos
     @SchedulerLock(name = "dossie-medico-job-local", lockAtMostFor = "4M", lockAtLeastFor = "1M")
     public void executarDossieMedico() {
         LocalDateTime startTime = LocalDateTime.now();
@@ -43,7 +43,7 @@ public class ScheduledTasks {
     }
 
     // Segunda tarefa agendada
-    @Scheduled(cron = "0 0/15 * * * ?") // Executa a cada 15 minutos
+    @Scheduled(cron = "0 0/3 * * * ?") // Executa a cada 3 minutos
     @SchedulerLock(name = "dossie-previdenciario-job-local", lockAtMostFor = "4M", lockAtLeastFor = "1M")
     public void executarDossiePrevidenciario() {
         LocalDateTime startTime = LocalDateTime.now();
