@@ -333,7 +333,7 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			logger.info("Payload MessagemRabbitMQ: CPF: '{}'", pedidoDossie.getCpf());
 			logger.info("Payload MessagemRabbitMQ: payload: {}", mapper.writeValueAsString(payLoad));
 
-			routingKey = realizarNotificaoDossie(payLoad, tribunal, eventName, pedidoDossie.getCpf(),
+			routingKey = realizarNotificaoDossie(payLoad, tribunal, eventName, pedidoDossie.getxPdpjCpfUsuarioOperado(),
 					pedidoDossie.getNumeroProcesso());
 
 			pedidoDossie.setDataEntregaResposta(new Date());
