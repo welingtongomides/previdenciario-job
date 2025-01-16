@@ -15,6 +15,7 @@ import javax.persistence.criteria.JoinType;
 import javax.persistence.criteria.Predicate;
 import javax.validation.constraints.NotNull;
 
+import br.jus.pdpj.commons.utils.NumeroProcessoUtil;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -364,14 +365,30 @@ public class PedidoDossieService extends PrevidenciarioBaseService {
 			// String documentoIdentificacao,
 			String numeroProcesso) {
 
-		try {
+        String jtr = NumeroProcessoUtil.getJtr(numeroProcesso);
+
+
+        if(jtr.equals("401") && NumeroProcessoUtil.retiraMascaraNumeroProcesso(numeroProcesso).substring(16, 18).equals("38")){
+            jtr = "406";
+        }
+
+
+        int instancia =  2;
+        if(TribunalEnum.findByJTR(jtr).getSigla().equals("STJ")){
+            instancia = 3;
+        }else if(TribunalEnum.findByJTR(jtr).getSigla().equals("STF")){
+            instancia = 4;
+        }
+
+
+        try {
 
 			DomainEventMessage message = DomainEventMessageBuilder.instance("")
 					.withAppName(getAppName())
 					.withEventName(eventName)
 					.withAppVersion("1.0")
 					.withPayload(payLoad)
-					.withInstanciaTribunalAcao(tribunal, InstanciaJusticaEnum.NAO_SE_APLICA, "NÃO SE APLICA")
+					.withInstanciaTribunalAcao(TribunalEnum.findByJTR(jtr), InstanciaJusticaEnum.findByInstancia(instancia), "NÃO SE APLICA")
 					.withAutor(new PessoaSimples(UUID.randomUUID(), "previdenciario.userSystem",
 							new DocumentoIdentificacao("CPF", StringUtils.leftPad(documentoIdentificacao, 11, "0"))))
 					.withNivelSigiloEvento(NivelSigiloEnum.SIGILO_MEDIO).withNumeroUnicoProcesso(numeroProcesso)
