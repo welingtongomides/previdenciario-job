@@ -50,6 +50,8 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
     @Autowired
     private PedidoDossieService pedidoDossieService;
 
+	@Autowired
+	private PayloadRequisicaoService payloadRequisicaoService;
 
     @Transactional
 	public void process() {
@@ -135,6 +137,9 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
 
             if (isRespostaSucesso(responseEntity)) {
+            	
+            	salvarPayload(responseEntity, pedidoDossie.getProtocoloDossieAtivo() );
+           
 
                 // realiza a publicação da msg
                 if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
@@ -170,6 +175,16 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 			e.printStackTrace();
 			throw new BusinessException(e.getResponseBodyAsString() + " Protocolo[]"+protocolo+" Detail MSG [ " + e.getMessage() + " ]",
 					e.getRawStatusCode());
+		}
+	}
+
+	@Transactional(propagation = Propagation.REQUIRED)
+	private void salvarPayload(ResponseEntity<RetornoDossiePrevidenciarioTO> response,
+			ProtocoloDossie protocoloDossie) {
+		try {
+			payloadRequisicaoService.salvarRequisicao(response.getBody(), protocoloDossie);
+		} catch (Exception e) {
+
 		}
 	}
 
