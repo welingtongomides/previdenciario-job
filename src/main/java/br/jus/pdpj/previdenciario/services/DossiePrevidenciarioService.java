@@ -138,8 +138,8 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
             if (isRespostaSucesso(responseEntity)) {
             	
-            	salvarPayload(responseEntity, pedidoDossie.getProtocoloDossieAtivo() );
-           
+				salvarPayload(api.obterConsultaDiferidaPorProtocoloString(this.getBearerAccessToken(), protocolo),
+						pedidoDossie.getProtocoloDossieAtivo());
 
                 // realiza a publicação da msg
                 if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {
@@ -179,7 +179,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 	}
 
 	@Transactional(propagation = Propagation.REQUIRED)
-	private void salvarPayload(ResponseEntity<RetornoDossiePrevidenciarioTO> response,
+	private void salvarPayload(ResponseEntity<String> response,
 			ProtocoloDossie protocoloDossie) {
 		try {
 			payloadRequisicaoService.salvarRequisicao(response.getBody(), protocoloDossie);
