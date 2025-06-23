@@ -55,12 +55,6 @@ public interface IDossiePrevidenciarioApi {
     public ResponseEntity<RetornoDossiePrevidenciarioTO> obterConsultaDiferidaPorProtocolo(
         @RequestHeader("Authorization") String basicAuth,
         @PathVariable("protocolo") String protocolo);
-    
-    
-    @GetMapping(value = "/obterDossie/{protocolo}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> obterConsultaDiferidaPorProtocoloString(
-        @RequestHeader("Authorization") String basicAuth,
-        @PathVariable("protocolo") String protocolo);
 
     @GetMapping(value = "/cancelarPedidoDossie/{protocolo}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ProtocoloTO> cancelarDossiePorProtocolo(@RequestHeader("Authorization") String basicAuth,
