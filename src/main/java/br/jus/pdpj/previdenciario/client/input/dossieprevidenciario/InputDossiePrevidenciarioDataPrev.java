@@ -43,49 +43,6 @@ public class InputDossiePrevidenciarioDataPrev implements Serializable {
 		this.cpf = cpf;
 	}
 
-	@JsonIgnore
-	public boolean isDataValid() throws IllegalArgumentException {
-		ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-		Validator validator = factory.getValidator();
-		Set<ConstraintViolation<InputDossiePrevidenciarioDataPrev>> validate = validator.validate(this);
-
-//		if (ValidateCpfCnpj.isNullOrZero(getCpf()) || !ValidateCpfCnpj.isValidCpfCnpj(getCpf()))
-//			throw new IllegalArgumentException("O documento informado [CPF] é inválido -> " + getCpf());
-
-		if (!validate.isEmpty())
-			throw new IllegalArgumentException(validate.stream()
-					.map(constraintViolation -> String.format("%s value '%s' %s", constraintViolation.getPropertyPath(),
-							constraintViolation.getInvalidValue(), constraintViolation.getMessage()))
-					.collect(Collectors.toList()).toString());
-
-		return validate.isEmpty();
-	}
-
-	public String getNomeCliente() {
-		return nomeCliente;
-	}
-
-	public void setNomeCliente(String nomeCliente) {
-		this.nomeCliente = nomeCliente;
-	}
-
-	public String getCpf() {
-		return cpf;
-	}
-
-	public void setCpf(String cpf) {
-		this.cpf = cpf;
-	}
-
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((cpf == null) ? 0 : cpf.hashCode());
-		result = prime * result + ((nomeCliente == null) ? 0 : nomeCliente.hashCode());
-		return result;
-	}
-
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -106,6 +63,49 @@ public class InputDossiePrevidenciarioDataPrev implements Serializable {
 		} else if (!nomeCliente.equals(other.nomeCliente))
 			return false;
 		return true;
+	}
+
+	public String getCpf() {
+		return cpf;
+	}
+
+	public String getNomeCliente() {
+		return nomeCliente;
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((cpf == null) ? 0 : cpf.hashCode());
+		result = prime * result + ((nomeCliente == null) ? 0 : nomeCliente.hashCode());
+		return result;
+	}
+
+	@JsonIgnore
+	public boolean isDataValid() throws IllegalArgumentException {
+		ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+		Validator validator = factory.getValidator();
+		Set<ConstraintViolation<InputDossiePrevidenciarioDataPrev>> validate = validator.validate(this);
+
+//		if (ValidateCpfCnpj.isNullOrZero(getCpf()) || !ValidateCpfCnpj.isValidCpfCnpj(getCpf()))
+//			throw new IllegalArgumentException("O documento informado [CPF] é inválido -> " + getCpf());
+
+		if (!validate.isEmpty())
+			throw new IllegalArgumentException(validate.stream()
+					.map(constraintViolation -> String.format("%s value '%s' %s", constraintViolation.getPropertyPath(),
+							constraintViolation.getInvalidValue(), constraintViolation.getMessage()))
+					.collect(Collectors.toList()).toString());
+
+		return validate.isEmpty();
+	}
+
+	public void setCpf(String cpf) {
+		this.cpf = cpf;
+	}
+
+	public void setNomeCliente(String nomeCliente) {
+		this.nomeCliente = nomeCliente;
 	}
 
 	@Override
