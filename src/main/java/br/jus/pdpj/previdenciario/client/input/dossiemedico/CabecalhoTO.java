@@ -41,6 +41,11 @@ public class CabecalhoTO {
 			  locale = "pt-BR", timezone = "Brazil/East")
 	@JsonProperty("dataSolicitacao")
 	private Date dataSolicitacao = null;
+	
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss", 
+			  locale = "pt-BR", timezone = "Brazil/East")
+	@JsonProperty("dataUltimaAtualizacaoStatus")
+	private Date dataUltimaAtualizacaoStatus = null;
 
 	@JsonProperty("status")
 	private String status = null;
@@ -258,5 +263,13 @@ public class CabecalhoTO {
 			return "null";
 		}
 		return o.toString().replace("\n", "\n    ");
+	}
+
+	public Date getDataUltimaAtualizacaoStatus() {
+		return dataUltimaAtualizacaoStatus;
+	}
+
+	public void setDataUltimaAtualizacaoStatus(Date dataUltimaAtualizacaoStatus) {
+		this.dataUltimaAtualizacaoStatus = dataUltimaAtualizacaoStatus;
 	}
 }
