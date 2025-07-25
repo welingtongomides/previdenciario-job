@@ -138,8 +138,7 @@ public class DossiePrevidenciarioService extends PedidoDossieService {
 
             if (isRespostaSucesso(responseEntity)) {
             	
-            	salvarPayload(responseEntity, pedidoDossie.getProtocoloDossieAtivo() );
-           
+				salvarPayload(responseEntity, pedidoDossie.getProtocoloDossieAtivo());
 
                 // realiza a publicação da msg
                 if (StatusDossieEnum.isDossieFinalizado(responseEntity.getBody().getCabecalho().getStatus())) {

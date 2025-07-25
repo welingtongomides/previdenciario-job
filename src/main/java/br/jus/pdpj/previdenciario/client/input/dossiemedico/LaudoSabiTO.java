@@ -83,6 +83,9 @@ public class LaudoSabiTO {
 
 	@JsonProperty("dsRP")
 	private String dsRP = null;
+	
+	@JsonProperty("cdCadMed")
+	private Long cdCadMed = null;
 
 	@JsonProperty("requerimentoSABITO")
 	private RequerimentoSABITO requerimentoSABITO = null;
@@ -619,5 +622,13 @@ public class LaudoSabiTO {
 			return "null";
 		}
 		return o.toString().replace("\n", "\n    ");
+	}
+
+	public Long getCdCadMed() {
+		return cdCadMed;
+	}
+
+	public void setCdCadMed(Long cdCadMed) {
+		this.cdCadMed = cdCadMed;
 	}
 }
