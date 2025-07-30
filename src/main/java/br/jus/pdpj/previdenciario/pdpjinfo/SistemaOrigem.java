@@ -1,0 +1,13 @@
+package br.jus.pdpj.previdenciario.pdpjinfo;
+
+public enum SistemaOrigem {
+    PAP,
+    PAP_JOB,
+    PREVJUD_INTIMACAO,
+    PREVJUD_INTIMACAO_JOB,
+    PREVIDENCIARIO,
+    PREVIDENCIARIO_JOB,
+    PREVJUD_PENHORA_INTIMACAO,
+    PREVJUD_PENHORA_INTIMACAO_JOB,
+    SERVICOS_ATIVO
+}
