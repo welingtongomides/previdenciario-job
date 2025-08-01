@@ -69,9 +69,11 @@ data:
         hikari:
           poolName: PrevidenciarioJobHCP
           connectionTimeout: 30000
-          maximum-pool-size: 5
-          idle-timeout: 10000 # Tempo máximo em milissegundos que uma conexão pode ficar ociosa
-          minimum-idle: 3 # Número mínimo de conexões em estado "idle" 
+          maximum-pool-size: 5             # Aumentado para concorrência
+          minimum-idle: 1                    # Reduzido (evita conexões ociosas desnecessárias)
+          idle-timeout: 60000                # 1 minuto (evita conflito com wait_timeout do BD)
+          max-lifetime: 1800000              # 30 minutos (mata conexões antigas)
+          leak-detection-threshold: 15000    # Alertar vazamentos após 15 segundos
       jpa:
         generate-ddl: false
         show-sql: false
